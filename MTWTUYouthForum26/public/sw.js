@@ -1,6 +1,6 @@
 // PLAI//OS service worker: offline shell + Web Push
-const CACHE = 'plai-v15';
-const SHELL = ['/', '/index.html', '/styles.css?v=15', '/app.js?v=15', '/icon.svg', '/manifest.webmanifest'];
+const CACHE = 'plai-v16';
+const SHELL = ['/', '/index.html', '/styles.css?v=16', '/app.js?v=16', '/icon.svg', '/manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

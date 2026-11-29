@@ -349,14 +349,17 @@ function offlineBar() {
   return S.offline ? `<div class="bar bar-warn">${ic('wifi')}<span><b>Немає з’єднання</b> · показано останню збережену версію</span><button class="link" data-act="reload">Оновити</button></div>` : '';
 }
 function saveBtn() { return ''; }
+// poster artwork drawn for the forum (public/img/posters/<id>.webp); the topo pattern stays underneath as a reserve
+const POSTER_ART = new Set(['082', '083', '085', '086', '088', '08a', '08d', '092', '093', '095', '097', '099', '09a', '102']);
 function poster(e, variant = '') {
   const ch = chapterOf(e.date);
-  const photo = e.speakerPhotoUrl && /^https:\/\//.test(e.speakerPhotoUrl) ? e.speakerPhotoUrl : '';
+  const photo = POSTER_ART.has(e.id) ? `/img/posters/${e.id}.webp` : e.speakerPhotoUrl && /^https:\/\//.test(e.speakerPhotoUrl) ? e.speakerPhotoUrl : '';
   return `<article class="poster ${variant} t-${ch.trail} tone-${esc(e.tone || 'feature')} ${e.status === 'canceled' ? 'is-canceled' : ''}">
     <a class="poster-hit" href="#/event/${esc(e.id)}" aria-label="Афіша: ${esc(e.title)}"></a>
-    <div class="poster-art" aria-hidden="true">
+    <div class="poster-art ${photo ? 'has-pic' : ''}" aria-hidden="true">
+      <svg class="poster-topo" viewBox="0 0 200 120" preserveAspectRatio="none">${topoPaths(e.id)}</svg>
+      ${photo ? `<img loading="lazy" decoding="async" src="${esc(photo)}" alt="" data-poster>` : ''}
       <span class="poster-day">${e.date.slice(8)}<small>ГРУ</small></span>
-      ${photo ? `<img loading="lazy" src="${esc(photo)}" alt="">` : `<svg class="poster-topo" viewBox="0 0 200 120" preserveAspectRatio="none">${topoPaths(e.id)}</svg>`}
       <span class="poster-cat">${esc(e.category || 'EVENT')}</span>
     </div>
     <div class="poster-body">
@@ -1541,6 +1544,7 @@ document.addEventListener('error', e => {
   if (item) { item.remove(); $$('.mq-row').forEach(r => { if (!r.querySelector('.mq-item')) r.remove(); }); if (!$('.mq-item')) $('.marquee')?.remove(); return; }
   if (img.dataset.alt) { const a = img.dataset.alt; delete img.dataset.alt; img.src = a; return; }
   if (img.dataset.fallback) { const sp = document.createElement('span'); sp.className = 'person-initials'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = img.dataset.fallback; img.replaceWith(sp); return; }
+  if (img.dataset.poster !== undefined) { img.closest('.poster-art')?.classList.remove('has-pic'); img.remove(); return; }
   if (img.closest('.pass-photo, .poster, .ev-photo, .adm-person')) img.style.visibility = 'hidden';
 }, true);
 document.addEventListener('click', async ev => {
