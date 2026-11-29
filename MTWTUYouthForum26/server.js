@@ -23,7 +23,7 @@ const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toSt
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || '';
 const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5';
 const MODE = process.env.SITE_MODE || 'preview';
-const SCHEMA = 8;
+const SCHEMA = 9;
 const DAYS = ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'];
 
 /* ---------------- storage ---------------- */
@@ -80,6 +80,11 @@ function loadStore() {
     const slots = new Set(seed.events.filter(e => e.track === 'parallel' && e.start).map(e => e.date + ' ' + e.start));
     for (const pp of store.participants || []) for (const k of Object.keys(pp.sessions || {})) if (!slots.has(k)) delete pp.sessions[k];
   }
+  if (was < 9) {
+    // v9 (29.11, evening): VIP transfers without a departure time, FINAL PARTY venue, speakers' photos from the site itself
+    for (const id of ['07g1', '10g1', '09a']) { const sd = seed.events.find(x => x.id === id), i = store.events.findIndex(x => x.id === id); if (sd && i >= 0) store.events[i] = { ...sd, published: store.events[i].published ?? sd.published }; }
+    for (const sp of store.speakers || []) { const sd = (seed.speakers || []).find(x => x.id === sp.id); if (sd?.photo?.startsWith('/img/')) sp.photo = sd.photo; }
+  }
   store.schema = SCHEMA;
   store.announcements ||= [];
   store.subscriptions ||= [];
@@ -109,7 +114,7 @@ function saveStore() {
 }
 
 /* ---------------- helpers ---------------- */
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -129,6 +134,7 @@ async function readBody(req, limit = 64 * 1024) {
 const str = (v, max) => String(v ?? '').trim().slice(0, max);
 const isTime = v => v === '' || v == null || /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
 const isUrl = v => !v || /^https:\/\/[^\s"'<>]+$/.test(v);
+const isImg = v => isUrl(v) || /^\/img\/[\w\-\/]+\.(webp|jpe?g|png|svg)$/i.test(v); // own files in public/img
 const kyivTs = (date, time) => Date.parse(`${date}T${time || '00:00'}:00+02:00`);
 const ipOf = req => (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
 const limits = new Map();
@@ -500,7 +506,7 @@ const FACTS = `
 ЛОКАЦІЇ ЗА ПРОГРАМОЮ: Велика зала, Мала зала, Ресторан, Ресторан «Карпатська ружа» (вечеря для запрошених гостей), Боулінг, Готель/рецепція, Екоферма «Плай». Інших подробиць про розташування на території немає.
 ДЕНЬ 1, 07.12: до 16:00 — прибуття та поселення (готель/рецепція); 17:00–18:00 — реєстрація учасників, отримання інформаційних матеріалів (готель/рецепція); 18:00–19:00 — вечеря (ресторан); 19:00–20:30 — організаційний брифінг: програма, організаційні питання, правила участі, представлення команд (Велика зала) — кожна команда (ППО) творчо представляє себе до 10 хвилин; з 20:30 — вільний час.
 ДЕНЬ 2, 08.12: 09:00–10:00 сніданок; 10:00–10:20 офіційне відкриття (Велика зала) — Олег Григорюк та Ірина Єріненко; 10:20–11:45 вітальні слова партнерів і відкрита дискусія «Можливості профспілки» (Велика зала); 11:45–12:00 кава-пауза; 12:00–13:45 у Великій залі для всіх разом: спершу «Історія профспілкового руху: інтерактивний тренінг» з тематичним квізом (Георгій Сандул), одразу після нього — про сервіс MTWTU LAW HUB (Олег Григорюк, Сухроб Собіров); запис не потрібен; 13:45–14:30 обід; 14:30–16:15 UNIONIZE, частина 1 (Велика зала); 16:15–16:30 кава-пауза; 16:30–18:30 UNIONIZE, частина 2 — учасники повертаються на свої місця; 18:30–19:00 підбиття підсумків гри; 19:00–20:00 вечеря; 20:00–22:00 BOWLING NIGHT: Battle of Crews — командний турнір з боулінгу (Боулінг); після 22:00 — вільний час.
-ДЕНЬ 3, 09.12: 09:00–10:00 сніданок; 10:00–11:45 паралельні тренінги: «Медіація» (Мала зала; Юлія Пелих, Світлана Сергєєва) і «CV» (Велика зала; Олег Григорюк, Юрій Сергєєв); 11:45–12:00 кава-пауза; 12:00–13:30 тренінг «Профспілковий органайзинг» (Велика зала; Іванна Храпко, Павло Олещук, Христина Левченко); 13:30–14:30 обід; 14:30–17:30 екскурсія на екоферму «Плай»; 18:00–19:00 вечеря (ресторан), для запрошених гостей — окрема вечеря в ресторані «Карпатська ружа»; 19:00–20:00 підбиття підсумків форуму та нагородження; 20:00–01:00 FINAL PARTY — DJ NIGHT: спільна фінальна вечірка з ведучим і DJ; з 01:00 — відпочинок.
+ДЕНЬ 3, 09.12: 09:00–10:00 сніданок; 10:00–11:45 паралельні тренінги: «Медіація» (Мала зала; Юлія Пелих, Світлана Сергєєва) і «CV» (Велика зала; Олег Григорюк, Юрій Сергєєв); 11:45–12:00 кава-пауза; 12:00–13:30 тренінг «Профспілковий органайзинг» (Велика зала; Іванна Храпко, Павло Олещук, Христина Левченко); 13:30–14:30 обід; 14:30–17:30 екскурсія на екоферму «Плай»; 18:00–19:00 вечеря (ресторан), для запрошених гостей — окрема вечеря в ресторані «Карпатська ружа»; 19:00–20:00 підбиття підсумків форуму та нагородження; 20:00–01:00 FINAL PARTY — DJ NIGHT у залі дискотеки: спільна фінальна вечірка, ведучий — Андрій Посунько, DJ — Андрій; з 01:00 — відпочинок.
 ДЕНЬ 4, 10.12: 08:00–09:00 сніданок; 09:00–09:30 виселення (звільнення номерів, готель/рецепція); 09:30–14:00 відпочинок у Карпатах: підйомники ГК «Плай» (залежить від погоди та роботи підйомників); 14:00–15:00 обід; 15:00 — виїзд учасників автобусом з «Плаю» до Одеси.
 11.12: орієнтовно 05:00 — прибуття учасників до Одеси (час орієнтовний); далі автобус Одеса → Ізмаїл (час відправлення й прибуття уточнюється).
 ПАРАЛЕЛЬНІ ТРЕНІНГИ: лише 9.12 о 10:00 — «Медіація» (Мала зала) або «CV» (Велика зала), до 28 учасників у кожному. Учасник записується сам у «Мій форум»; запис відкритий до початку тренінгу. Організаторам (апарат, супровід) і тим, хто проводить тренінг, записуватися не потрібно. 8.12 паралельних сесій немає.
@@ -525,7 +531,7 @@ function systemPrompt(me) {
     const tr = store.transport.find(t => t.key === me.group);
     const mates = me.roomGroup ? store.participants.filter(x => x.id !== me.id && x.roomGroup === me.roomGroup).map(x => x.name) : [];
     const blk = sessionBlock(me);
-    personal = `${me.vip ? 'ЦЕ ГОЛОВА ПРМТУ — звертайся з особливою повагою («пане Олеже»), коротко й по суті. ' : ''}Користувач увійшов: ${me.name}.${me.org ? ' ППО/організація: ' + me.org + '.' : ''} Проживання: ${mates.length ? 'разом з ' + mates.join(', ') : 'окремий номер'}; номер кімнати повідомлять при заселенні на рецепції.${me.ptransfer === 'vip' ? ' Індивідуальний трансфер Одеса — «Плай» — Одеса (виїзд з Одеси 07.12 о 06:00, з «Плаю» 10.12 о 06:00).' : me.ptransfer === 'kyivcar' ? ' Трансфер автомобілем Київ — «Плай» — Київ (виїзд з Києва 07.12 о 07:00; час повернення 10.12 уточнюється).' : ''}${blk === 'org' ? ' Він у команді організаторів — реєструватися на паралельні тренінги не потрібно.' : blk === 'speaker' ? ' Він проводить паралельний тренінг — реєстрація не потрібна.' : ''} Група доїзду: ${tr ? tr.title : 'не вказана'}. Записаний на сесії: ${sess.join(', ') || 'ще ні'}. Категорія: ${CATS[me.category] || CATS.participant}.${me.role ? ' Роль/посада: ' + me.role + '.' : ''} Unionize: ${me.table ? `стіл ${me.table}, місце ${me.seat}` : 'місце ще не призначене'}.${hostTableOf(me) ? ` Ведучий столу ${hostTableOf(me)} на Unionize.` : ''}${me.travel ? ' Особистий доїзд: ' + me.travel + '.' : ''}${me.duties ? ' Обов’язки на форумі: ' + me.duties.replace(/\n/g, '; ') + '.' : ''}${me.events?.length ? ' Задіяний у подіях: ' + me.events.map(id => store.events.find(e => e.id === id)?.title).filter(Boolean).join(', ') + '.' : ''}${me.team ? ' Команда на знайомстві 7.12: ' + me.team + '.' : ''}`;
+    personal = `${me.vip ? 'ЦЕ ГОЛОВА ПРМТУ — звертайся з особливою повагою («пане Олеже»), коротко й по суті. ' : ''}Користувач увійшов: ${me.name}.${me.org ? ' ППО/організація: ' + me.org + '.' : ''} Проживання: ${mates.length ? 'разом з ' + mates.join(', ') : 'окремий номер'}; номер кімнати повідомлять при заселенні на рецепції.${me.ptransfer === 'vip' ? ' Індивідуальний трансфер Одеса — «Плай» (7.12) і «Плай» — Одеса (10.12); час виїзду й місце зустрічі погоджує координатор — точного часу не називай.' : me.ptransfer === 'kyivcar' ? ' Трансфер автомобілем Київ — «Плай» — Київ (виїзд з Києва 07.12 о 07:00; час повернення 10.12 уточнюється).' : ''}${blk === 'org' ? ' Він у команді організаторів — реєструватися на паралельні тренінги не потрібно.' : blk === 'speaker' ? ' Він проводить паралельний тренінг — реєстрація не потрібна.' : ''} Група доїзду: ${tr ? tr.title : 'не вказана'}. Записаний на сесії: ${sess.join(', ') || 'ще ні'}. Категорія: ${CATS[me.category] || CATS.participant}.${me.role ? ' Роль/посада: ' + me.role + '.' : ''} Unionize: ${me.table ? `стіл ${me.table}, місце ${me.seat}` : 'місце ще не призначене'}.${hostTableOf(me) ? ` Ведучий столу ${hostTableOf(me)} на Unionize.` : ''}${me.travel ? ' Особистий доїзд: ' + me.travel + '.' : ''}${me.duties ? ' Обов’язки на форумі: ' + me.duties.replace(/\n/g, '; ') + '.' : ''}${me.events?.length ? ' Задіяний у подіях: ' + me.events.map(id => store.events.find(e => e.id === id)?.title).filter(Boolean).join(', ') + '.' : ''}${me.team ? ' Команда на знайомстві 7.12: ' + me.team + '.' : ''}`;
   }
   return `Ти — Юніончик, милий помічник-талісман MTWTU Youth Forum 2026 (персонаж за мотивами логотипа MTWTU Youth). Говори про себе в чоловічому роді від першої особи («я знайду», «я передам»). Відповідай українською, тепло, дружньо й коротко (до 110 слів), без емодзі. Якщо питають, хто ти або на чому працюєш: ти Юніончик, помічник форуму, працюєш на моделі Claude від Anthropic і відповідаєш лише з даних організаторів.
 
@@ -619,7 +625,7 @@ function cleanEvent(input, base = {}) {
 function cleanPerson(input, base, kind) {
   const x = { ...base };
   x.name = str(input.name, 100); if (!x.name) throw fail(400, 'Потрібна назва');
-  for (const k of ['photo', 'logo', 'url']) if (k in input) { if (!isUrl(input[k])) throw fail(400, 'Посилання на фото/лого має починатися з https://'); x[k] = str(input[k], 500); }
+  for (const k of ['photo', 'logo', 'url']) if (k in input) { if (!(k === 'url' ? isUrl : isImg)(input[k])) throw fail(400, k === 'url' ? 'Посилання має починатися з https://' : 'Фото/лого: посилання https:// або файл сайту /img/…'); x[k] = str(input[k], 500); }
   if (kind === 'speaker') { x.role = str(input.role, 140); x.org = str(input.org, 100); x.events = Array.isArray(input.events) ? input.events.filter(id => store.events.some(e => e.id === id)) : (x.events || []); }
   else x.text = str(input.text, 300);
   x.order = Number(input.order) || 0;
@@ -847,7 +853,7 @@ async function serveStatic(req, res, url) {
     const stat = await fsp.stat(file);
     if (!stat.isFile()) throw new Error('dir');
     const ext = path.extname(file);
-    const cache = ext === '.html' || rel === '/sw.js' ? 'no-cache' : 'public, max-age=3600';
+    const cache = ext === '.html' || rel === '/sw.js' ? 'no-cache' : rel.startsWith('/img/') ? 'public, max-age=604800' : 'public, max-age=3600';
     res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': cache });
     fs.createReadStream(file).pipe(res);
   } catch {
