@@ -115,8 +115,8 @@ const TX = [
   ['home.uniTitle2', 'Головна · інші блоки', 'Юніончик — заголовок, рядок 2', 'Юніончик відповість.'],
   ['home.uniLead', 'Головна · інші блоки', 'Юніончик — текст', 'Юніончик знає всю програму, оголошення, доїзд і спікерів — і нічого не вигадує. Якщо чогось ще не підтверджено, так і скаже, а складне питання передасть організаторам.', 'text'],
   ['home.uniBtn', 'Головна · інші блоки', 'Юніончик — кнопка', 'Запитати Юніончика'],
-  ['home.speakersTitle', 'Головна · інші блоки', 'Спікери — заголовок', 'Спікери та гості.'],
-  ['home.speakersLead', 'Головна · інші блоки', 'Спікери — текст (порожньо — не показувати)', 'Ті, хто ділитиметься досвідом, проводитиме тренінги й дискусії. Натисніть на подію — побачите час і місце.'],
+  ['home.speakersTitle', 'Головна · інші блоки', 'Спікери — заголовок', 'Спікери.'],
+  ['home.speakersLead', 'Головна · інші блоки', 'Спікери — текст (порожньо — не показувати)', 'Ті, хто ділитиметься досвідом, проводитиме тренінги й дискусії.'],
   ['home.galleryTitle', 'Головна · інші блоки', 'Фотострічка — заголовок', 'Відчуй нашу атмосферу.'],
   ['home.galleryLead', 'Головна · інші блоки', 'Фотострічка — текст', 'Так виглядають форуми й заходи Молодіжної ради ПРМТУ. Натисніть на фото, щоб роздивитися ближче.'],
   ['home.updTitle', 'Головна · інші блоки', 'Плашка оголошень — заголовок', 'Оголошення організаторів.'],
@@ -163,7 +163,7 @@ const TX = [
   ['uni.tips', 'Юніончик', 'Що Юніончик каже в бульбашці — по одній фразі на рядок', 'Спитай, що зараз відбувається\nЗнаю, де твій стіл на Unionize\nПідкажу, коли автобус\nРозкажу про будь-якого спікера\nНе знаю відповіді — спитаю організаторів\nСпитай про паралельні тренінги', 'list'],
   ['foot.org', 'Футер (низ кожної сторінки)', 'Перший рядок', 'MTWTU Youth Forum 2026 · Молодіжна рада ПРМТУ'],
   ['foot.place', 'Футер (низ кожної сторінки)', 'Другий рядок', 'ГК «Плай» · 07–10.12.2026'],
-  ['foot.support', 'Футер (низ кожної сторінки)', 'Підтримка форуму (видно на всіх сторінках і на екрані входу)', 'MTWTU YOUTH FORUM 2026 реалізовується в рамках програми «Профспілки проти нерівності і за відновлення миру та демократії в Україні», яку реалізує Норвезька конфедерація профспілок (LO) у партнерстві з ГО «Трудові ініціативи» за фінансової підтримки Норвегії.', 'text'],
+  ['foot.support', 'Футер (низ кожної сторінки)', 'Підтримка форуму (усі сторінки й екран входу; **текст** — жирним)', '**MTWTU YOUTH FORUM 2026** реалізовується в рамках програми **«Профспілки проти нерівності і за відновлення миру та демократії в Україні»**, яку реалізує **Норвезька конфедерація профспілок (LO)** у партнерстві з **ГО «Трудові ініціативи»** за фінансової підтримки **Норвегії**.', 'text'],
   ['foot.note', 'Футер (низ кожної сторінки)', 'Додатковий рядок (порожньо — не показувати)', '', 'text']
 ];
 const TXD = Object.fromEntries(TX.map(x => [x[0], x[3]]));
@@ -292,7 +292,7 @@ function gate() {
         <p class="fine">Немає коду або він не працює — зверніться до організаторів форуму.</p>
       </div>
     </div>
-    ${T('foot.support') ? `<p class="gate-support">${esc(T('foot.support'))}</p>` : ''}
+    ${T('foot.support') ? `<p class="gate-support">${richText(T('foot.support'))}</p>` : ''}
     <p class="gate-foot">MTWTU Youth Forum 2026 · Молодіжна рада ПРМТУ · <a href="#/admin">Організаторам</a></p>
   </section>`;
   $$('.dock, .top').forEach(el => { el.hidden = true; });
@@ -384,7 +384,7 @@ function topoPaths(seed) {
 }
 function footer() {
   return `<footer class="foot wrap">
-    ${T('foot.support') ? `<aside class="foot-support"><span class="kicker">ПІДТРИМКА</span><p>${esc(T('foot.support'))}</p></aside>` : ''}
+    ${T('foot.support') ? `<aside class="foot-support"><span class="fs-mark" aria-hidden="true">${ic('star')}</span><p>${richText(T('foot.support'))}</p></aside>` : ''}
     <div class="foot-big" aria-hidden="true">ПЛАЙ<span>’26</span></div>
     <div class="foot-row">
       <span>${esc(T('foot.org'))}</span>
@@ -548,25 +548,27 @@ function lightbox(n) {
   let x0 = null; box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); box.addEventListener('touchend', e => { if (x0 != null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); } x0 = null; });
   document.addEventListener('keydown', key); document.body.appendChild(box); document.body.classList.add('lb-open'); show(); box.querySelector('.lb-close').focus();
 }
+// fixed order agreed with the organizers (29.11); anyone not listed goes after, by their «order»
+const SPEAKER_ORDER = ['Олег Григорюк', 'Георгій Сандул', 'Юрій Сергєєв', 'Світлана Сергєєва', 'Юлія Пелих', 'Іванна Храпко', 'Павло Олещук', 'Христина Левченко', 'Юрій Верещака', 'Ірина Єріненко', 'Сухроб Собіров'];
+const spRank = p => { const i = SPEAKER_ORDER.indexOf(String(p.name || '').trim()); return i < 0 ? 100 + (p.order || 0) : i; };
 function speakers() {
-  return [...(S.data.speakers || [])].sort((a, b) => (a.order || 0) - (b.order || 0)).map(p => ({ ...p, evs: (p.events || []).map(evById).filter(Boolean) }));
+  return [...(S.data.speakers || [])].sort((a, b) => spRank(a) - spRank(b)).map(p => ({ ...p, evs: (p.events || []).map(evById).filter(Boolean) }));
 }
 function initials(name) { return String(name || '').replace(/[«»"]/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
 // the organisation is not repeated when the position already names it («Голова ПРМТУ · ПРМТУ»)
 const stems = t => String(t || '').toLowerCase().replace(/професійн\S*\s+спілк\S*/g, 'профспілк').replace(/[«»"'’.,()]/g, ' ').split(/\s+/).filter(w => w.length > 2).map(w => w.slice(0, w.length <= 5 ? 3 : 5));
 const orgRepeats = (role, org) => { if (!role || !org) return false; const r = new Set(stems(role)), o = stems(org); return o.length > 0 && o.every(w => r.has(w)); };
-const EV_SHORT = { '082': 'Відкриття форуму', '083': 'Дискусія «Можливості профспілки»', '085': 'Історія профспілкового руху', '086': 'MTWTU LAW HUB', '092': 'Тренінг «Медіація»', '093': 'Тренінг «CV»', '095': 'Тренінг «Профспілковий органайзинг»' };
+const richText = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 function personCard(p, i) {
   const role = [p.role, orgRepeats(p.role, p.org) ? '' : p.org].filter(Boolean).join(' · ') || 'Посада уточнюється';
-  const hostN = (S.data.unionize?.tables || []).find(t => t.host && t.host.toLowerCase().replace(/\s+/g, ' ').trim() === p.name.toLowerCase().replace(/\s+/g, ' ').trim())?.n;
-  const evs = p.evs.map(e => ({ e, label: e.unionize || e.id === '088' ? `Unionize${hostN ? ` · веде стіл ${hostN}` : ''}` : EV_SHORT[e.id] || e.title }));
+  // the site's own photo first (public/img/speakers), the stored link as a reserve, initials if neither loads
+  const own = /^sp\d+$/.test(p.id || '') ? `/img/speakers/${p.id}.webp` : '';
+  const src = own || p.photo || '', alt = own && p.photo && p.photo !== own ? p.photo : '';
   return `<article class="person ${i === 0 ? 'person-lead' : ''}">
-    <div class="person-photo">${p.photo ? `<img loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" src="${esc(p.photo)}" alt="${esc(p.name)}" data-fallback="${esc(initials(p.name))}">` : `<span class="person-initials" aria-hidden="true">${esc(initials(p.name))}</span>`}
-      <span class="person-no" aria-hidden="true">${pad(i + 1)}</span></div>
+    <div class="person-photo">${src ? `<img loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" src="${esc(src)}" alt="${esc(p.name)}" data-fallback="${esc(initials(p.name))}"${alt ? ` data-alt="${esc(alt)}"` : ''}>` : `<span class="person-initials" aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
     <div class="person-body">
       <h3>${esc(p.name)}</h3>
       <p class="person-role">${esc(role)}</p>
-      ${evs.length ? `<div class="person-evs"><small>НА ФОРУМІ</small>${evs.map(({ e, label }) => `<a href="#/event/${esc(e.id)}"><b>${esc(e.date.slice(8))}.12</b><span>${esc(label)}</span></a>`).join('')}</div>` : ''}
       ${p.logo ? `<img class="person-logo" loading="lazy" src="${esc(p.logo)}" alt="Логотип: ${esc(p.org || p.name)}">` : ''}
     </div>
   </article>`;
@@ -1537,6 +1539,7 @@ document.addEventListener('error', e => {
   const img = e.target; if (!(img instanceof HTMLImageElement)) return;
   const item = img.closest('.mq-item');
   if (item) { item.remove(); $$('.mq-row').forEach(r => { if (!r.querySelector('.mq-item')) r.remove(); }); if (!$('.mq-item')) $('.marquee')?.remove(); return; }
+  if (img.dataset.alt) { const a = img.dataset.alt; delete img.dataset.alt; img.src = a; return; }
   if (img.dataset.fallback) { const sp = document.createElement('span'); sp.className = 'person-initials'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = img.dataset.fallback; img.replaceWith(sp); return; }
   if (img.closest('.pass-photo, .poster, .ev-photo, .adm-person')) img.style.visibility = 'hidden';
 }, true);
