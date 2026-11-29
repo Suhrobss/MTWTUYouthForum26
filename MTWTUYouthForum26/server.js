@@ -23,7 +23,7 @@ const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toSt
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || '';
 const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5';
 const MODE = process.env.SITE_MODE || 'preview';
-const SCHEMA = 9;
+const SCHEMA = 10;
 const DAYS = ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'];
 
 /* ---------------- storage ---------------- */
@@ -84,6 +84,10 @@ function loadStore() {
     // v9 (29.11, evening): VIP transfers without a departure time, FINAL PARTY venue, speakers' photos from the site itself
     for (const id of ['07g1', '10g1', '09a']) { const sd = seed.events.find(x => x.id === id), i = store.events.findIndex(x => x.id === id); if (sd && i >= 0) store.events[i] = { ...sd, published: store.events[i].published ?? sd.published }; }
     for (const sp of store.speakers || []) { const sd = (seed.speakers || []).find(x => x.id === sp.id); if (sd?.photo?.startsWith('/img/')) sp.photo = sd.photo; }
+  }
+  if (was < 10) {
+    // v10 (29.11, night): speakers' order, positions exactly as in the 29.11 program and photos from /img
+    store.speakers = (seed.speakers || []).map(sp => { const old = (store.speakers || []).find(x => x.id === sp.id); return { ...(old || {}), ...sp, logo: old?.logo || sp.logo || '' }; });
   }
   store.schema = SCHEMA;
   store.announcements ||= [];
@@ -514,6 +518,11 @@ UNIONIZE: навчальна інтерактивна настільна ком�
 ПРОЖИВАННЯ: хто з ким живе — у «Мій форум»; номер кімнати повідомляють при заселенні на рецепції.
 ДОЇЗД УЧАСНИКІВ: 6.12, 10:00–14:00 — організований автобус Ізмаїл (залізничний вокзал) → Одеса. Учасники з Ізмаїла та Києва розміщуються в готелі Leomare (Одеса, вул. Генуезька, 3б). 6.12 о 22:30 — спільний автобус Одеса → ГК «Плай», місце збору — Гагарін Плаза (Одеса). Учасники з Києва добираються до Одеси самостійно і далі їдуть спільним автобусом. Про індивідуальні трансфери запрошених гостей не розповідай іншим; кожен бачить свій трансфер у «Мій форум».
 ПОВЕРНЕННЯ УЧАСНИКІВ: 10.12 о 15:00 автобус «Плай» → Одеса, 11.12 орієнтовно о 05:00 прибуття до Одеси; потім автобус Одеса → Ізмаїл (час уточнюється).
+ПІДТРИМКА: MTWTU YOUTH FORUM 2026 реалізовується в рамках програми «Профспілки проти нерівності і за відновлення миру та демократії в Україні», яку реалізує Норвезька конфедерація профспілок (LO) у партнерстві з ГО «Трудові ініціативи» за фінансової підтримки Норвегії. Інших спонсорів чи партнерів не називай.
+НАЗВИ ДНІВ НА САЙТІ: 07.12 — «Швартуємось у горах»; 08.12 — «Повний вперед»; 09.12 — «Курс на вершину»; 10.12 — «До нових берегів».
+КОМАНДА СУПРОВОДУ: Андрій Посунько — ведучий і модератор; Андрій — технік і діджей. Водії та супровід на паралельні тренінги не реєструються.
+ІНДИВІДУАЛЬНІ ТРАНСФЕРИ ГОСТЕЙ: час виїзду не називай нікому — його погоджує координатор.
+САЙТ: закритий, лише для учасників форуму; вхід за персональним кодом від організаторів. На головній — спікери з фото та стрічка «Відчуй нашу атмосферу» з фото минулих форумів і заходів Молодіжної ради.
 ПРО МОЛОДІЖНУ РАДУ: молодіжний рух ПРМТУ з 2002 року; включеність в ITF/ETF; напрями Sail Smart, MTWTU LAW HUB, форуми й Summer Leadership Camp, Union Quiz, Union Sport; присутність в Одесі, Ізмаїлі, Чорноморську. Голова Молодіжної ради — Ірина Єріненко. Instagram: https://www.instagram.com/mtwtuyouth/
 `;
 function systemPrompt(me) {
@@ -555,7 +564,7 @@ function systemPrompt(me) {
 ${transport}
 
 СПІКЕРИ: ${speakers || '—'}
-СПОНСОРИ: ${sponsors || 'ще не опубліковані'}
+ПІДТРИМКА ФОРУМУ: див. блок «ПІДТРИМКА» у фактах.${sponsors ? ' Додатково від організаторів: ' + sponsors : ''}
 ${extra}
 
 ФАКТИ:
@@ -857,6 +866,8 @@ async function serveStatic(req, res, url) {
     res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': cache });
     fs.createReadStream(file).pipe(res);
   } catch {
+    // a missing image/file must be a real 404, not the app page (otherwise it shows as a broken picture)
+    if (/\.(webp|jpe?g|png|svg|ico|css|js|json|webmanifest)$/i.test(rel)) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });
     const html = await fsp.readFile(path.join(PUBLIC_DIR, 'index.html'));
     send(res, 200, html, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache' });
   }
