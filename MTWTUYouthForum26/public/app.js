@@ -115,10 +115,10 @@ const TX = [
   ['home.uniTitle2', 'Головна · інші блоки', 'Юніончик — заголовок, рядок 2', 'Юніончик відповість.'],
   ['home.uniLead', 'Головна · інші блоки', 'Юніончик — текст', 'Юніончик знає всю програму, оголошення, доїзд і спікерів — і нічого не вигадує. Якщо чогось ще не підтверджено, так і скаже, а складне питання передасть організаторам.', 'text'],
   ['home.uniBtn', 'Головна · інші блоки', 'Юніончик — кнопка', 'Запитати Юніончика'],
-  ['home.speakersTitle', 'Головна · інші блоки', 'Спікери — заголовок', 'Спікери.'],
-  ['home.speakersLead', 'Головна · інші блоки', 'Спікери — текст (порожньо — не показувати)', ''],
-  ['home.galleryTitle', 'Головна · інші блоки', 'Фотоархів — заголовок', 'Фотоархів.'],
-  ['home.galleryLead', 'Головна · інші блоки', 'Фотоархів — текст', 'Минулі форуми й заходи Молодіжної ради ПРМТУ. Натисніть на фото, щоб роздивитися ближче.'],
+  ['home.speakersTitle', 'Головна · інші блоки', 'Спікери — заголовок', 'Спікери та гості.'],
+  ['home.speakersLead', 'Головна · інші блоки', 'Спікери — текст (порожньо — не показувати)', 'Ті, хто ділитиметься досвідом, проводитиме тренінги й дискусії. Натисніть на подію — побачите час і місце.'],
+  ['home.galleryTitle', 'Головна · інші блоки', 'Фотострічка — заголовок', 'Відчуй нашу атмосферу.'],
+  ['home.galleryLead', 'Головна · інші блоки', 'Фотострічка — текст', 'Так виглядають форуми й заходи Молодіжної ради ПРМТУ. Натисніть на фото, щоб роздивитися ближче.'],
   ['home.updTitle', 'Головна · інші блоки', 'Плашка оголошень — заголовок', 'Оголошення організаторів.'],
   ['home.updText', 'Головна · інші блоки', 'Плашка оголошень — текст', 'Оперативні зміни програми, повідомлення організаторів і push на телефон за твоєю згодою.', 'text'],
   ['home.tgTitle', 'Головна · інші блоки', 'Плашка Telegram — заголовок', 'Telegram-канал форуму.'],
@@ -163,6 +163,7 @@ const TX = [
   ['uni.tips', 'Юніончик', 'Що Юніончик каже в бульбашці — по одній фразі на рядок', 'Спитай, що зараз відбувається\nЗнаю, де твій стіл на Unionize\nПідкажу, коли автобус\nРозкажу про будь-якого спікера\nНе знаю відповіді — спитаю організаторів\nСпитай про паралельні тренінги', 'list'],
   ['foot.org', 'Футер (низ кожної сторінки)', 'Перший рядок', 'MTWTU Youth Forum 2026 · Молодіжна рада ПРМТУ'],
   ['foot.place', 'Футер (низ кожної сторінки)', 'Другий рядок', 'ГК «Плай» · 07–10.12.2026'],
+  ['foot.support', 'Футер (низ кожної сторінки)', 'Підтримка форуму (видно на всіх сторінках і на екрані входу)', 'MTWTU YOUTH FORUM 2026 реалізовується в рамках програми «Профспілки проти нерівності і за відновлення миру та демократії в Україні», яку реалізує Норвезька конфедерація профспілок (LO) у партнерстві з ГО «Трудові ініціативи» за фінансової підтримки Норвегії.', 'text'],
   ['foot.note', 'Футер (низ кожної сторінки)', 'Додатковий рядок (порожньо — не показувати)', '', 'text']
 ];
 const TXD = Object.fromEntries(TX.map(x => [x[0], x[3]]));
@@ -171,11 +172,11 @@ const TL = k => T(k).split('\n').map(x => x.trim()).filter(Boolean);
 const TP = k => TL(k).map(x => x.split('|').map(y => y.trim()));
 const HIGHLIGHTS = ['082', '085', '086', '088', '08d', '092', '093', '095', '09a'];
 const HERO_PHOTO = 'https://raw.githubusercontent.com/Suhrobss/MY/main/images/forum.jpg';
-// photo archive: public/img/gallery/t (480 px high, for the rolling strip) and /f (up to 1600 px, opened on tap)
-const GAL_W = { 1: 351, 2: 887, 3: 637, 36: 1122, 39: 640, 42: 640, 56: 640, 57: 640, 58: 640, 59: 1041, 60: 640 };
+// photo strip: public/img/gallery/gNN.webp, 720 px high (the same file opens full screen on tap)
+const GAL_W = { 1: 526, 2: 1330, 3: 956, 36: 1683, 39: 960, 42: 960, 56: 960, 57: 960, 58: 960, 59: 1280, 60: 960 };
 const GAL_ROWS = [[54, 50, 8, 22, 36, 31, 12, 46, 27, 4, 15, 38, 19, 59, 25, 47, 6, 43, 57, 14, 33, 52, 2, 30, 17, 41, 49, 10, 24, 60],
   [53, 32, 21, 1, 28, 45, 9, 37, 18, 55, 13, 35, 5, 42, 26, 11, 40, 51, 3, 23, 48, 16, 58, 7, 29, 44, 20, 39, 34, 56]];
-const GALLERY = GAL_ROWS.flat().map(n => ({ n, id: 'g' + String(n).padStart(2, '0'), w: GAL_W[n] || 720 }));
+const GALLERY = GAL_ROWS.flat().map(n => ({ n, id: 'g' + String(n).padStart(2, '0'), w: GAL_W[n] || 1080, h: n === 59 ? 590 : 720 }));
 const PEOPLE_ROLES = { 'Олег Григорюк': 'Голова ПРМТУ' };
 
 /* ============ helpers ============ */
@@ -291,6 +292,7 @@ function gate() {
         <p class="fine">Немає коду або він не працює — зверніться до організаторів форуму.</p>
       </div>
     </div>
+    ${T('foot.support') ? `<p class="gate-support">${esc(T('foot.support'))}</p>` : ''}
     <p class="gate-foot">MTWTU Youth Forum 2026 · Молодіжна рада ПРМТУ · <a href="#/admin">Організаторам</a></p>
   </section>`;
   $$('.dock, .top').forEach(el => { el.hidden = true; });
@@ -382,6 +384,7 @@ function topoPaths(seed) {
 }
 function footer() {
   return `<footer class="foot wrap">
+    ${T('foot.support') ? `<aside class="foot-support"><span class="kicker">ПІДТРИМКА</span><p>${esc(T('foot.support'))}</p></aside>` : ''}
     <div class="foot-big" aria-hidden="true">ПЛАЙ<span>’26</span></div>
     <div class="foot-row">
       <span>${esc(T('foot.org'))}</span>
@@ -500,13 +503,13 @@ function viewHome() {
   </section>
 
   <section class="wrap sec" id="speakers">
-    <div class="sec-head"><span class="kicker">ЛЮДИ</span><h2>${esc(T('home.speakersTitle'))}</h2>${T('home.speakersLead') ? `<p>${esc(T('home.speakersLead'))}</p>` : ''}</div>
-    <div class="people">${people.map(personCard).join('') || '<p>Склад спікерів уточнюється.</p>'}
+    <div class="sec-head"><span class="kicker">ЛЮДИ ФОРУМУ</span><h2>${esc(T('home.speakersTitle'))}</h2>${T('home.speakersLead') ? `<p>${esc(T('home.speakersLead'))}</p>` : ''}</div>
+    <div class="people">${people.map((p, i) => personCard(p, i)).join('') || '<p>Склад спікерів уточнюється.</p>'}
     </div>
   </section>
 
   <section class="wrap sec">
-    <div class="sec-head row"><div><span class="kicker">АРХІВ</span><h2>${esc(T('home.galleryTitle'))}</h2></div>
+    <div class="sec-head row"><div><span class="kicker">MTWTU YOUTH · МИНУЛІ ФОРУМИ Й ЗАХОДИ</span><h2>${esc(T('home.galleryTitle'))}</h2></div>
       <p class="gal-lead">${esc(T('home.galleryLead'))}</p></div>
     ${S.data.settings?.driveUrl ? `<p><a class="btn btn-ghost" href="${esc(S.data.settings.driveUrl)}" target="_blank" rel="noopener noreferrer">Усі фото форуму ${ic('ext')}</a></p>` : ''}
   </section>
@@ -524,23 +527,19 @@ function viewHome() {
       <span class="link">${S.data.settings?.telegramUrl ? 'Відкрити' : 'Корисне'} ${ic('arrow')}</span>
     </a>
   </section>
-  <section class="wrap sec" id="sponsors">
-    <div class="sec-head"><span class="kicker">ПІДТРИМКА</span><h2>${esc(T('home.sponsorsTitle'))}</h2></div>
-    ${sponsorsBlock()}
-  </section>
   ${footer()}`;
 }
 
 function galleryStrip() {
-  const item = (g, hidden) => `<button class="mq-item" type="button" data-lb="${g.n}" ${hidden ? 'tabindex="-1" aria-hidden="true"' : `aria-label="Відкрити фото ${GALLERY.indexOf(g) + 1} з ${GALLERY.length}"`}><img src="/img/gallery/t/${g.id}.webp" width="${g.w}" height="480" loading="lazy" decoding="async" alt="${hidden ? '' : 'Архівне фото MTWTU Youth і Молодіжної ради ПРМТУ'}"></button>`;
-  return `<section class="marquee" aria-label="Фотоархів: минулі форуми та заходи Молодіжної ради">
+  const item = (g, hidden) => `<button class="mq-item" type="button" data-lb="${g.n}" ${hidden ? 'tabindex="-1" aria-hidden="true"' : `aria-label="Відкрити фото ${GALLERY.indexOf(g) + 1} з ${GALLERY.length}"`}> <img src="/img/gallery/${g.id}.webp" width="${g.w}" height="${g.h}" loading="lazy" decoding="async" alt="${hidden ? '' : 'Архівне фото MTWTU Youth і Молодіжної ради ПРМТУ'}"></button>`;
+  return `<section class="marquee" aria-label="Фотострічка: минулі форуми та заходи Молодіжної ради">
     ${GAL_ROWS.map((row, r) => { const list = row.map(n => GALLERY.find(g => g.n === n)); return `<div class="mq-row ${r ? 'rev' : ''}"><div class="mq-track">${list.map(g => item(g)).join('')}${list.map(g => item(g, true)).join('')}</div></div>`; }).join('')}
   </section>`;
 }
 function lightbox(n) {
   let i = GALLERY.findIndex(g => g.n === n); if (i < 0) return;
   const box = document.createElement('div'); box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Фото з архіву');
-  const show = () => { const g = GALLERY[i]; box.querySelector('img').src = `/img/gallery/f/${g.id}.webp`; box.querySelector('.lb-count').textContent = `${pad(i + 1)} / ${pad(GALLERY.length)}`; };
+  const show = () => { const g = GALLERY[i]; box.querySelector('img').src = `/img/gallery/${g.id}.webp`; box.querySelector('.lb-count').textContent = `${pad(i + 1)} / ${pad(GALLERY.length)}`; };
   box.innerHTML = `<img alt="Архівне фото MTWTU Youth і Молодіжної ради ПРМТУ"><button class="lb-btn lb-prev" type="button" aria-label="Попереднє фото">←</button><button class="lb-btn lb-next" type="button" aria-label="Наступне фото">→</button><button class="lb-btn lb-close" type="button" aria-label="Закрити">✕</button><span class="lb-count"></span>`;
   const close = () => { box.remove(); document.removeEventListener('keydown', key); document.body.classList.remove('lb-open'); };
   const step = d => { i = (i + d + GALLERY.length) % GALLERY.length; show(); };
@@ -556,12 +555,20 @@ function initials(name) { return String(name || '').replace(/[«»"]/g, '').spli
 // the organisation is not repeated when the position already names it («Голова ПРМТУ · ПРМТУ»)
 const stems = t => String(t || '').toLowerCase().replace(/професійн\S*\s+спілк\S*/g, 'профспілк').replace(/[«»"'’.,()]/g, ' ').split(/\s+/).filter(w => w.length > 2).map(w => w.slice(0, w.length <= 5 ? 3 : 5));
 const orgRepeats = (role, org) => { if (!role || !org) return false; const r = new Set(stems(role)), o = stems(org); return o.length > 0 && o.every(w => r.has(w)); };
-function personCard(p) {
-  return `<article class="person">
-    <div class="person-face">${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="Фото: ${esc(p.name)}">` : `<span aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
-    <div><strong>${esc(p.name)}</strong><small>${esc([p.role, orgRepeats(p.role, p.org) ? '' : p.org].filter(Boolean).join(' · ') || 'Посада уточнюється')}</small>
-    ${p.evs.length ? `<span class="person-ev">${p.evs.map(e => `<a href="#/event/${esc(e.id)}">${esc(e.title)}</a>`).join(' · ')}</span>` : ''}</div>
-    ${p.logo ? `<img class="person-logo" loading="lazy" src="${esc(p.logo)}" alt="Логотип: ${esc(p.org || p.name)}">` : ''}
+const EV_SHORT = { '082': 'Відкриття форуму', '083': 'Дискусія «Можливості профспілки»', '085': 'Історія профспілкового руху', '086': 'MTWTU LAW HUB', '092': 'Тренінг «Медіація»', '093': 'Тренінг «CV»', '095': 'Тренінг «Профспілковий органайзинг»' };
+function personCard(p, i) {
+  const role = [p.role, orgRepeats(p.role, p.org) ? '' : p.org].filter(Boolean).join(' · ') || 'Посада уточнюється';
+  const hostN = (S.data.unionize?.tables || []).find(t => t.host && t.host.toLowerCase().replace(/\s+/g, ' ').trim() === p.name.toLowerCase().replace(/\s+/g, ' ').trim())?.n;
+  const evs = p.evs.map(e => ({ e, label: e.unionize || e.id === '088' ? `Unionize${hostN ? ` · веде стіл ${hostN}` : ''}` : EV_SHORT[e.id] || e.title }));
+  return `<article class="person ${i === 0 ? 'person-lead' : ''}">
+    <div class="person-photo">${p.photo ? `<img loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" src="${esc(p.photo)}" alt="${esc(p.name)}" data-fallback="${esc(initials(p.name))}">` : `<span class="person-initials" aria-hidden="true">${esc(initials(p.name))}</span>`}
+      <span class="person-no" aria-hidden="true">${pad(i + 1)}</span></div>
+    <div class="person-body">
+      <h3>${esc(p.name)}</h3>
+      <p class="person-role">${esc(role)}</p>
+      ${evs.length ? `<div class="person-evs"><small>НА ФОРУМІ</small>${evs.map(({ e, label }) => `<a href="#/event/${esc(e.id)}"><b>${esc(e.date.slice(8))}.12</b><span>${esc(label)}</span></a>`).join('')}</div>` : ''}
+      ${p.logo ? `<img class="person-logo" loading="lazy" src="${esc(p.logo)}" alt="Логотип: ${esc(p.org || p.name)}">` : ''}
+    </div>
   </article>`;
 }
 function sponsorsBlock() {
@@ -1157,7 +1164,6 @@ function adminTodo(d) {
   const noGroup = d.participants.filter(p => !p.group).length; if (d.participants.length && noGroup) t.push(['participants', `${noGroup} учасникам не вказано групу доїзду`]);
   const noHost = d.unionize.tables.filter(x => x.n !== 1 && !x.host).length; if (noHost) t.push(['unionize', `Ведучі не вказані для ${noHost} столів`]);
   const sp = d.speakers.filter(s => !s.photo || !s.role).length; if (sp) t.push(['speakers', `У ${sp} спікерів немає фото або посади`]);
-  if (!d.sponsors.length) t.push(['sponsors', 'Додайте спонсорів: лого, 1–2 речення, посилання']);
   const meet = d.transport.filter(x => !x.meet).length; if (meet) t.push(['settings', `Точки і час збору не вказані для ${meet} груп доїзду`]);
   if (!d.settings.coordinator) t.push(['settings', 'Контакт координатора для учасників']);
   if (!d.settings.telegramUrl) t.push(['settings', 'Посилання на Telegram-канал (коли буде)']);
@@ -1527,6 +1533,13 @@ async function loginWithCode(code) {
 const rerender = () => { const y = scrollY; render(); scrollTo(0, y); };
 
 /* ============ events ============ */
+document.addEventListener('error', e => {
+  const img = e.target; if (!(img instanceof HTMLImageElement)) return;
+  const item = img.closest('.mq-item');
+  if (item) { item.remove(); $$('.mq-row').forEach(r => { if (!r.querySelector('.mq-item')) r.remove(); }); if (!$('.mq-item')) $('.marquee')?.remove(); return; }
+  if (img.dataset.fallback) { const sp = document.createElement('span'); sp.className = 'person-initials'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = img.dataset.fallback; img.replaceWith(sp); return; }
+  if (img.closest('.pass-photo, .poster, .ev-photo, .adm-person')) img.style.visibility = 'hidden';
+}, true);
 document.addEventListener('click', async ev => {
   const t = ev.target.closest('button, a'); if (!t) return;
   const d = t.dataset;
