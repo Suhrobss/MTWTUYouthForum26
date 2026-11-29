@@ -97,12 +97,12 @@ const TX = [
   ['day2.name', 'День 2 · 08 грудня', 'Назва дня', 'Навчаємось та граємо'],
   ['day2.tag', 'День 2 · 08 грудня', 'Підзаголовок', 'Нові знання та обмін досвідом'],
   ['day2.note', 'День 2 · 08 грудня', 'Рядок внизу картки (головна)', 'Набираємо швидкість: найнасиченіший день.'],
-  ['day2.sub', 'День 2 · 08 грудня', 'Опис дня (сторінка «Програма»)', 'Дискусії, практичні блоки, Unionize і Bowling Night.'],
+  ['day2.sub', 'День 2 · 08 грудня', 'Опис дня (сторінка «Програма»)', 'Відкриття, дискусія, історія профспілкового руху та MTWTU LAW HUB, Unionize і Bowling Night.'],
   ['day3.small', 'День 3 · 09 грудня', 'Мітка', 'СПІЛЬНА ДІЯ'],
   ['day3.name', 'День 3 · 09 грудня', 'Назва дня', 'Коріння і крила'],
-  ['day3.tag', 'День 3 · 09 грудня', 'Підзаголовок', 'Історія руху, органайзинг на практиці та екскурсія на екоферму'],
+  ['day3.tag', 'День 3 · 09 грудня', 'Підзаголовок', 'Медіація та CV, органайзинг на практиці та екскурсія на екоферму'],
   ['day3.note', 'День 3 · 09 грудня', 'Рядок внизу картки (головна)', 'Від кейсів — до гір і фінальної ночі.'],
-  ['day3.sub', 'День 3 · 09 грудня', 'Опис дня (сторінка «Програма»)', 'Навчання, екскурсія, підсумки та фінальний вечір.'],
+  ['day3.sub', 'День 3 · 09 грудня', 'Опис дня (сторінка «Програма»)', 'Паралельні тренінги, органайзинг, екскурсія, підсумки та фінальний вечір.'],
   ['day4.small', 'День 4 · 10 грудня', 'Мітка', 'ДОРОГА ДОДОМУ'],
   ['day4.name', 'День 4 · 10 грудня', 'Назва дня', 'До зустрічі!'],
   ['day4.tag', 'День 4 · 10 грудня', 'Підзаголовок', 'Виселяємось, підйомник і дорога додому'],
@@ -126,7 +126,7 @@ const TX = [
   ['home.sponsorsTitle', 'Головна · інші блоки', 'Спонсори — заголовок', 'Спонсори та партнери.'],
   ['page.program.k', 'Заголовки сторінок', 'Програма — надпис', '07–10 ГРУДНЯ'],
   ['page.program.t', 'Заголовки сторінок', 'Програма — заголовок', 'Програма'],
-  ['page.program.l', 'Заголовки сторінок', 'Програма — текст', 'Одна програма для всіх. На паралельні сесії записуйтесь у «Мій форум».'],
+  ['page.program.l', 'Заголовки сторінок', 'Програма — текст', 'Одна програма для всіх. На паралельні тренінги 9 грудня записуйтесь у «Мій форум».'],
   ['page.travel.k', 'Заголовки сторінок', 'Доїзд — надпис', 'ЛОГІСТИКА'],
   ['page.travel.t', 'Заголовки сторінок', 'Доїзд — заголовок', 'Твій Плай.'],
   ['page.travel.l', 'Заголовки сторінок', 'Доїзд — текст', 'Як учасники добираються до «Плаю» і де що знаходиться за програмою.'],
@@ -138,8 +138,8 @@ const TX = [
   ['page.updates.l', 'Заголовки сторінок', 'Оголошення — текст', 'Зміни програми, організаційні деталі та важливі повідомлення — в одному місці.'],
   ['page.me.k', 'Заголовки сторінок', 'Мій форум — надпис', 'ОСОБИСТЕ'],
   ['page.me.t', 'Заголовки сторінок', 'Мій форум — заголовок (до входу)', 'Мій форум.'],
-  ['page.me.l', 'Заголовки сторінок', 'Мій форум — текст (до входу)', 'Ваш стіл, ваші сесії, ваша група доїзду й особистий розклад — за персональним кодом від організаторів.'],
-  ['page.me.l2', 'Заголовки сторінок', 'Мій форум — текст (після входу)', 'Це ваш персональний форум: сесії, місце на Unionize, група доїзду й розклад по днях.'],
+  ['page.me.l', 'Заголовки сторінок', 'Мій форум — текст (до входу)', 'Ваш стіл, ваш тренінг, ваша група доїзду й особистий розклад — за персональним кодом від організаторів.'],
+  ['page.me.l2', 'Заголовки сторінок', 'Мій форум — текст (після входу)', 'Це ваш персональний форум: тренінг, місце на Unionize, доїзд, проживання, команда й розклад по днях.'],
   ['page.more.t', 'Заголовки сторінок', 'Меню «Ще» — заголовок', 'Ще.'],
   ['page.more.l', 'Заголовки сторінок', 'Меню «Ще» — текст', 'Усі розділи форуму.'],
   ['travel.locTitle', 'Сторінка «Доїзд»', 'Локація — заголовок', 'Гірськолижний комплекс «Плай»'],
@@ -147,18 +147,18 @@ const TX = [
   ['travel.routesTitle', 'Сторінка «Доїзд»', 'Групи доїзду — заголовок', 'Три шляхи до «Плаю».'],
   ['travel.back', 'Сторінка «Доїзд»', 'Повернення — по рядку: дата | текст', '10 грудня · 15:00 | Виїзд автобусом з «Плаю» до Одеси (після обіду 14:00–15:00).\n11 грудня · 05:00 | Орієнтовне прибуття до Одеси.\n11 грудня | Учасники з Ізмаїла: автобус Одеса → Ізмаїл (час уточнюється).', 'list'],
   ['travel.placesTitle', 'Сторінка «Доїзд»', 'Основні місця — заголовок', 'Основні місця.'],
-  ['travel.places', 'Сторінка «Доїзд»', 'Основні місця — по рядку: назва | опис', 'Велика зала | Відкриття, Unionize та загальні сесії.\nМала зала | Паралельні тренінги.\nРесторан | Основні прийоми їжі.\nБоулінг | Bowling Night 8 грудня.\nРецепція / готель | Прибуття й поселення до 16:00, реєстрація 7 грудня о 17:00, виселення 10 грудня о 09:00.\nЕкоферма «Плай» | Екскурсія 9 грудня, 14:30–17:30.\nРесторан «Карпатська ружа» | Вечеря для запрошених гостей 9 грудня.', 'list'],
+  ['travel.places', 'Сторінка «Доїзд»', 'Основні місця — по рядку: назва | опис', 'Велика зала | Відкриття, LAW HUB, Unionize, тренінг «CV» та загальні події.\nМала зала | Тренінг «Медіація» 9 грудня.\nРесторан | Основні прийоми їжі.\nБоулінг | Bowling Night 8 грудня.\nРецепція / готель | Прибуття й поселення до 16:00, реєстрація 7 грудня о 17:00, виселення 10 грудня о 09:00.\nЕкоферма «Плай» | Екскурсія 9 грудня, 14:30–17:30.\nРесторан «Карпатська ружа» | Вечеря для запрошених гостей 9 грудня.', 'list'],
   ['travel.safety', 'Сторінка «Доїзд»', 'Плашка безпеки (порожньо — не показувати)', 'Маршрути та безпека: не використовуйте цю сторінку як схему евакуації або укриттів. Вказівки на випадок тривоги повідомлятимуть лише після підтвердження з організаторами й адміністрацією комплексу.', 'text'],
   ['info.transfer', 'Сторінка «Корисне»', 'Трансфер — по рядку: дата | текст', '06 грудня · 10:00 | Учасники з Ізмаїла: автобус від залізничного вокзалу до Одеси. Учасники з Ізмаїла та Києва — готель Leomare.\n06 грудня · 22:30 | Спільний автобус Одеса → «Плай», збір — Гагарін Плаза.\n10 грудня · 15:00 | Виїзд автобусом з «Плаю» до Одеси.\n11 грудня · 05:00 | Орієнтовний час прибуття до Одеси.', 'list'],
   ['info.help', 'Сторінка «Корисне»', 'Допомога — коли контакт координатора не вказано', 'Контакт координатора з’явиться тут найближчим часом.'],
   ['info.warn', 'Сторінка «Корисне»', 'Плашка «Важливо» (порожньо — не показувати)', 'Інформація щодо укриття, екстрених контактів і порядку дій під час тривоги буде додана тільки після офіційного підтвердження.', 'text'],
-  ['info.faq', 'Сторінка «Корисне»', 'FAQ — по рядку: питання | відповідь | посилання | текст посилання', 'Де й коли проходить форум? | 7–10 грудня 2026 року, ГК «Плай», с. Плав’я, Львівська область. | #/travel | Локації\nЯк записатися на паралельну сесію? | Увійдіть у «Мій форум» за персональним кодом від організаторів і оберіть сесію. У кожній 25 місць, тож краще записатися швидше. | #/me | Мій форум\nДе моє місце на Unionize? | Після входу в «Мій форум» ви бачите свій стіл, місце й сусідів на схемі залу. | #/event/088 | Unionize\nДе перевіряти зміни програми? | Оперативні повідомлення публікуються в оголошеннях. | #/updates | Оголошення\nНе знайшов відповіді? | Запитай Юніончика. Якщо він не знає точної відповіді, питання піде організаторам, а відповідь прийде сюди ж. | #/ask | Запитати', 'list'],
+  ['info.faq', 'Сторінка «Корисне»', 'FAQ — по рядку: питання | відповідь | посилання | текст посилання', 'Де й коли проходить форум? | 7–10 грудня 2026 року, ГК «Плай», с. Плав’я, Львівська область. | #/travel | Локації\nЯк записатися на паралельний тренінг? | Паралельні тренінги «Медіація» і «CV» — 9 грудня о 10:00, по 28 місць у кожному. Оберіть тренінг у «Мій форум»: місця обмежені, тож краще записатися швидше. | #/me | Мій форум\nДе моє місце на Unionize? | Після входу в «Мій форум» ви бачите свій стіл, місце й сусідів на схемі залу. | #/event/088 | Unionize\nДе перевіряти зміни програми? | Оперативні повідомлення публікуються в оголошеннях. | #/updates | Оголошення\nНе знайшов відповіді? | Запитай Юніончика. Якщо він не знає точної відповіді, питання піде організаторам, а відповідь прийде сюди ж. | #/ask | Запитати', 'list'],
   ['ask.kicker', 'Юніончик', 'Надпис над заголовком', 'ПОМІЧНИК ФОРУМУ · ЮНІОНЧИК'],
   ['ask.title', 'Юніончик', 'Заголовок', 'Запитай форум.'],
   ['ask.lead', 'Юніончик', 'Текст під заголовком', 'Юніончик відповідає лише з програми, оголошень і відповідей організаторів. Якщо він не знає точно — передасть питання організаторам, і відповідь прийде сюди.', 'text'],
   ['ask.placeholder', 'Юніончик', 'Підказка в полі вводу', 'Наприклад: коли виїзд з Ізмаїла?'],
   ['ask.fine', 'Юніончик', 'Дрібний текст під полем', 'Юніончик може помилятися — перевіряй важливе в «Оголошеннях». Не вводь особисті дані.'],
-  ['ask.suggestions', 'Юніончик', 'Кнопки-підказки — по одній на рядок', 'Що відбувається зараз?\nЯк записатися на паралельну сесію?\nДе моє місце на Unionize?\nКоли Bowling Night?\nЯк доїхати з Ізмаїла?\nХто ведучі столів Unionize?', 'list'],
+  ['ask.suggestions', 'Юніончик', 'Кнопки-підказки — по одній на рядок', 'Що відбувається зараз?\nЯк записатися на паралельний тренінг?\nДе моє місце на Unionize?\nКоли Bowling Night?\nЯк доїхати з Ізмаїла?\nХто ведучі столів Unionize?', 'list'],
   ['uni.tips', 'Юніончик', 'Що Юніончик каже в бульбашці — по одній фразі на рядок', 'Спитай, що зараз відбувається\nЗнаю, де твій стіл на Unionize\nПідкажу, коли автобус\nРозкажу про будь-якого спікера\nНе знаю відповіді — спитаю організаторів\nСпитай про паралельні тренінги', 'list'],
   ['foot.org', 'Футер (низ кожної сторінки)', 'Перший рядок', 'MTWTU Youth Forum 2026 · Молодіжна рада ПРМТУ'],
   ['foot.place', 'Футер (низ кожної сторінки)', 'Другий рядок', 'ГК «Плай» · 07–10.12.2026'],
@@ -168,7 +168,7 @@ const TXD = Object.fromEntries(TX.map(x => [x[0], x[3]]));
 const T = k => { const v = S.data?.texts?.[k]; return typeof v === 'string' ? v : (TXD[k] ?? ''); };
 const TL = k => T(k).split('\n').map(x => x.trim()).filter(Boolean);
 const TP = k => TL(k).map(x => x.split('|').map(y => y.trim()));
-const HIGHLIGHTS = ['082', '085', '086', '088', '08d', '093', '095', '097', '09a'];
+const HIGHLIGHTS = ['082', '085', '086', '088', '08d', '092', '093', '095', '09a'];
 const GALLERY = ['forum.jpg', 'FIL_1376.jpg', 'img-77.jpg'].map(f => 'https://raw.githubusercontent.com/Suhrobss/MY/main/images/' + f);
 const PEOPLE_ROLES = { 'Олег Григорюк': 'Голова ПРМТУ' };
 
@@ -195,7 +195,8 @@ const chapterOf = d => CHAPTERS.find(c => (CHAPTER_DAYS[c.id] || [c.id]).include
 const fmtDate = iso => { try { return new Intl.DateTimeFormat('uk-UA', { timeZone: 'Europe/Kyiv', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)); } catch { return ''; } };
 const isMinor = e => !e.feature && !HIGHLIGHTS.includes(e.id);
 const CATS = { participant: 'Учасник', guest: 'Запрошений гість', staff: 'Апарат', escort: 'Супровід' };
-const grpMine = e => !!S.me && (S.me.group === e.group || (e.group === 'guests' && S.me.category === 'guest'));
+const PRIVATE_GROUPS = new Set(['vip', 'kyivcar']);
+const grpMine = e => !!S.me && (S.me.group === e.group || S.me.ptransfer === e.group || (e.group === 'guests' && S.me.category === 'guest'));
 const forMe = e => !e.group || !S.me || grpMine(e);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -238,7 +239,7 @@ const trailShape = (t, size = 14) => {
 
 /* ============ state ============ */
 const S = {
-  data: store.get('plai:cache', null),
+  data: null,
   offline: false,
   me: null,
   asker: store.get('plai:asker', '') || (() => { const a = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); store.set('plai:asker', a); return a; })(),
@@ -250,7 +251,7 @@ const S = {
   filter: 'all',
   route: { name: 'home', arg: '' }
 };
-const events = () => (S.data?.events || []);
+const events = () => (S.data?.events || []).filter(e => !PRIVATE_GROUPS.has(e.group) || grpMine(e));
 const evById = id => events().find(e => e.id === id);
 
 function toast(msg) {
@@ -265,13 +266,38 @@ async function api(url, opts = {}) {
 }
 
 /* ============ data ============ */
+function gate() {
+  topoStop?.(); topoStop = null;
+  document.title = 'Вхід · MTWTU Youth Forum 2026';
+  document.body.classList.add('gated');
+  $('#app').dataset.view = 'gate';
+  $('#app').innerHTML = `<section class="gate wrap">
+    <div class="gate-card">
+      <div class="gate-uni">${uni('uni-xl', true)}<span class="uni-say" data-uni-say>Привіт! Я Юніончик. Введи свій код — і я покажу тобі форум</span></div>
+      <div class="gate-form">
+        <span class="kicker">MTWTUYOUTH FORUM 2026 · ГК «ПЛАЙ» · <span style="white-space:nowrap">07–10.12.2026</span></span>
+        <h1>Сайт для учасників форуму.</h1>
+        <p>Увійдіть за персональним кодом, який надіслали організатори. Це ваш особистий форум: програма, ваш стіл на Unionize, доїзд, проживання, команда й Юніончик.</p>
+        <form id="code-form" class="gate-login">
+          <label class="field"><span>Персональний код</span><input name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="PLAI-XXXX" required></label>
+          <button class="btn btn-lift full" type="submit">Увійти ${ic('arrow')}</button>
+        </form>
+        <p class="fine">Немає коду або він не працює — зверніться до організаторів форуму.</p>
+      </div>
+    </div>
+    <p class="gate-foot">MTWTU Youth Forum 2026 · Молодіжна рада ПРМТУ · <a href="#/admin">Організаторам</a></p>
+  </section>`;
+  $$('.dock, .top').forEach(el => { el.hidden = true; });
+}
+const authed = () => !!S.me || !!S.admin.me?.admin;
 async function load(silent = false) {
   try {
     const d = await api('/api/public');
     const prevLatest = S.data?.announcements?.[0]?.id;
     S.data = d; S.offline = false; store.set('plai:cache', d);
     if (silent && d.announcements[0] && d.announcements[0].id !== prevLatest) toast('Нове оголошення організаторів');
-  } catch {
+  } catch (e) {
+    if (e.status === 401) { S.data = null; store.set('plai:cache', null); return false; }
     S.offline = true;
     if (!S.data) { $('#app').innerHTML = `<div class="wrap empty"><h2>Не вдалося завантажити дані</h2><p>Перевірте з’єднання та спробуйте ще раз.</p><button class="btn" data-act="reload">Повторити</button></div>`; return false; }
   }
@@ -290,8 +316,9 @@ function liveState() {
   const now = mins(time);
   const list = sortEv(events().filter(e => e.status !== 'canceled' && (e.group ? grpMine(e) : true)));
   let current = null, next = null;
+  const nextStart = e => { const t = list.find(x => x.date === e.date && x !== e && x.start && mins(x.start) > mins(e.start)); return t ? mins(t.start) : null; };
   for (const e of list) {
-    const s = mins(e.start), en = endMins(e);
+    const s = mins(e.start), en = endMins(e) ?? (s != null ? nextStart(e) : null);
     if (e.date === day && s != null && en != null && now >= s && now < en) current ||= e;
     const startsLater = e.date > day || (e.date === day && s != null && s > now);
     if (!next && startsLater && e.start) next = e;
@@ -459,8 +486,8 @@ function viewHome() {
         <a class="btn btn-lift" href="#/ask">${esc(T('home.uniBtn'))} ${ic('arrow')}</a>
       </div>
       <div class="claude-demo" aria-hidden="true">
-        <div class="bubble me">Що в мене 8 грудня о 12:00?</div>
-        <div class="bubble ai">${uni('uni-sm')}<span>О 12:00 — дві паралельні сесії: тренінги <b>«Медіація»</b> (Мала зала) і <b>«CV»</b> (Велика зала), до 25 учасників у кожному. Записатися можна в «Мій форум».</span></div>
+        <div class="bubble me">Що в мене 9 грудня о 10:00?</div>
+        <div class="bubble ai">${uni('uni-sm')}<span>О 10:00 — два паралельні тренінги: <b>«Медіація»</b> (Мала зала) і <b>«CV»</b> (Велика зала), до 28 учасників у кожному. Записатися можна в «Мій форум».</span></div>
         <div class="chips">${TL('ask.suggestions').slice(0, 3).map(s => `<span>${esc(s)}</span>`).join('')}</div>
       </div>
     </div>
@@ -525,15 +552,30 @@ function dayProfile(list, day) {
   const x = m => ((Math.min(Math.max(m, from), to) - from) / (to - from)) * W;
   const pts = [[0, H]];
   const peaks = [];
-  for (const e of list) {
-    const s = mins(e.start) ?? (mins(e.end) ? mins(e.end) - 60 : null), en = endMins(e) ?? (s != null ? s + 60 : null);
-    if (s == null) continue;
+  let prevEnd = null;
+  list.forEach((e, i) => {
+    // events listed back-to-back without a time between them (e.g. history → LAW HUB, 12:00–13:45) share the interval
+    const nx = list[i + 1];
+    let s = mins(e.start) ?? (e.end ? prevEnd ?? mins(e.end) - 60 : null);
+    if (s == null) return;
+    let en = endMins(e);
+    if (en == null) en = nx && !nx.start && nx.end ? Math.round((s + mins(nx.end)) / 2) : nx && nx.start && mins(nx.start) > s ? Math.min(mins(nx.start), s + 120) : s + 60;
+    prevEnd = en;
     const h = e.feature ? 92 : HIGHLIGHTS.includes(e.id) ? 80 : /Кава|Сніданок|Обід|Вечеря/.test(e.title) ? 22 : 45;
     const mid = (x(s) + x(en)) / 2;
+    const twin = peaks.find(p => Math.abs(p.x - mid) < 1);
+    if (twin) { if (h >= 80) twin.label += ' · ' + (e.category || e.title); return; }
     pts.push([x(s), H - 6], [mid, H - h], [x(en), H - 6]);
-    if (h >= 80) peaks.push({ e, x: mid, y: H - h });
-  }
+    if (h >= 80) peaks.push({ e, x: mid, y: H - h, label: e.category || e.title });
+  });
   pts.push([W, H]);
+  // labels of neighbouring peaks must not overlap: a label that would touch the previous one drops to a second row
+  const lw = p => p.label.length * 7.8 + 18;
+  const last = [null, null];
+  peaks.sort((p, q) => p.x - q.x).forEach(p => {
+    const hit = r => last[r] && p.x - last[r].x < (lw(p) + lw(last[r])) / 2 + 8;
+    p.row = hit(0) ? (hit(1) ? 0 : 1) : 0; last[p.row] = p;
+  });
   const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + 'Z';
   const L = liveState();
   const nowX = L.day === day ? x(L.now) : null;
@@ -544,24 +586,29 @@ function dayProfile(list, day) {
       <g class="pf-ticks">${ticks}</g>
       ${nowX != null ? `<line class="pf-now" x1="${nowX}" x2="${nowX}" y1="-10" y2="${H}"/>` : ''}
     </svg>
-    <div class="pf-labels">${peaks.map(p => `<a href="#/event/${esc(p.e.id)}" style="left:${(p.x / W * 100).toFixed(2)}%;top:${(((p.y + 10) / (H + 34)) * 100).toFixed(2)}%">${esc(p.e.category || p.e.title)}</a>`).join('')}</div>
+    <div class="pf-labels">${peaks.map(p => `<a href="#/event/${esc(p.e.id)}" class="${p.row ? 'lo' : ''}" style="left:${(p.x / W * 100).toFixed(2)}%;top:${(((p.y + 10) / (H + 34)) * 100).toFixed(2)}%">${esc(p.label)}</a>`).join('')}</div>
     <figcaption>Профіль дня</figcaption>
   </figure>`;
 }
 
 const slotKeyOf = e => e.date + ' ' + e.start;
 const slotClosed = slot => { const [d, t] = slot.split(' '); return Date.now() >= Date.parse(`${d}T${t}:00+02:00`); };
+const BLOCK_TEXT = {
+  org: 'Вам не потрібно реєструватися на паралельні тренінги — ви в команді організаторів форуму. Дякуємо, що робите цей форум можливим! 💙',
+  speaker: 'Вам не потрібно реєструватися — у цей час ви проводите тренінг. Дякуємо, що ділитеся досвідом з молоддю! 💙'
+};
 function sessionBar(slot, group) {
+  if (S.me?.sessionBlock) return `<div class="signup signup-note"><span>${ic('info')}</span><p>${esc(BLOCK_TEXT[S.me.sessionBlock])}</p></div>`;
   const counts = S.data.sessionCounts || {};
   const mine = S.me?.sessions?.[slot];
   const closed = slotClosed(slot);
   return `<div class="signup">
-    <div class="signup-head"><b>${mine ? 'Ви записані ✓' : 'Запис на паралельну сесію'}</b><span>${closed ? 'Запис закрито' : 'Місця обмежені — записуйтесь швидше'}</span></div>
+    <div class="signup-head"><b>${mine ? 'Ви записані ✓' : 'Запис на паралельний тренінг'}</b><span>${closed ? 'Запис закрито' : 'Місця обмежені — записуйтесь швидше'}</span></div>
     <div class="signup-opts">${group.map(e => {
       const n = counts[e.id] || 0, cap = e.capacity || 25, left = Math.max(0, cap - n), on = mine === e.id, full = left === 0 && !on;
       return `<div class="signup-opt ${on ? 'on' : ''}">
         <div class="signup-info"><strong>${esc(e.title)}</strong><small>${esc(e.venue || '')} · ${left > 0 ? `залишилось ${left} з ${cap}` : 'місць немає'}</small><span class="meter" aria-hidden="true"><i style="width:${Math.min(100, n / cap * 100).toFixed(0)}%"></i></span></div>
-        ${S.me && !closed ? (on ? `<button class="btn btn-ghost" data-sess="${esc(slot)}" data-ev="">Скасувати</button>` : `<button class="btn btn-lift" data-sess="${esc(slot)}" data-ev="${esc(e.id)}" ${full ? 'disabled' : ''}>${mine ? 'Перейти сюди' : 'Записатися'}</button>`) : on ? '<span class="status s-confirmed">Ваша сесія</span>' : ''}
+        ${S.me && !closed ? (on ? `<button class="btn btn-ghost" data-sess="${esc(slot)}" data-ev="">Скасувати</button>` : `<button class="btn btn-lift" data-sess="${esc(slot)}" data-ev="${esc(e.id)}" ${full ? 'disabled' : ''}>${mine ? 'Перейти сюди' : 'Записатися'}</button>`) : on ? '<span class="status s-confirmed">Ваш тренінг</span>' : ''}
       </div>`;
     }).join('')}</div>
     ${S.me ? '' : `<a class="link" href="#/me">Увійдіть у «Мій форум» за персональним кодом, щоб записатися ${ic('arrow')}</a>`}
@@ -570,18 +617,18 @@ function sessionBar(slot, group) {
 function unionizeMap() {
   const tables = S.data.unionize?.tables || [];
   const me = S.me;
-  const pos = i => ({ x: 130 + (i % 3) * 270, y: 130 + Math.floor(i / 3) * 250 });
-  const g = tables.map((t, i) => {
-    const { x, y } = pos(i), mine = me?.table === t.n, cap = t.capacity;
+  const pos = n => n === 1 ? { x: 400, y: 150 } : { x: n % 2 === 0 ? 215 : 585, y: 380 + Math.floor((n - 2) / 2) * 230 };
+  const g = [...tables].sort((a, b) => a.n - b.n).map(t => {
+    const { x, y } = pos(t.n), mine = me?.table === t.n || me?.host?.n === t.n, cap = t.capacity;
     const seats = Array.from({ length: cap }, (_, k) => {
       const a = -Math.PI / 2 + (k + 1) * 2 * Math.PI / (cap + 1), sx = (x + 80 * Math.cos(a)).toFixed(1), sy = (y + 80 * Math.sin(a)).toFixed(1);
       const isMe = mine && me.seat === k + 1, filled = k < (t.taken || 0);
       return `<circle cx="${sx}" cy="${sy}" r="12" class="seat ${isMe ? 'me' : filled ? 'taken' : ''}"/>${isMe ? `<text x="${sx}" y="${(+sy + 4).toFixed(1)}" class="seat-me-t">Ви</text>` : ''}`;
     }).join('');
     const label = t.host || (t.n === 1 ? (t.label || 'Керівництво') : '');
-    return `<g class="utable ${mine ? 'mine' : ''}"><circle cx="${x}" cy="${y}" r="54" class="tbl"/><rect x="${x - 10}" y="${y - 104}" width="20" height="20" rx="5" class="host"/>${seats}<text x="${x}" y="${y - 4}" class="tn">Стіл ${t.n}</text><text x="${x}" y="${y + 17}" class="tl">${esc(label.length > 19 ? label.slice(0, 18) + '…' : label)}</text></g>`;
+    return `<g class="utable ${mine ? 'mine' : ''}"><circle cx="${x}" cy="${y}" r="54" class="tbl"/><rect x="${x - 10}" y="${y - 104}" width="20" height="20" rx="5" class="host ${me?.host?.n === t.n ? 'me' : ''}"/>${seats}<text x="${x}" y="${y - 4}" class="tn">Стіл ${t.n}</text><text x="${x}" y="${y + 17}" class="tl">${esc(label.length > 19 ? label.slice(0, 18) + '…' : label)}</text></g>`;
   }).join('');
-  return `<figure class="umap"><svg viewBox="0 0 800 760" role="img" aria-label="Схема залу Unionize: 9 столів, вид зверху">${g}</svg>
+  return `<figure class="umap"><svg viewBox="0 0 800 1200" role="img" aria-label="Схема залу Unionize: стіл 1 вгорі по центру, нижче пари столів 2–3, 4–5, 6–7, 8–9 один навпроти одного">${g}</svg>
     <figcaption><span><i class="lg lg-host"></i>Ведучий</span><span><i class="lg lg-taken"></i>Зайняте місце</span><span><i class="lg lg-me"></i>Ваше місце</span></figcaption></figure>`;
 }
 function unionizePanel() {
@@ -612,7 +659,7 @@ function viewProgram(day) {
     const past = (L.day === day && group.every(e => endMins(e) != null && endMins(e) <= L.now)) || L.day > day;
     const parallel = group.length > 1 && group.every(e => e.track === 'parallel');
     return `<section class="slot ${isNow ? 'is-now' : ''} ${past ? 'is-past' : ''}">
-      <div class="slot-time"><b>${esc(time.split('#')[0])}</b>${group[0].group ? `<small>${esc(GROUP_LABEL[group[0].group] || '')}</small>` : ''}${parallel ? '<small>Паралельні сесії</small>' : ''}${isNow ? '<small class="now-tag"><span class="live-dot"></span>зараз</small>' : ''}</div>
+      <div class="slot-time"><b>${esc(time.split('#')[0])}</b>${group[0].group ? `<small>${esc(GROUP_LABEL[group[0].group] || '')}</small>` : ''}${parallel ? '<small>Паралельні тренінги</small>' : ''}${isNow ? '<small class="now-tag"><span class="live-dot"></span>зараз</small>' : ''}</div>
       <div><div class="slot-cards ${group.length > 1 ? 'two' : ''}">${group.map(e => isMinor(e) && group.length === 1 ? rowMinor(e) : poster(e, 'poster-row')).join('')}</div>
       ${parallel ? sessionBar(slotKeyOf(group[0]), group) : ''}</div>
     </section>`;
@@ -638,7 +685,7 @@ function viewProgram(day) {
   ${footer()}`;
 }
 function rowMinor(e) {
-  return `<a class="minor" href="#/event/${esc(e.id)}"><span>${esc(e.title)}</span><small>${e.date === '2026-12-06' || e.date === '2026-12-11' ? esc(e.date.slice(8)) + '.12 · ' : ''}${esc(formatRange(e))}${e.venue ? ' · ' + esc(e.venue) : ''}</small><span class="status s-${esc(e.status)}">${statusLabel(e.status)}</span></a>`;
+  return `<a class="minor" href="#/event/${esc(e.id)}"><span>${esc(e.title)}</span><small>${e.date === '2026-12-06' || e.date === '2026-12-11' ? esc(e.date.slice(8)) + '.12 · ' : ''}${esc(formatRange(e))}${e.venue ? ' · ' + esc(e.venue) : ''}</small>${e.status === 'canceled' ? `<span class="status s-canceled">${statusLabel(e.status)}</span>` : ''}</a>`;
 }
 
 function viewEvent(id) {
@@ -679,7 +726,7 @@ function viewEvent(id) {
         <div><dt>Час</dt><dd>${esc(formatRange(e))}</dd></div>
         <div><dt>Місце</dt><dd>${esc(e.venue || 'Уточнюється')}</dd></div>
         ${e.status !== 'tentative' ? `<div><dt>Статус</dt><dd><span class="status s-${esc(e.status)}">${statusLabel(e.status)}</span></dd></div>` : ''}
-        ${e.track === 'parallel' ? `<div><dt>Формат</dt><dd>Паралельна сесія${e.capacity ? `, ${e.capacity} місць` : ''}</dd></div>` : ''}
+        ${e.track === 'parallel' ? `<div><dt>Формат</dt><dd>Паралельний тренінг${e.capacity ? `, ${e.capacity} місць` : ''}</dd></div>` : ''}
         ${e.speakerNames ? `<div><dt>Учасники / спікери</dt><dd>${esc(e.speakerNames)}</dd></div>` : ''}
       </dl>
       <div class="facts-act">
@@ -821,7 +868,7 @@ function myAgenda() {
   else if (me.group === 'kyiv') items.push({ date: '2026-12-06', time: '', title: 'Дорога з Києва до Одеси', sub: 'Учасники з Києва добираються до Одеси. Розміщення в готелі Leomare (вул. Генуезька, 3б), о 22:30 — спільний автобус до «Плаю» разом з усіма.', kind: 'travel' });
   for (const e of sortEv(events())) {
     if (e.status === 'canceled' || !forMe(e)) continue;
-    if (isGuest && !me.group && ['061', '062', '063', '105', '111', '113'].includes(e.id)) continue;
+    if (!me.group && ['061', '062', '063', '105', '111', '113'].includes(e.id)) continue;
     if (isGuest && e.id === '098') continue;
     if (mine.has(e.id)) { items.push({ date: e.date, time: e.start || (e.end ? 'до ' + e.end : ''), title: e.title, sub: roleSub(e), kind: 'mine', link: '#/event/' + e.id }); continue; }
     if (e.track === 'parallel' && e.start && slots.get(slotKeyOf(e))?.some(x => mine.has(x.id))) continue;
@@ -832,9 +879,11 @@ function myAgenda() {
     if (e.track === 'parallel' && e.start) {
       const k = slotKeyOf(e); const chosen = me.sessions?.[k];
       if (chosen && chosen !== e.id) continue;
-      if (!chosen) { if (slots.get(k)[0].id !== e.id) continue; items.push({ date: e.date, time: e.start, title: 'Оберіть паралельну сесію', sub: slots.get(k).map(x => x.title).join(' або '), kind: 'choose', link: '#/event/' + e.id }); continue; }
-      items.push({ date: e.date, time: e.start, title: e.title, sub: `${e.venue || ''} · ваша сесія`, kind: 'mine', link: '#/event/' + e.id }); continue;
+      if (!chosen && me.sessionBlock) { if (slots.get(k)[0].id !== e.id) continue; const own = slots.get(k).find(x => (x.speakerNames || '').includes(me.name)); items.push({ date: e.date, time: e.start, title: own ? own.title : 'Паралельні тренінги', sub: own ? (own.venue || '') + ' · ви проводите тренінг' : slots.get(k).map(x => x.title).join(' і '), kind: own ? 'mine' : 'main', link: '#/event/' + (own || e).id }); continue; }
+      if (!chosen) { if (slots.get(k)[0].id !== e.id) continue; items.push({ date: e.date, time: e.start, title: 'Оберіть паралельний тренінг', sub: slots.get(k).map(x => x.title).join(' або '), kind: 'choose', link: '#/event/' + e.id }); continue; }
+      items.push({ date: e.date, time: e.start, title: e.title, sub: `${e.venue || ''} · ваш тренінг`, kind: 'mine', link: '#/event/' + e.id }); continue;
     }
+    if (e.id === '073' && me.team) { items.push({ date: e.date, time: e.start, title: e.title, sub: `${e.venue} · представлення вашої команди «${me.team}»`, kind: 'mine', link: '#/event/' + e.id }); continue; }
     items.push({ date: e.date, time: e.start || (e.end ? 'до ' + e.end : ''), title: e.title, sub: e.unionize && hostN ? `${e.venue} · ви ведете стіл ${hostN}` : e.unionize && me.table ? `${e.venue} · стіл ${me.table}, місце ${me.seat}` : (e.venue || ''), kind: e.unionize && hostN ? 'mine' : isMinor(e) ? 'minor' : 'main', link: '#/event/' + e.id });
   }
   const days = [...new Set(items.map(i => i.date))];
@@ -860,34 +909,77 @@ function viewMe() {
   const uni8 = evById('088');
   const myEvs = sortEv((me.events || []).map(evById).filter(Boolean));
   const duties = String(me.duties || '').split('\n').map(x => x.trim()).filter(Boolean);
-  const hasRole = me.role || duties.length || myEvs.length || me.host;
+  const speaks = sortEv(events().filter(e => me.name && (e.speakerNames || '').includes(me.name) && !e.unionize));
+  const hasRole = me.role || duties.length || myEvs.length || me.host || speaks.length;
+  const tr = transferInfo(me);
   return `
-  ${pageHead(T('page.me.k'), `Привіт, ${esc(me.name.split(' ')[0] || me.name)}.`, T('page.me.l2'), `<div class="me-tags"><span class="tag cat-${esc(me.category || 'participant')}">${esc(me.categoryLabel || 'Учасник')}</span>${me.role ? `<span class="tag">${esc(me.role)}</span>` : ''}</div>`)}
-  ${hasRole ? `<div class="wrap"><article class="tile tile-ink me-role"><span class="kicker kicker-inv">${ic('star')} МОЯ РОЛЬ НА ФОРУМІ</span>
+  ${me.vip ? pageHead('ГОЛОВА ПРМТУ', 'Вітаємо, пане Олеже!', 'Радіємо бачити вас на форумі. Тут — ваші виступи, розклад, трансфер і контакт персонального координатора.', `<div class="me-tags"><span class="tag tag-gold">${ic('star')} Почесний гість форуму</span></div>`)
+    : pageHead(T('page.me.k'), `Привіт, ${esc(me.name.split(' ')[0] || me.name)}.`, T('page.me.l2'), `<div class="me-tags"><span class="tag cat-${esc(me.category || 'participant')}">${esc(me.categoryLabel || 'Учасник')}</span>${me.role ? `<span class="tag">${esc(me.role)}</span>` : ''}</div>`)}
+  ${me.vip ? `<div class="wrap"><article class="tile vip-card"><span class="kicker">${ic('star')} ДЛЯ ВАС НА ФОРУМІ</span>
+    <div class="vip-grid">
+      <div><small>ВАШІ ВИСТУПИ</small>${speaks.map(e => `<a href="#/event/${esc(e.id)}"><b>${esc(e.date.slice(8))}.12 · ${esc(formatRange(e))}</b><span>${esc(e.title)}</span></a>`).join('') || '<p>—</p>'}</div>
+      <div><small>UNIONIZE</small><p>${me.table ? `Стіл ${me.table}, місце ${me.seat} — разом із запрошеними гостями форуму.` : 'Місце уточнюється.'}</p>
+        <small>ТРАНСФЕР</small><p>${esc(tr.title)}. ${esc(tr.text)}</p>
+        <small>ВАШ КООРДИНАТОР</small><p><b>Сухроб Собіров</b> — <a href="tel:+380977527732">097 75 27 732</a></p>
+        <p class="fine">Ваші питання Юніончику й організаторам надходять із позначкою пріоритету.</p></div>
+    </div></article></div>` : ''}
+  ${hasRole && !me.vip ? `<div class="wrap"><article class="tile tile-ink me-role"><span class="kicker kicker-inv">${ic('star')} МОЯ РОЛЬ НА ФОРУМІ</span>
     <h3>${esc(me.role || me.categoryLabel || 'Учасник')}</h3>
     ${me.host ? `<div class="me-host"><b>Ви ведете стіл №${me.host.n}</b><span>Гра Unionize${uni8 ? ` · ${esc(uni8.date.slice(8))}.12, ${esc(formatRange(uni8))}${uni8.venue ? ', ' + esc(uni8.venue) : ''}` : ''}</span>
       <p>${me.host.seated.length ? `За вашим столом (${me.host.seated.length}): ${me.host.seated.map(n => esc(n.name)).join(', ')}` : 'Учасників за ваш стіл ще не посадили — список з’явиться тут.'}</p></div>` : ''}
     ${duties.length ? `<ul class="me-duties">${duties.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${speaks.length && !me.vip ? `<div class="me-evs"><small>ВИ ВИСТУПАЄТЕ</small>${speaks.map(e => `<a href="#/event/${esc(e.id)}"><b>${esc(e.date.slice(8))}.12 · ${esc(formatRange(e))}</b><span>${esc(e.title)}</span>${ic('arrow')}</a>`).join('')}</div>` : ''}
     ${myEvs.length ? `<div class="me-evs"><small>ВИ ЗАДІЯНІ В ПОДІЯХ</small>${myEvs.map(e => `<a href="#/event/${esc(e.id)}"><b>${esc(e.date.slice(8))}.12 · ${esc(formatRange(e))}</b><span>${esc(e.title)}</span>${ic('arrow')}</a>`).join('')}</div>` : ''}
   </article></div>` : ''}
   <div class="wrap me-grid">
-    <article class="tile"><span class="kicker">${ic(isGuest && !me.transport ? 'compass' : 'bus')} ${me.travel ? 'ВАШ ДОЇЗД' : 'ГРУПА ДОЇЗДУ'}</span><h3>${esc(me.travel ? (me.transport?.title || (isGuest ? 'Автомобілем' : 'Особистий маршрут')) : me.transport?.title || (isGuest ? 'Автомобілем' : 'Уточнюється'))}</h3>
-      <p>${esc(me.travel || me.transport?.note || (isGuest ? 'Запрошені гості добираються до «Плаю» автомобілем. Деталі — в особистому розкладі нижче.' : 'Організатори вкажуть вашу групу.'))}</p>${me.transport ? `<p class="meet"><b>Збір:</b> ${me.transport.meet ? esc(me.transport.meet) : 'точка і час збору уточнюються'}</p>` : ''}</article>
+    <article class="tile"><span class="kicker">${ic(tr.car ? 'compass' : 'bus')} ${esc(tr.kicker)}</span><h3>${esc(tr.title)}</h3>
+      <p>${esc(tr.text)}</p>${me.transport ? `<p class="meet"><b>Збір:</b> ${me.transport.meet ? esc(me.transport.meet) : 'точка і час збору уточнюються'}</p>` : ''}</article>
+    <article class="tile"><span class="kicker">${ic('pin')} ПРОЖИВАННЯ</span><h3>${me.roommates?.length ? 'Разом з: ' + me.roommates.map(esc).join(', ') : 'Окремий номер'}</h3>
+      <p>Номер кімнати ви дізнаєтеся при заселенні на рецепції готелю.</p></article>
     <article class="tile"><span class="kicker">${ic('users')} UNIONIZE</span>${me.host && !me.table ? `<h3>Ви ведете стіл ${me.host.n}</h3><p>${me.host.seated.length ? `За столом: ${me.host.seated.map(n => esc(n.name)).join(', ')}` : 'Розсадку опублікують організатори.'}</p>` : `<h3>${me.table ? `Стіл ${me.table} · місце ${me.seat}` : 'Місце ще не призначене'}</h3>
       ${me.table ? `<p>Ведучий: ${esc(me.tableInfo?.host || 'уточнюється')}${me.table === 1 ? ` · ${esc(me.tableInfo?.label || 'керівництво та гості')}` : ''}</p>${me.neighbours.length ? `<p class="fine">За столом: ${me.neighbours.map(n => esc(n.name)).join(', ')}</p>` : ''}` : '<p>Розсадку опублікують організатори.</p>'}`}
       <a class="link" href="#/event/088">Схема залу ${ic('arrow')}</a></article>
-    ${me.team || me.room ? `<article class="tile"><span class="kicker">${ic('info')} ДЕТАЛІ</span>${me.team ? `<h3>Команда: ${esc(me.team)}</h3>` : ''}${me.room ? `<p>Кімната: ${esc(me.room)}</p>` : ''}</article>` : ''}
   </div>
-  ${slots.size ? `<section class="wrap sec"><div class="sec-head"><span class="kicker">ПАРАЛЕЛЬНІ СЕСІЇ</span><h2>Ваш вибір.</h2><p>По 25 місць у кожній сесії. Запис відкритий до початку сесії, але місця закінчуються — записуйтесь швидше.</p></div>
+  ${me.team ? teamCard(me) : ''}
+  ${slots.size ? `<section class="wrap sec"><div class="sec-head"><span class="kicker">ПАРАЛЕЛЬНІ ТРЕНІНГИ · 9 ГРУДНЯ</span><h2>${me.sessionBlock ? 'Паралельні тренінги.' : 'Ваш вибір.'}</h2>${me.sessionBlock ? '' : `<p>9 грудня о 10:00 — «Медіація» або «CV», по ${Math.max(...[...slots.values()].flat().map(e => e.capacity || 0))} місць у кожному. Запис відкритий до початку тренінгу, але місця закінчуються — записуйтесь швидше.</p>`}</div>
     ${[...slots].map(([k, g]) => `<div class="me-slot"><h3>${esc(k.slice(8, 10))} грудня · ${esc(k.slice(11))}</h3>${sessionBar(k, g)}</div>`).join('')}
   </section>` : ''}
-  <section class="wrap sec"><div class="sec-head"><span class="kicker">МІЙ ДЕНЬ</span><h2>Особистий розклад.</h2><p>Спільна програма разом із вашими сесіями, місцем і доїздом.</p></div>
+  <section class="wrap sec"><div class="sec-head"><span class="kicker">МІЙ ДЕНЬ</span><h2>Особистий розклад.</h2><p>Спільна програма разом із вашим тренінгом, місцем на Unionize і доїздом.</p></div>
     <div class="agenda">${myAgenda()}</div></section>
   <section class="wrap sec"><div class="sec-head"><span class="kicker">ПИТАННЯ</span><h2>Мої питання організаторам.</h2></div>
     ${qs.length ? `<div class="feed">${qs.map(questionCard).join('')}</div>` : `<p class="fine">Поки немає. Якщо Юніончик не знає відповіді, ваше питання з’явиться тут разом із відповіддю організаторів.</p>`}
     <div class="row-btns"><a class="btn btn-lift" href="#/ask">Запитати Юніончика ${ic('arrow')}</a><button class="btn btn-ghost" data-act="me-logout">Вийти</button></div>
   </section>
   ${footer()}`;
+}
+function transferInfo(me) {
+  if (me.ptransfer === 'vip') return { kicker: 'ВАШ ТРАНСФЕР', title: 'Індивідуальний трансфер', text: 'Одеса — ГК «Плай»: виїзд 7 грудня о 06:00. Назад: ГК «Плай» — Одеса, 10 грудня о 06:00. Місце зустрічі повідомить координатор.', car: true };
+  if (me.ptransfer === 'kyivcar') return { kicker: 'ВАШ ТРАНСФЕР', title: 'Трансфер автомобілем', text: 'Київ — ГК «Плай»: виїзд 7 грудня о 07:00. Назад: ГК «Плай» — Київ, 10 грудня — час і місце зустрічі повідомлять організатори.', car: true };
+  if (me.transport) return { kicker: 'ГРУПА ДОЇЗДУ', title: me.transport.title, text: me.transport.note || '' };
+  return { kicker: 'ДОЇЗД', title: 'Уточнюється', text: 'Деталі вашого доїзду повідомлять організатори форуму.' };
+}
+const TEAM_MEMO = `Привіт! 👋 Вітаємо вас серед учасників MTWTUYOUTH FORUM 2026 ⚓️
+
+Зовсім скоро ми з вами зустрінемося, а поки маємо для вас маленьке завдання 😉
+
+Кожній команді потрібно творчо представити свою первинну профспілкову організацію (ППО). Розкажіть про себе, свою молодь, ваші традиції, спільні пригоди та приводи для гордості!
+
+🎬 Відео, пісня, танець, сценка, презентація чи все разом — обирайте формат, у якому вам буде цікаво показати себе. Гумор і несподівані ідеї вітаються 😎
+
+⏱ На представлення — до 10 хвилин на команду.
+
+📅 Знайомитимемося 7 грудня у Великій залі ГК «Плай», під час організаційного брифінгу та представлення команд з 19:00 до 20:30.
+
+Список команд — нижче. Знаходьте своїх, знайомтеся й домовляйтеся, чим здивуєте форум 💙💛`;
+function teamCard(me) {
+  return `<section class="wrap sec team-sec"><article class="tile team-card">
+    <span class="kicker">${ic('users')} ЗНАЙОМСТВО КОМАНД · 7 ГРУДНЯ, 19:00–20:30 · ВЕЛИКА ЗАЛА</span>
+    <h3>Ваша команда: ${esc(me.team)}</h3>
+    ${me.teammates?.length ? `<p class="team-mates"><b>Разом з вами:</b> ${me.teammates.map(esc).join(', ')}</p>` : ''}
+    <div class="team-memo">${TEAM_MEMO.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>
+    <details class="team-all"><summary>Усі команди форуму (${(me.teams || []).length})</summary>
+      <div class="team-list">${(me.teams || []).map(t => `<div class="${t.name === me.team ? 'mine' : ''}"><b>${esc(t.name)}</b><span>${t.members.map(esc).join(', ')}</span></div>`).join('')}</div></details>
+  </article></section>`;
 }
 function questionCard(q) {
   return `<article class="note ${q.status === 'answered' ? 'k-answered' : ''}"><span class="note-kind">${ic(q.status === 'answered' ? 'info' : 'clock')} ${q.status === 'answered' ? 'Відповідь організаторів' : 'Чекає на відповідь'}</span>
@@ -908,7 +1000,7 @@ function viewAsk() {
     <header class="ask-head">
       <button class="ask-uni" type="button" data-act="uni-poke" aria-label="Юніончик">${uni('uni-lg' + (S.uni !== 'idle' ? ' is-' + S.uni : ''), true)}<span class="uni-say" data-uni-say>${S.uni === 'idle' ? uniGreeting() : UNI_SAY[S.uni]}</span></button>
       <div><span class="kicker">${esc(T('ask.kicker'))}</span><h1>${esc(T('ask.title'))}</h1>
-      ${T('ask.lead') || S.me ? `<p>${esc(T('ask.lead'))}${S.me ? ' Юніончик бачить ваш «Мій форум», тож може відповісти й про ваш стіл чи сесії.' : ''}</p>` : ''}</div>
+      ${T('ask.lead') || S.me ? `<p>${esc(T('ask.lead'))}${S.me ? ' Юніончик бачить ваш «Мій форум», тож може відповісти й про ваш стіл чи тренінг.' : ''}</p>` : ''}</div>
     </header>
     ${open.length ? `<div class="feed">${open.map(questionCard).join('')}</div>` : ''}
     <div class="chat" id="chat" aria-live="polite">${S.chat.length ? S.chat.map(renderMsg).join('') : `
@@ -1058,7 +1150,7 @@ function viewAdmin() {
     ${me.enabled ? '' : '<p class="fine warn">Адмінпанель ще не активована: задайте ADMIN_PASSWORD на сервері.</p>'}
   </form></section>${footer()}`;
   const d = S.admin.data;
-  if (!d) return head + '<div class="wrap empty"><span class="spin"></span></div>';
+  if (!d) { if (!S.admin.loading && !S.admin.err) { S.admin.loading = true; loadAdmin().finally(() => { S.admin.loading = false; }); } return head + '<div class="wrap empty"><span class="spin"></span></div>'; }
   const todo = adminTodo(d);
   const openQ = d.questions.filter(q => q.status === 'open').length;
   const tab = S.admin.tab;
@@ -1128,6 +1220,7 @@ function adminParticipants(d) {
   return `<div class="admin-2">
     <form class="tile" id="import-form"><span class="kicker">${ic('download')} ІМПОРТ СПИСКУ</span><h3>Вставте таблицю</h3>
       <p class="fine">Скопіюйте стовпці з Excel або Google Таблиці: <b>ім’я · група доїзду (Ізмаїл / Одеса / Київ) · стіл (1–9) · команда · кімната · категорія (учасник / запрошені / апарат / супровід) · посада</b>. Можна додати стовпець «Код», щоб задати власні коди — тоді перший рядок має бути заголовком. Людина з тим самим ім’ям оновиться, а не задублюється.</p>
+      <label class="field"><span>Повний список від організаторів (файл .json)</span><input type="file" id="import-file" accept=".json,application/json"><small>Файл «participants_import.json» містить усіх учасників з кодами, столами, командами, проживанням і трансферами. Повторне завантаження оновлює людей, а не дублює їх.</small></label>
       <label class="field"><span>Дані</span><textarea name="csv" rows="7" placeholder="Ім’я;Група;Стіл;Команда;Кімната;Категорія;Посада&#10;Іван Петренко;Одеса;3;Чорноморськ;;учасник;"></textarea></label>
       <button class="btn btn-lift full" type="submit">Імпортувати</button></form>
     <div class="tile"><span class="kicker">${ic('users')} ЛЮДИ ФОРУМУ · ${all.length}</span>
@@ -1190,7 +1283,7 @@ function adminSettings(d) {
 }
 async function loadAdmin() {
   try { S.admin.me = await api('/api/admin/me'); } catch { S.admin.me = { admin: false, enabled: false }; }
-  if (S.admin.me.admin) { try { S.admin.data = await api('/api/admin/state'); S.admin.tg = await api('/api/admin/telegram').catch(() => null); } catch (e) { toast(e.message); } }
+  if (S.admin.me.admin) { try { S.admin.data = await api('/api/admin/state'); S.admin.err = false; S.admin.tg = await api('/api/admin/telegram').catch(() => null); } catch (e) { S.admin.err = true; toast(e.message); } }
   if (S.route.name === 'admin') { const y = scrollY; render(); scrollTo(0, y); }
 }
 function openDialog(html) { const dlg = $('#editor'); dlg.innerHTML = html; dlg.showModal(); }
@@ -1231,7 +1324,10 @@ function openParticipant(id) {
     <label class="field"><span>Стіл Unionize</span><select name="table"><option value="">—</option>${d.unionize.tables.map(t => `<option value="${t.n}" ${p.table === t.n ? 'selected' : ''}>Стіл ${t.n}${t.n === 1 ? ' (керівництво та гості)' : ''}</option>`).join('')}</select></label></div>
     <div class="two-col"><label class="field"><span>Ведучий столу Unionize</span><select name="hostTable"><option value="">— не ведучий</option>${d.unionize.tables.map(t => `<option value="${t.n}" ${p.hostTable === t.n ? 'selected' : ''}>Стіл ${t.n}${t.host ? ' · зараз: ' + esc(t.host) : ''}</option>`).join('')}</select></label>
     <label class="field"><span>Команда</span><input name="team" value="${esc(p.team || '')}" maxlength="60"></label></div>
-    <label class="field"><span>Кімната</span><input name="room" value="${esc(p.room || '')}" maxlength="20"></label>
+    <div class="two-col"><label class="field"><span>Хто з ким живе (№ з таблиці)</span><input name="roomGroup" value="${esc(p.roomGroup || '')}" maxlength="10" placeholder="Наприклад: 14"><small>Однаковий номер — сусіди по кімнаті. Справжній номер кімнати повідомляють при заселенні.</small></label>
+    <label class="field"><span>ППО / організація</span><input name="org" value="${esc(p.org || '')}" maxlength="160"></label></div>
+    <div class="two-col"><label class="field"><span>Індивідуальний трансфер</span><select name="ptransfer"><option value="">— немає (група доїзду)</option><option value="vip" ${p.ptransfer === 'vip' ? 'selected' : ''}>VIP: Одеса — «Плай» — Одеса</option><option value="kyivcar" ${p.ptransfer === 'kyivcar' ? 'selected' : ''}>Авто: Київ — «Плай» — Київ</option></select><small>Бачить лише ця людина у «Мій форум».</small></label>
+    <label class="check" style="align-self:end"><input type="checkbox" name="vip" ${p.vip ? 'checked' : ''}> Почесний гість (особливе привітання й пріоритет питань)</label></div>
     <label class="field"><span>Особистий доїзд</span><textarea name="travel" rows="2" maxlength="600" placeholder="Якщо відрізняється від групи: наприклад, «Автомобілем з Києва 7 грудня о 07:00»">${esc(p.travel || '')}</textarea><small>Порожньо — показується інформація групи доїзду.</small></label>
     <label class="field"><span>Де задіяний / обов’язки</span><textarea name="duties" rows="3" maxlength="1500" placeholder="Кожен пункт з нового рядка: «8.12 — фотозйомка відкриття», «Відповідає за реєстрацію»">${esc(p.duties || '')}</textarea><small>Людина побачить це у «Мій форум» у блоці «Моя роль на форумі».</small></label>
     <details class="ev-pick" ${evSet.size ? 'open' : ''}><summary>Задіяний у подіях (виступає, модерує, допомагає) · <b data-evcount>${evSet.size}</b></summary>
@@ -1364,7 +1460,10 @@ function parseRoute() {
 const VIEWS = { home: viewHome, program: () => viewProgram(S.route.arg), event: () => viewEvent(S.route.arg), travel: viewTravel, info: viewInfo, updates: viewUpdates, me: viewMe, my: viewMe, more: viewMore, ask: viewAsk, admin: viewAdmin };
 const TITLES = { home: 'MTWTU Youth Forum 2026 · Плай', program: 'Програма', event: 'Подія', travel: 'Доїзд', info: 'Корисне', updates: 'Оголошення', me: 'Мій форум', my: 'Мій форум', more: 'Меню', ask: 'Запитай Юніончика', admin: 'Організаторам' };
 function render(scrollTop = false) {
-  if (!S.data) return;
+  if (S.route.name !== 'admin' && !authed()) return gate();
+  document.body.classList.remove('gated'); $$('.dock, .top').forEach(el => { el.hidden = false; });
+  if (!S.data && S.route.name === 'admin') { const app = $('#app'); app.innerHTML = viewAdmin(); app.dataset.view = 'admin'; document.title = 'Організаторам · MTWTU Youth Forum'; return; }
+  if (!S.data) { $('#app').innerHTML = '<div class="boot"><span class="spin"></span><p>Завантажуємо твій форум…</p></div>'; load().then(ok => { if (ok && S.data) render(scrollTop); }); return; }
   const app = $('#app');
   const v = VIEWS[S.route.name] || viewHome;
   topoStop?.(); topoStop = null;
@@ -1391,6 +1490,7 @@ addEventListener('hashchange', () => { S.route = parseRoute(); render(true); });
 /* ============ participant session ============ */
 async function refreshMe() {
   try { const r = await api('/api/me'); S.me = r.me; } catch { /* offline: keep */ }
+  if (!S.me && !S.admin.me?.admin && S.data) { S.data = null; store.set('plai:cache', null); }
 }
 async function loginWithCode(code) {
   const r = await api('/api/me/login', { method: 'POST', body: JSON.stringify({ code }) });
@@ -1452,14 +1552,14 @@ document.addEventListener('click', async ev => {
       case 'sub': subscribe(); break;
       case 'unsub': unsubscribe(); break;
       case 'theme': toggleTheme(); break;
-      case 'me-logout': await api('/api/me/logout', { method: 'POST' }); S.me = null; toast('Ви вийшли'); render(); break;
+      case 'me-logout': await api('/api/me/logout', { method: 'POST' }); S.me = null; S.chat = []; S.myQuestions = []; if (!S.admin.me?.admin) { S.data = null; store.set('plai:cache', null); } toast('Ви вийшли'); location.hash = '#/'; render(); break;
       case 'uni-poke': uniPoke(); break;
       case 'admin-push': subscribe(true); break;
       case 'tg-refresh': await loadAdmin(); toast(S.admin.tg?.connected ? 'Telegram підключено' : 'Ще не підключено'); break;
       case 'tg-test': await api('/api/admin/telegram/test', { method: 'POST' }).then(() => toast('Тест надіслано в Telegram')).catch(e => toast(e.message)); break;
       case 'tg-unlink': if (!confirm('Відключити Telegram-групу?')) break; await api('/api/admin/telegram/unlink', { method: 'POST' }); await loadAdmin(); break;
       case 'export-codes': {
-        const rows = [['Ім’я', 'Категорія', 'Посада', 'Код', 'Посилання', 'Група', 'Стіл', 'Місце', 'Ведучий столу'], ...S.admin.data.participants.map(p => [p.name, CATS[p.category] || CATS.participant, p.role || '', p.code, meLink(p.code), GROUP_NAME(p.group), p.table || '', p.seat || '', p.hostTable || ''])];
+        const rows = [['Ім’я', 'Категорія', 'Посада', 'Код', 'Посилання', 'Група доїзду', 'Інд. трансфер', 'Стіл', 'Місце', 'Ведучий столу', 'Команда', 'Хто з ким живе'], ...S.admin.data.participants.map(p => [p.name, CATS[p.category] || CATS.participant, p.role || '', p.code, meLink(p.code), GROUP_NAME(p.group), p.ptransfer === 'vip' ? 'VIP Одеса' : p.ptransfer === 'kyivcar' ? 'Авто Київ' : '', p.table || '', p.seat || '', p.hostTable || '', p.team || '', p.roomGroup || ''])];
         const csv = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
         const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), download: 'MTWTU-forum-codes.csv' });
         document.body.append(a); a.click(); a.remove(); break;
@@ -1474,7 +1574,7 @@ document.addEventListener('submit', async ev => {
   const fd = new FormData(f), data = Object.fromEntries(fd);
   try {
     if (f.id === 'ask-form') { const i = $('#ask-input'); const q = i.value; i.value = ''; i.style.height = ''; ask(q); return; }
-    if (f.id === 'code-form') { await loginWithCode(data.code); render(); return; }
+    if (f.id === 'code-form') { await loginWithCode(data.code); await load(); render(true); return; }
     if (f.id === 'login-form') { await api('/api/admin/login', { method: 'POST', body: JSON.stringify(data) }); S.admin.me = null; await loadAdmin(); toast('Вітаємо!'); return; }
     if (f.id === 'ann-form') { const r = await api('/api/admin/announcements', { method: 'POST', body: JSON.stringify({ ...data, push: !!data.push }) }); toast(r.push ? `Опубліковано · push: ${r.push.sent} надіслано` : 'Опубліковано'); await load(); await loadAdmin(); return; }
     if (f.id === 'event-form') { const id = f.dataset.id; data.published = !!data.published; await api(id === 'new' ? '/api/admin/events' : '/api/admin/events/' + id, { method: id === 'new' ? 'POST' : 'PUT', body: JSON.stringify(data) }); $('#editor').close(); toast('Збережено'); await load(); await loadAdmin(); return; }
@@ -1482,7 +1582,7 @@ document.addEventListener('submit', async ev => {
     if (f.id === 'participant-form') {
       const id = f.dataset.id, sessions = {};
       for (const [k, v] of fd.entries()) if (k.startsWith('sess|')) sessions[k.slice(5)] = v;
-      const body = { name: data.name, category: data.category, role: data.role, code: data.code, group: data.group, table: data.table, hostTable: data.hostTable, team: data.team, room: data.room, travel: data.travel, duties: data.duties, events: fd.getAll('ev'), sessions };
+      const body = { name: data.name, category: data.category, role: data.role, code: data.code, group: data.group, table: data.table, hostTable: data.hostTable, team: data.team, roomGroup: data.roomGroup, org: data.org, ptransfer: data.ptransfer, vip: !!data.vip, travel: data.travel, duties: data.duties, events: fd.getAll('ev'), sessions };
       await api(id === 'new' ? '/api/admin/participants' : '/api/admin/participants/' + id, { method: id === 'new' ? 'POST' : 'PUT', body: JSON.stringify(body) });
       $('#editor').close(); toast('Збережено'); await loadAdmin(); load(); return;
     }
@@ -1517,6 +1617,7 @@ document.addEventListener('submit', async ev => {
   } catch (e) { toast(e.message); const b = f.querySelector('[type=submit][disabled]'); if (b) { b.disabled = false; } }
 });
 document.addEventListener('input', e => { if (e.target.id === 'p-search') { const q = e.target.value.trim().toLowerCase(); $$('.p-row').forEach(r => { r.hidden = q && !r.dataset.p.includes(q); }); } });
+document.addEventListener('change', async e => { if (e.target.id === 'import-file' && e.target.files[0]) { const t = await e.target.files[0].text(); const ta = e.target.form.elements.csv; ta.value = t; toast('Файл прочитано — натисніть «Імпортувати»'); } });
 document.addEventListener('change', e => { if (e.target.name === 'ev') { const c = $('[data-evcount]'); if (c) c.textContent = $$('#participant-form [name=ev]:checked').length; } });
 document.addEventListener('input', e => { if (e.target.id !== 'tx-search') return; const q = e.target.value.trim().toLowerCase(); $$('#texts-form .tx-field').forEach(f => { f.hidden = q && !f.dataset.tx.includes(q); }); $$('#texts-form .tx-group').forEach(g => { if (q) g.open = [...g.querySelectorAll('.tx-field')].some(f => !f.hidden); g.hidden = q && ![...g.querySelectorAll('.tx-field')].some(f => !f.hidden); }); });
 document.addEventListener('input', e => { if (e.target.id === 'ask-input') { if (!S.asking) { S.uniAwake = true; const v = e.target.value.trim(); if (/дяку|спасиб|thank/i.test(v)) setUni('love'); else if (/[?!]{2,}|!$/.test(v)) setUni('wow'); else setUni(v ? 'listen' : 'idle'); } e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 160) + 'px'; } });
@@ -1538,7 +1639,7 @@ setInterval(() => {
   const cd = countdown();
   for (const k of ['d', 'h', 'm', 's']) $$(`[data-cd="${k}"]`).forEach(el => { el.textContent = pad(cd[k]); });
 }, 1000);
-setInterval(async () => { await load(true); if (S.me) await refreshMe(); if (!['ask', 'admin'].includes(S.route.name) && !document.querySelector('dialog[open]') && !document.activeElement?.matches('input,textarea,select')) { const y = scrollY; render(); scrollTo(0, y); } }, 60000);
+setInterval(async () => { if (!authed()) return; await load(true); if (S.me) await refreshMe(); if (!['ask', 'admin'].includes(S.route.name) && !document.querySelector('dialog[open]') && !document.activeElement?.matches('input,textarea,select')) { const y = scrollY; render(); scrollTo(0, y); } }, 60000);
 
 // organizers' answers arrive without reload
 async function checkAnswers(force) {
@@ -1559,13 +1660,13 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
 /* ============ boot ============ */
 (async () => {
   S.route = parseRoute();
-  if (S.data) render();
-  else $('#app').innerHTML = '<div class="boot"><span class="spin"></span><p>Завантажуємо твій форум…</p></div>';
+  $('#app').innerHTML = '<div class="boot"><span class="spin"></span><p>Завантажуємо твій форум…</p></div>';
   const code = new URLSearchParams(location.search).get('c');
   if (code) { history.replaceState(null, '', '/' + (location.hash || '#/me')); if (!location.hash || location.hash === '#/') location.hash = '#/me'; S.route = parseRoute(); }
-  const [ok] = await Promise.all([load(), refreshMe()]);
-  if (code) { try { await loginWithCode(code); } catch (e) { toast(e.message); } }
-  if (ok) render();
+  await Promise.all([refreshMe(), api('/api/admin/me').then(r => { S.admin.me = r; }).catch(() => {})]);
+  if (code && !S.me) { try { await loginWithCode(code); } catch (e) { toast(e.message); } }
+  if (authed()) await load(); else { S.data = null; store.set('plai:cache', null); }
+  render();
   checkAnswers('quiet');
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 })();
