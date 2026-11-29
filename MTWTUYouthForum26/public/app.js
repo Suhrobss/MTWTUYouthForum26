@@ -88,23 +88,23 @@ const TX = [
   ['home.daysTitle1', 'Головна · чотири дні', 'Заголовок — перший рядок', 'Чотири дні'],
   ['home.daysTitle2', 'Головна · чотири дні', 'Заголовок — другий рядок', 'форуму.'],
   ['home.daysLead', 'Головна · чотири дні', 'Текст під заголовком', 'Кожен день — новий ритм та нові знання'],
-  ['day1.small', 'День 1 · 07 грудня', 'Мітка', 'ПРИБУТТЯ'],
-  ['day1.name', 'День 1 · 07 грудня', 'Назва дня', 'Знайомство'],
+  ['day1.small', 'День 1 · 07 грудня', 'Мітка', 'ПРИБУТТЯ · ЗНАЙОМСТВО'],
+  ['day1.name', 'День 1 · 07 грудня', 'Назва дня', 'Швартуємось у горах'],
   ['day1.tag', 'День 1 · 07 грудня', 'Підзаголовок', 'Починається нова історія'],
   ['day1.note', 'День 1 · 07 грудня', 'Рядок внизу картки (головна)', 'М’який старт: заселяємось і знайомимось'],
   ['day1.sub', 'День 1 · 07 грудня', 'Опис дня (сторінка «Програма»)', 'Від реєстрації до першого спільного вечора.'],
-  ['day2.small', 'День 2 · 08 грудня', 'Мітка', 'ЛЮДИ ТА ІДЕЇ'],
-  ['day2.name', 'День 2 · 08 грудня', 'Назва дня', 'Навчаємось та граємо'],
+  ['day2.small', 'День 2 · 08 грудня', 'Мітка', 'НАВЧАННЯ · ГРА'],
+  ['day2.name', 'День 2 · 08 грудня', 'Назва дня', 'Повний вперед'],
   ['day2.tag', 'День 2 · 08 грудня', 'Підзаголовок', 'Нові знання та обмін досвідом'],
   ['day2.note', 'День 2 · 08 грудня', 'Рядок внизу картки (головна)', 'Набираємо швидкість: найнасиченіший день.'],
   ['day2.sub', 'День 2 · 08 грудня', 'Опис дня (сторінка «Програма»)', 'Відкриття, дискусія, історія профспілкового руху та MTWTU LAW HUB, Unionize і Bowling Night.'],
   ['day3.small', 'День 3 · 09 грудня', 'Мітка', 'СПІЛЬНА ДІЯ'],
-  ['day3.name', 'День 3 · 09 грудня', 'Назва дня', 'Коріння і крила'],
+  ['day3.name', 'День 3 · 09 грудня', 'Назва дня', 'Курс на вершину'],
   ['day3.tag', 'День 3 · 09 грудня', 'Підзаголовок', 'Медіація та CV, органайзинг на практиці та екскурсія на екоферму'],
   ['day3.note', 'День 3 · 09 грудня', 'Рядок внизу картки (головна)', 'Від кейсів — до гір і фінальної ночі.'],
   ['day3.sub', 'День 3 · 09 грудня', 'Опис дня (сторінка «Програма»)', 'Паралельні тренінги, органайзинг, екскурсія, підсумки та фінальний вечір.'],
   ['day4.small', 'День 4 · 10 грудня', 'Мітка', 'ДОРОГА ДОДОМУ'],
-  ['day4.name', 'День 4 · 10 грудня', 'Назва дня', 'До зустрічі!'],
+  ['day4.name', 'День 4 · 10 грудня', 'Назва дня', 'До нових берегів'],
   ['day4.tag', 'День 4 · 10 грудня', 'Підзаголовок', 'Виселяємось, підйомник і дорога додому'],
   ['day4.note', 'День 4 · 10 грудня', 'Рядок внизу картки (головна)', 'Останній погляд на Карпати з висоти — і вирушаємо додому.'],
   ['day4.sub', 'День 4 · 10 грудня', 'Опис дня (сторінка «Програма»)', 'Виселення, підйомники та повернення додому.'],
@@ -118,6 +118,7 @@ const TX = [
   ['home.speakersTitle', 'Головна · інші блоки', 'Спікери — заголовок', 'Спікери.'],
   ['home.speakersLead', 'Головна · інші блоки', 'Спікери — текст (порожньо — не показувати)', ''],
   ['home.galleryTitle', 'Головна · інші блоки', 'Фотоархів — заголовок', 'Фотоархів.'],
+  ['home.galleryLead', 'Головна · інші блоки', 'Фотоархів — текст', 'Минулі форуми й заходи Молодіжної ради ПРМТУ. Натисніть на фото, щоб роздивитися ближче.'],
   ['home.updTitle', 'Головна · інші блоки', 'Плашка оголошень — заголовок', 'Оголошення організаторів.'],
   ['home.updText', 'Головна · інші блоки', 'Плашка оголошень — текст', 'Оперативні зміни програми, повідомлення організаторів і push на телефон за твоєю згодою.', 'text'],
   ['home.tgTitle', 'Головна · інші блоки', 'Плашка Telegram — заголовок', 'Telegram-канал форуму.'],
@@ -169,7 +170,12 @@ const T = k => { const v = S.data?.texts?.[k]; return typeof v === 'string' ? v 
 const TL = k => T(k).split('\n').map(x => x.trim()).filter(Boolean);
 const TP = k => TL(k).map(x => x.split('|').map(y => y.trim()));
 const HIGHLIGHTS = ['082', '085', '086', '088', '08d', '092', '093', '095', '09a'];
-const GALLERY = ['forum.jpg', 'FIL_1376.jpg', 'img-77.jpg'].map(f => 'https://raw.githubusercontent.com/Suhrobss/MY/main/images/' + f);
+const HERO_PHOTO = 'https://raw.githubusercontent.com/Suhrobss/MY/main/images/forum.jpg';
+// photo archive: public/img/gallery/t (480 px high, for the rolling strip) and /f (up to 1600 px, opened on tap)
+const GAL_W = { 1: 351, 2: 887, 3: 637, 36: 1122, 39: 640, 42: 640, 56: 640, 57: 640, 58: 640, 59: 1041, 60: 640 };
+const GAL_ROWS = [[54, 50, 8, 22, 36, 31, 12, 46, 27, 4, 15, 38, 19, 59, 25, 47, 6, 43, 57, 14, 33, 52, 2, 30, 17, 41, 49, 10, 24, 60],
+  [53, 32, 21, 1, 28, 45, 9, 37, 18, 55, 13, 35, 5, 42, 26, 11, 40, 51, 3, 23, 48, 16, 58, 7, 29, 44, 20, 39, 34, 56]];
+const GALLERY = GAL_ROWS.flat().map(n => ({ n, id: 'g' + String(n).padStart(2, '0'), w: GAL_W[n] || 720 }));
 const PEOPLE_ROLES = { 'Олег Григорюк': 'Голова ПРМТУ' };
 
 /* ============ helpers ============ */
@@ -186,7 +192,7 @@ const kyivParts = () => {
 };
 const mins = t => { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const endMins = e => { const s = mins(e.start), en = mins(e.end); return en == null ? null : (s != null && en < s ? en + 1440 : en); };
-const formatRange = e => e.start && e.end ? `${e.start}–${e.end}${e.end < e.start ? ' (+1 день)' : ''}` : e.start ? `з ${e.start}` : e.end ? `до ${e.end}` : 'Час уточнюється';
+const formatRange = e => e.start && e.end ? `${e.start}–${e.end}${e.end < e.start ? ' (+1 день)' : ''}` : e.start ? `з ${e.start}` : e.end ? `до ${e.end}` : e.group === 'vip' ? 'Час погодить координатор' : 'Час уточнюється';
 const statusLabel = s => s === 'confirmed' ? 'Підтверджено' : s === 'canceled' ? 'Скасовано' : 'Попередньо';
 const statusBadge = s => s === 'canceled' ? `<span class="status s-canceled">Скасовано</span>` : '';
 const sortKey = e => e.seq ?? mins(e.start) ?? -1;
@@ -420,7 +426,7 @@ function viewHome() {
       </div>
       <div class="pass-stage">
         <div class="pass" tabindex="0" aria-label="Фото з архіву форуму у вигляді ски-пасу">
-          <div class="pass-photo"><img src="${GALLERY[0]}" alt="Групове фото з архіву MTWTU Youth Forum" fetchpriority="high"></div>
+          <div class="pass-photo"><img src="${HERO_PHOTO}" alt="Групове фото з архіву MTWTU Youth Forum" fetchpriority="high"></div>
           <div class="pass-body">
             <div class="pass-row"><span>SKI·PASS / FORUM</span><span>№ 2026</span></div>
             <strong>MTWTU<br>YOUTH FORUM</strong>
@@ -501,10 +507,10 @@ function viewHome() {
 
   <section class="wrap sec">
     <div class="sec-head row"><div><span class="kicker">АРХІВ</span><h2>${esc(T('home.galleryTitle'))}</h2></div>
-      <div class="gal-nav"><button class="icon-btn" data-gal="-1" aria-label="Попереднє фото">←</button><button class="icon-btn" data-gal="1" aria-label="Наступне фото">→</button></div></div>
+      <p class="gal-lead">${esc(T('home.galleryLead'))}</p></div>
     ${S.data.settings?.driveUrl ? `<p><a class="btn btn-ghost" href="${esc(S.data.settings.driveUrl)}" target="_blank" rel="noopener noreferrer">Усі фото форуму ${ic('ext')}</a></p>` : ''}
-    <div class="gallery">${GALLERY.map((src, i) => `<figure><a href="${src}" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="${src}" alt="Архівне фото Молодіжної ради ${i + 1}"></a><figcaption>${pad(i + 1)} / ${pad(GALLERY.length)}</figcaption></figure>`).join('')}</div>
   </section>
+  ${galleryStrip()}
 
   <section class="wrap sec split">
     <a class="tile tile-ink" href="#/updates">
@@ -525,14 +531,35 @@ function viewHome() {
   ${footer()}`;
 }
 
+function galleryStrip() {
+  const item = (g, hidden) => `<button class="mq-item" type="button" data-lb="${g.n}" ${hidden ? 'tabindex="-1" aria-hidden="true"' : `aria-label="Відкрити фото ${GALLERY.indexOf(g) + 1} з ${GALLERY.length}"`}><img src="/img/gallery/t/${g.id}.webp" width="${g.w}" height="480" loading="lazy" decoding="async" alt="${hidden ? '' : 'Архівне фото MTWTU Youth і Молодіжної ради ПРМТУ'}"></button>`;
+  return `<section class="marquee" aria-label="Фотоархів: минулі форуми та заходи Молодіжної ради">
+    ${GAL_ROWS.map((row, r) => { const list = row.map(n => GALLERY.find(g => g.n === n)); return `<div class="mq-row ${r ? 'rev' : ''}"><div class="mq-track">${list.map(g => item(g)).join('')}${list.map(g => item(g, true)).join('')}</div></div>`; }).join('')}
+  </section>`;
+}
+function lightbox(n) {
+  let i = GALLERY.findIndex(g => g.n === n); if (i < 0) return;
+  const box = document.createElement('div'); box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Фото з архіву');
+  const show = () => { const g = GALLERY[i]; box.querySelector('img').src = `/img/gallery/f/${g.id}.webp`; box.querySelector('.lb-count').textContent = `${pad(i + 1)} / ${pad(GALLERY.length)}`; };
+  box.innerHTML = `<img alt="Архівне фото MTWTU Youth і Молодіжної ради ПРМТУ"><button class="lb-btn lb-prev" type="button" aria-label="Попереднє фото">←</button><button class="lb-btn lb-next" type="button" aria-label="Наступне фото">→</button><button class="lb-btn lb-close" type="button" aria-label="Закрити">✕</button><span class="lb-count"></span>`;
+  const close = () => { box.remove(); document.removeEventListener('keydown', key); document.body.classList.remove('lb-open'); };
+  const step = d => { i = (i + d + GALLERY.length) % GALLERY.length; show(); };
+  const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); };
+  box.addEventListener('click', e => { if (e.target.closest('.lb-prev')) step(-1); else if (e.target.closest('.lb-next')) step(1); else if (e.target === box || e.target.closest('.lb-close')) close(); });
+  let x0 = null; box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); box.addEventListener('touchend', e => { if (x0 != null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); } x0 = null; });
+  document.addEventListener('keydown', key); document.body.appendChild(box); document.body.classList.add('lb-open'); show(); box.querySelector('.lb-close').focus();
+}
 function speakers() {
   return [...(S.data.speakers || [])].sort((a, b) => (a.order || 0) - (b.order || 0)).map(p => ({ ...p, evs: (p.events || []).map(evById).filter(Boolean) }));
 }
 function initials(name) { return String(name || '').replace(/[«»"]/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
+// the organisation is not repeated when the position already names it («Голова ПРМТУ · ПРМТУ»)
+const stems = t => String(t || '').toLowerCase().replace(/професійн\S*\s+спілк\S*/g, 'профспілк').replace(/[«»"'’.,()]/g, ' ').split(/\s+/).filter(w => w.length > 2).map(w => w.slice(0, w.length <= 5 ? 3 : 5));
+const orgRepeats = (role, org) => { if (!role || !org) return false; const r = new Set(stems(role)), o = stems(org); return o.length > 0 && o.every(w => r.has(w)); };
 function personCard(p) {
   return `<article class="person">
     <div class="person-face">${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="Фото: ${esc(p.name)}">` : `<span aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
-    <div><strong>${esc(p.name)}</strong><small>${esc([p.role, p.org].filter(Boolean).join(' · ') || 'Посада уточнюється')}</small>
+    <div><strong>${esc(p.name)}</strong><small>${esc([p.role, orgRepeats(p.role, p.org) ? '' : p.org].filter(Boolean).join(' · ') || 'Посада уточнюється')}</small>
     ${p.evs.length ? `<span class="person-ev">${p.evs.map(e => `<a href="#/event/${esc(e.id)}">${esc(e.title)}</a>`).join(' · ')}</span>` : ''}</div>
     ${p.logo ? `<img class="person-logo" loading="lazy" src="${esc(p.logo)}" alt="Логотип: ${esc(p.org || p.name)}">` : ''}
   </article>`;
@@ -953,7 +980,7 @@ function viewMe() {
   ${footer()}`;
 }
 function transferInfo(me) {
-  if (me.ptransfer === 'vip') return { kicker: 'ВАШ ТРАНСФЕР', title: 'Індивідуальний трансфер', text: 'Одеса — ГК «Плай»: виїзд 7 грудня о 06:00. Назад: ГК «Плай» — Одеса, 10 грудня о 06:00. Місце зустрічі повідомить координатор.', car: true };
+  if (me.ptransfer === 'vip') return { kicker: 'ВАШ ТРАНСФЕР', title: 'Індивідуальний трансфер', text: 'Одеса — ГК «Плай» 7 грудня і ГК «Плай» — Одеса 10 грудня. Час виїзду й місце зустрічі погодить координатор.', car: true };
   if (me.ptransfer === 'kyivcar') return { kicker: 'ВАШ ТРАНСФЕР', title: 'Трансфер автомобілем', text: 'Київ — ГК «Плай»: виїзд 7 грудня о 07:00. Назад: ГК «Плай» — Київ, 10 грудня — час і місце зустрічі повідомлять організатори.', car: true };
   if (me.transport) return { kicker: 'ГРУПА ДОЇЗДУ', title: me.transport.title, text: me.transport.note || '' };
   return { kicker: 'ДОЇЗД', title: 'Уточнюється', text: 'Деталі вашого доїзду повідомлять організатори форуму.' };
@@ -1343,7 +1370,7 @@ function openPerson(col, id) {
   const f = (n, l, ph = '') => `<label class="field"><span>${l}</span><input name="${n}" value="${esc(x[n] || '')}" placeholder="${ph}"></label>`;
   openDialog(`<form id="person-form" data-col="${col}" data-id="${esc(x.id || 'new')}" class="editor-body">${dlgHead(x.id ? esc(x.name) : sp ? 'Новий спікер' : 'Новий спонсор')}
     ${f('name', sp ? 'Ім’я та прізвище' : 'Назва')}
-    ${sp ? f('role', 'Посада') + f('org', 'Організація') + f('photo', 'Фото (посилання https://)', 'https://...') + f('logo', 'Лого організації (https://)', 'https://...')
+    ${sp ? f('role', 'Посада') + f('org', 'Організація') + f('photo', 'Фото (https://… або файл сайту /img/…)', 'https://...') + f('logo', 'Лого організації (https://)', 'https://...')
       : `<label class="field"><span>Хто вони (1–2 речення)</span><textarea name="text" rows="3" maxlength="300">${esc(x.text || '')}</textarea></label>` + f('logo', 'Лого (посилання https://)', 'https://...') + f('url', 'Сайт (https://)', 'https://...')}
     ${f('order', 'Порядок показу (число)')}
     ${sp ? `<fieldset><legend>Події спікера</legend><div class="ev-checks">${sortEv(d.events).filter(e => !isMinor(e) || e.speakerNames).map(e => `<label class="check"><input type="checkbox" name="ev" value="${e.id}" ${x.events?.includes(e.id) ? 'checked' : ''}> ${esc(e.date.slice(8))}.12 ${esc(e.title)}</label>`).join('')}</div></fieldset>` : ''}
@@ -1516,7 +1543,7 @@ document.addEventListener('click', async ev => {
     if (d.suggest) { ask(d.suggest); return; }
     if (d.escalate !== undefined) { escalate(+d.escalate); return; }
     if (d.askAbout) { const e = evById(d.askAbout); setTimeout(() => ask(`Розкажи про «${e.title}» ${e.date.slice(8)}.12: що це, де і коли?`), 50); return; }
-    if (d.gal) { const g = $('.gallery'); g.scrollBy({ left: g.clientWidth * .8 * +d.gal, behavior: 'smooth' }); return; }
+    if (d.lb) { lightbox(+d.lb); return; }
     if (d.scroll) { ev.preventDefault(); const go = () => document.getElementById(d.scroll)?.scrollIntoView({ behavior: 'smooth' }); if (S.route.name !== 'home') { location.hash = '#/'; setTimeout(go, 120); } else go(); return; }
     if (d.copy) { ev.preventDefault(); try { await navigator.clipboard.writeText(d.copy); toast('Посилання скопійовано'); } catch { toast(d.copy); } return; }
     /* admin */
