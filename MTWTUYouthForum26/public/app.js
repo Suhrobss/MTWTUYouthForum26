@@ -150,12 +150,12 @@ const TX = [
   ['travel.routesTitle', 'Сторінка «Доїзд»', 'Групи доїзду — заголовок', 'Два шляхи до «Плаю».'],
   ['travel.back', 'Сторінка «Доїзд»', 'Повернення — по рядку: дата | текст', '10 грудня · 15:00 | Виїзд автобусом з «Плаю» до Одеси (після обіду 14:00–15:00).\n11 грудня · 05:00 | Орієнтовне прибуття до Одеси.\n11 грудня | Учасники з Ізмаїла: автобус Одеса → Ізмаїл (час уточнюється).', 'list'],
   ['travel.placesTitle', 'Сторінка «Доїзд»', 'Основні місця — заголовок', 'Основні місця.'],
-  ['travel.places', 'Сторінка «Доїзд»', 'Основні місця — по рядку: назва | опис', 'Велика зала | Відкриття, LAW HUB, Unionize, тренінг «CV» та загальні події.\nМала зала | Тренінг «Медіація» 9 грудня.\nРесторан | Основні прийоми їжі.\nБоулінг | Bowling Night 8 грудня.\nРецепція / готель | Прибуття й поселення до 16:00, реєстрація 7 грудня о 17:00, виселення 10 грудня о 09:00.\nЕкоферма «Плай» | Екскурсія 9 грудня, 14:30–17:30.\nРесторан «Карпатська ружа» | Вечеря для запрошених гостей 9 грудня.', 'list'],
+  ['travel.places', 'Сторінка «Доїзд»', 'Основні місця — по рядку: назва | опис', 'Велика зала | Відкриття, LAW HUB, Unionize, тренінг «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ» та загальні події.\nМала зала | Тренінг «Медіація» 9 грудня.\nРесторан | Основні прийоми їжі.\nБоулінг | Bowling Night 8 грудня.\nРецепція / готель | Прибуття й поселення до 16:00, реєстрація 7 грудня о 17:00, виселення 10 грудня о 09:00.\nЕкоферма «Плай» | Екскурсія 9 грудня, 14:30–17:30.\nРесторан «Карпатська ружа» | Вечеря для запрошених гостей 9 грудня.', 'list'],
   ['travel.safety', 'Сторінка «Доїзд»', 'Плашка безпеки (порожньо — не показувати)', 'Маршрути та безпека: не використовуйте цю сторінку як схему евакуації або укриттів. Вказівки на випадок тривоги повідомлятимуть лише після підтвердження з організаторами й адміністрацією комплексу.', 'text'],
   ['info.transfer', 'Сторінка «Корисне»', 'Трансфер — по рядку: дата | текст', '06 грудня · 10:00 | Учасники з Ізмаїла: автобус від залізничного вокзалу до Одеси. Учасники з Ізмаїла — готель Leomare.\n06 грудня · 22:30 | Спільний автобус Одеса → «Плай», збір — Гагарін Плаза.\n10 грудня · 15:00 | Виїзд автобусом з «Плаю» до Одеси.\n11 грудня · 05:00 | Орієнтовний час прибуття до Одеси.', 'list'],
   ['info.help', 'Сторінка «Корисне»', 'Допомога — коли контакт координатора не вказано', 'Контакт координатора з’явиться тут найближчим часом.'],
   ['info.warn', 'Сторінка «Корисне»', 'Плашка «Важливо» (порожньо — не показувати)', 'Інформація щодо укриття, екстрених контактів і порядку дій під час тривоги буде додана тільки після офіційного підтвердження.', 'text'],
-  ['info.faq', 'Сторінка «Корисне»', 'FAQ — по рядку: питання | відповідь | посилання | текст посилання', 'Де й коли проходить форум? | 7–10 грудня 2026 року, ГК «Плай», с. Плав’я, Львівська область. | #/travel | Локації\nЯк записатися на паралельний тренінг? | Паралельні тренінги «Медіація» і «CV» — 9 грудня о 10:00, по 28 місць у кожному. Оберіть тренінг у «Мій форум»: місця обмежені, тож краще записатися швидше. | #/me | Мій форум\nДе моє місце на Unionize? | Після входу в «Мій форум» ви бачите свій стіл, місце й сусідів на схемі залу. | #/event/088 | Unionize\nДе перевіряти зміни програми? | Оперативні повідомлення публікуються в оголошеннях. | #/updates | Оголошення\nНе знайшов відповіді? | Запитай Юніончика. Якщо він не знає точної відповіді, питання піде організаторам, а відповідь прийде сюди ж. | #/ask | Запитати', 'list'],
+  ['info.faq', 'Сторінка «Корисне»', 'FAQ — по рядку: питання | відповідь | посилання | текст посилання', 'Де й коли проходить форум? | 7–10 грудня 2026 року, ГК «Плай», с. Плав’я, Львівська область. | #/travel | Локації\nЯк записатися на паралельний тренінг? | Паралельні тренінги «Медіація» і «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ» — 9 грудня о 10:00, по 28 місць у кожному. Оберіть тренінг у «Мій форум»: місця обмежені, тож краще записатися швидше. | #/me | Мій форум\nДе моє місце на Unionize? | Після входу в «Мій форум» ви бачите свій стіл, місце й сусідів на схемі залу. | #/event/088 | Unionize\nДе перевіряти зміни програми? | Оперативні повідомлення публікуються в оголошеннях. | #/updates | Оголошення\nНе знайшов відповіді? | Запитай Юніончика. Якщо він не знає точної відповіді, питання піде організаторам, а відповідь прийде сюди ж. | #/ask | Запитати', 'list'],
   ['ask.kicker', 'Юніончик', 'Надпис над заголовком', 'ПОМІЧНИК ФОРУМУ · ЮНІОНЧИК'],
   ['ask.title', 'Юніончик', 'Заголовок', 'Запитай форум.'],
   ['ask.lead', 'Юніончик', 'Текст під заголовком', 'Юніончик відповідає лише з програми, оголошень і відповідей організаторів. Якщо він не знає точно — передасть питання організаторам, і відповідь прийде сюди.', 'text'],
@@ -173,7 +173,7 @@ const T = k => { const v = S.data?.texts?.[k]; return typeof v === 'string' ? v 
 const TL = k => T(k).split('\n').map(x => x.trim()).filter(Boolean);
 const TP = k => TL(k).map(x => x.split('|').map(y => y.trim()));
 const HIGHLIGHTS = ['082', '085', '086', '088', '08d', '092', '093', '095', '09a'];
-const IMG_V = 2; // bump when a file in public/img is replaced under the same name
+const IMG_V = 3; // bump when a file in public/img is replaced under the same name
 const HERO_PHOTO = 'https://raw.githubusercontent.com/Suhrobss/MY/main/images/forum.jpg';
 // photo strip: public/img/gallery/gNN.webp, 720 px high (the same file opens full screen on tap)
 const GAL_W = { 1: 526, 2: 1330, 3: 956, 36: 1683, 39: 960, 42: 960, 56: 960, 57: 960, 58: 960, 59: 1280, 60: 960 };
@@ -359,7 +359,7 @@ function saveBtn() { return ''; }
 const POSTER_ART = new Set(['082', '083', '085', '086', '088', '08a', '08d', '092', '093', '095', '097', '099', '09a', '102']);
 function poster(e, variant = '') {
   const ch = chapterOf(e.date);
-  const photo = POSTER_ART.has(e.id) ? `/img/posters/${e.id}.webp` : e.speakerPhotoUrl && /^https:\/\//.test(e.speakerPhotoUrl) ? e.speakerPhotoUrl : '';
+  const photo = POSTER_ART.has(e.id) ? `/img/posters/${e.id}.webp?v=${IMG_V}` : e.speakerPhotoUrl && /^https:\/\//.test(e.speakerPhotoUrl) ? e.speakerPhotoUrl : '';
   return `<article class="poster ${variant} t-${ch.trail} tone-${esc(e.tone || 'feature')} ${e.status === 'canceled' ? 'is-canceled' : ''}">
     <a class="poster-hit" href="#/event/${esc(e.id)}" aria-label="Афіша: ${esc(e.title)}"></a>
     <div class="poster-art ${photo ? 'has-pic' : ''}" aria-hidden="true">
@@ -506,7 +506,7 @@ function viewHome() {
       </div>
       <div class="claude-demo" aria-hidden="true">
         <div class="bubble me">Що в мене 9 грудня о 10:00?</div>
-        <div class="bubble ai">${uni('uni-sm')}<span>О 10:00 — два паралельні тренінги: <b>«Медіація»</b> (Мала зала) і <b>«CV»</b> (Велика зала), до 28 учасників у кожному. Записатися можна в «Мій форум».</span></div>
+        <div class="bubble ai">${uni('uni-sm')}<span>О 10:00 — два паралельні тренінги: <b>«Медіація»</b> (Мала зала) і <b>«Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»</b> (Велика зала), до 28 учасників у кожному. Записатися можна в «Мій форум».</span></div>
         <div class="chips">${TL('ask.suggestions').slice(0, 3).map(s => `<span>${esc(s)}</span>`).join('')}</div>
       </div>
     </div>
@@ -1017,7 +1017,7 @@ function viewMe() {
   </div>
   ${coordList().length ? `<section class="wrap sec-sm"><article class="tile coord-tile"><span class="kicker">${ic('phone')} КООРДИНАТОРИ ФОРУМУ</span><h3>Якщо щось потрібно — телефонуйте</h3>${coordBlock('coords-grid')}</article></section>` : ''}
   ${me.team ? teamCard(me) : ''}
-  ${slots.size ? `<section class="wrap sec"><div class="sec-head"><span class="kicker">ПАРАЛЕЛЬНІ ТРЕНІНГИ · 9 ГРУДНЯ</span><h2>${me.sessionBlock ? 'Паралельні тренінги.' : 'Ваш вибір.'}</h2>${me.sessionBlock ? '' : `<p>9 грудня о 10:00 — «Медіація» або «CV», по ${Math.max(...[...slots.values()].flat().map(e => e.capacity || 0))} місць у кожному. Запис відкритий до початку тренінгу, але місця закінчуються — записуйтесь швидше.</p>`}</div>
+  ${slots.size ? `<section class="wrap sec"><div class="sec-head"><span class="kicker">ПАРАЛЕЛЬНІ ТРЕНІНГИ · 9 ГРУДНЯ</span><h2>${me.sessionBlock ? 'Паралельні тренінги.' : 'Ваш вибір.'}</h2>${me.sessionBlock ? '' : `<p>9 грудня о 10:00 — «Медіація» або «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ», по ${Math.max(...[...slots.values()].flat().map(e => e.capacity || 0))} місць у кожному. Запис відкритий до початку тренінгу, але місця закінчуються — записуйтесь швидше.</p>`}</div>
     ${[...slots].map(([k, g]) => `<div class="me-slot"><h3>${esc(k.slice(8, 10))} грудня · ${esc(k.slice(11))}</h3>${sessionBar(k, g)}</div>`).join('')}
   </section>` : ''}
   <section class="wrap sec"><div class="sec-head"><span class="kicker">МІЙ ДЕНЬ</span><h2>Особистий розклад.</h2><p>Спільна програма разом із вашим тренінгом, місцем на Unionize і доїздом.</p></div>
@@ -1230,7 +1230,7 @@ function viewAdmin() {
   const todo = adminTodo(d);
   const openQ = d.questions.filter(q => q.status === 'open').length;
   const tab = S.admin.tab;
-  const views = { todo: () => adminTodoView(todo), questions: () => adminQuestions(d), announcements: () => adminAnnouncements(d), participants: () => adminParticipants(d), sessions: () => adminSessions(d), unionize: () => adminUnionize(d), events: () => adminEvents(d), speakers: () => adminPeople(d, 'speakers'), sponsors: () => adminPeople(d, 'sponsors'), settings: () => adminSettings(d), texts: () => adminTexts(d) };
+  const views = { todo: () => healthCard() + adminTodoView(todo), questions: () => adminQuestions(d), announcements: () => adminAnnouncements(d), participants: () => adminParticipants(d), sessions: () => adminSessions(d), unionize: () => adminUnionize(d), events: () => adminEvents(d), speakers: () => adminPeople(d, 'speakers'), sponsors: () => adminPeople(d, 'sponsors'), settings: () => adminSettings(d), texts: () => adminTexts(d) };
   return `${head}<section class="wrap">
     <div class="stats"><div><b>${d.participants.length}</b><small>Учасників</small></div><div><b>${openQ}</b><small>Питань без відповіді</small></div><div><b>${d.subscriberCount}</b><small>Push-підписок</small></div></div>
     <div class="admin-nav">${['Щодня', 'Люди', 'Сайт'].map(g => `<div class="admin-group"><small>${g}</small><div class="admin-tabs">${ADMIN_TABS.filter(x => x[3] === g).map(([k, l, icon]) => `<button class="chip ${tab === k ? 'on' : ''}" data-atab="${k}">${ic(icon)} ${l}${k === 'questions' && openQ ? ` <span class="count">${openQ}</span>` : ''}${k === 'todo' && todo.length ? ` <span class="count">${todo.length}</span>` : ''}</button>`).join('')}</div></div>`).join('')}
@@ -1238,6 +1238,27 @@ function viewAdmin() {
     <p class="admin-help">${ic('info')} <span>${esc((ADMIN_TABS.find(x => x[0] === tab) || ADMIN_TABS[0])[4])}</span></p>
     ${(views[tab] || views.todo)()}
   </section>${footer()}`;
+}
+// «Стан сервісів» — is everything paid, connected and working
+function healthCard() {
+  const h = S.admin.health; if (!h) return '';
+  const row = (st, title, text, act = '') => `<li class="hl-${st}"><span class="hl-dot" aria-hidden="true">${st === 'ok' ? '✓' : st === 'warn' ? '!' : '✕'}</span><div><b>${esc(title)}</b><small>${esc(text)}</small>${act}</div></li>`;
+  const ago = iso => { if (!iso) return 'ще не було'; const m = Math.round((Date.now() - Date.parse(iso)) / 6e4); return m < 1 ? 'щойно' : m < 60 ? `${m} хв тому` : `${Math.round(m / 60)} год тому`; };
+  const ai = h.ai, tg = h.tg;
+  const aiSt = !ai.key ? 'bad' : ai.lastError && (!ai.lastOkAt || Date.parse(ai.lastErrorAt) > Date.parse(ai.lastOkAt)) ? 'bad' : ai.lastOkAt ? 'ok' : 'warn';
+  const kTok = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' млн' : n > 1e3 ? Math.round(n / 1e3) + ' тис.' : String(n);
+  const items = [
+    row(aiSt, 'Юніончик (Anthropic API)', !ai.key ? 'Немає ключа ANTHROPIC_API_KEY — Юніончик відповідає лише простим пошуком по програмі.' : `Модель ${ai.model}${ai.retiredSet ? ` (у Variables стоїть ${ai.modelSet} — її вимкнено Anthropic, сайт сам перейшов на ${ai.model}; краще оновити змінну)` : ''}. Остання успішна відповідь: ${ago(ai.lastOkAt)}.${ai.lastError && (!ai.lastOkAt || Date.parse(ai.lastErrorAt) > Date.parse(ai.lastOkAt)) ? ` Остання помилка (${ago(ai.lastErrorAt)}): ${ai.lastError}.` : ''} Токени з запуску: ${kTok(ai.input + ai.cacheRead + ai.cacheWrite)} вхідних (з кешу ${kTok(ai.cacheRead)}), ${kTok(ai.output)} вихідних.`,
+      `<div class="hl-act"><button class="btn btn-ghost" data-act="health-ai">Перевірити зараз</button><span id="hl-ai"></span></div>`),
+    row(!tg.token ? 'bad' : !tg.bot ? 'bad' : tg.group ? (tg.lastError ? 'warn' : 'ok') : 'warn', 'Telegram-бот для питань', !tg.token ? 'Немає TELEGRAM_BOT_TOKEN — питання учасників приходять лише в адмінку.' : !tg.bot ? `Бот не відповідає Telegram. ${tg.lastError || ''}` : `@${tg.bot}${tg.group ? `, група «${tg.groupTitle}» підключена` : ' — групу не підключено (вкладка «Питання»)'}. Останнє повідомлення від Telegram: ${ago(tg.lastUpdateAt)}.${tg.lastError ? ' Остання помилка: ' + tg.lastError : ''}`,
+      `<div class="hl-act"><button class="btn btn-ghost" data-act="health-tg">Перевірити зараз</button><span id="hl-tg"></span></div>`),
+    row(h.push.lib ? 'ok' : 'bad', 'Push-сповіщення', h.push.lib ? `Працюють${h.push.vapidFromEnv ? '' : ' (ключі VAPID згенеровані й збережені на сервері — це нормально)'}. Підписано пристроїв: ${h.push.subscribers}.` : 'Бібліотека web-push не встановлена.'),
+    row(h.storage.writable && h.storage.dataDirSet ? 'ok' : h.storage.writable ? 'warn' : 'bad', 'Сховище даних', !h.storage.writable ? 'Сервер не може записати дані — зміни не збережуться!' : h.storage.dataDirSet ? `Volume підключено (${h.storage.dataDir}), дані ${h.storage.storeKb} КБ — переживуть перезапуск.` : 'DATA_DIR не задано: дані лежать у контейнері й зникнуть при наступному деплої! Додайте Volume /data і DATA_DIR=/data.'),
+    row(h.security.sessionSecret ? 'ok' : 'warn', 'Сесії учасників', h.security.sessionSecret ? 'SESSION_SECRET задано — після перезапуску учасники лишаються в системі.' : 'SESSION_SECRET не задано — після кожного деплою/перезапуску всіх учасників викидатиме з «Мій форум».'),
+    row('ok', 'Сервер', `Працює ${h.server.uptimeMin} хв, пам’ять ${h.server.memMb} МБ, Node ${h.server.node}, схема даних ${h.server.schema}. Учасників ${h.server.participants}, заходили ${h.server.loggedIn}.`)
+  ];
+  return `<section class="tile health"><span class="kicker">${ic('wifi')} СТАН СЕРВІСІВ</span><h3>Чи все працює</h3><ul class="hl-list">${items.join('')}</ul>
+    <p class="fine">Оплату перевіряйте окремо: Railway → Billing (план Hobby активний, є картка) і console.anthropic.com → Billing (є кредити, автопоповнення). Ключі тут ніколи не показуються.</p></section>`;
 }
 function adminTodoView(todo) {
   return `<div class="tile"><span class="kicker">КОНТРОЛЬ НАПОВНЕННЯ</span><h3>${todo.length ? 'Ще треба заповнити' : 'Усе заповнено ✓'}</h3>
@@ -1387,7 +1408,7 @@ function adminSettings(d) {
 }
 async function loadAdmin() {
   try { S.admin.me = await api('/api/admin/me'); } catch { S.admin.me = { admin: false, enabled: false }; }
-  if (S.admin.me.admin) { try { S.admin.data = await api('/api/admin/state'); S.admin.err = false; S.admin.tg = await api('/api/admin/telegram').catch(() => null); } catch (e) { S.admin.err = true; toast(e.message); } }
+  if (S.admin.me.admin) { try { S.admin.data = await api('/api/admin/state'); S.admin.err = false; S.admin.tg = await api('/api/admin/telegram').catch(() => null); S.admin.health = await api('/api/admin/health').catch(() => null); } catch (e) { S.admin.err = true; toast(e.message); } }
   if (S.route.name === 'admin') { const y = scrollY; render(); scrollTo(0, y); }
 }
 function openDialog(html) { const dlg = $('#editor'); dlg.innerHTML = html; dlg.showModal(); }
@@ -1672,6 +1693,13 @@ document.addEventListener('click', async ev => {
       case 'tg-refresh': await loadAdmin(); toast(S.admin.tg?.connected ? 'Telegram підключено' : 'Ще не підключено'); break;
       case 'tg-test': await api('/api/admin/telegram/test', { method: 'POST' }).then(() => toast('Тест надіслано в Telegram')).catch(e => toast(e.message)); break;
       case 'tg-unlink': if (!confirm('Відключити Telegram-групу?')) break; await api('/api/admin/telegram/unlink', { method: 'POST' }); await loadAdmin(); break;
+      case 'health-ai': case 'health-tg': {
+        const k = t.dataset.act.slice(7); const box = $('#hl-' + k); if (box) box.textContent = 'Перевіряємо…';
+        const r = await api('/api/admin/health/' + k, { method: 'POST' });
+        S.admin.health = await api('/api/admin/health').catch(() => S.admin.health);
+        const y = scrollY; render(); scrollTo(0, y); const b2 = $('#hl-' + k); if (b2) { b2.textContent = (r.ok ? '✓ ' : '✕ ') + r.text; b2.className = r.ok ? 'ok' : 'bad'; }
+        break;
+      }
       case 'export-sessions': {
         const rows = [['Тренінг', 'Дата й час', 'Зала', '№', 'Ім’я', 'Команда / ППО', 'Категорія', 'Код']];
         for (const r of sessionRoster(S.admin.data)) {
@@ -1702,7 +1730,7 @@ document.addEventListener('submit', async ev => {
     if (f.id === 'login-form') { await api('/api/admin/login', { method: 'POST', body: JSON.stringify(data) }); S.admin.me = null; await loadAdmin(); toast('Вітаємо!'); return; }
     if (f.id === 'ann-form') { const r = await api('/api/admin/announcements', { method: 'POST', body: JSON.stringify({ ...data, push: !!data.push }) }); toast(r.push ? `Опубліковано · push: ${r.push.sent} надіслано` : 'Опубліковано'); await load(); await loadAdmin(); return; }
     if (f.id === 'event-form') { const id = f.dataset.id; data.published = !!data.published; await api(id === 'new' ? '/api/admin/events' : '/api/admin/events/' + id, { method: id === 'new' ? 'POST' : 'PUT', body: JSON.stringify(data) }); $('#editor').close(); toast('Збережено'); await load(); await loadAdmin(); return; }
-    if (f.id === 'import-form') { const r = await api('/api/admin/participants/import', { method: 'POST', body: JSON.stringify(data) }); toast(`Імпортовано: ${r.added}${r.errors.length ? ` · помилок: ${r.errors.length}` : ''}`); if (r.errors.length) alert(r.errors.join('\n')); await loadAdmin(); load(); return; }
+    if (f.id === 'import-form') { const r = await api('/api/admin/participants/import', { method: 'POST', body: JSON.stringify(data) }); toast(`Імпортовано: ${r.added}${r.keptCodes ? ` · ${r.keptCodes} людей зберегли свої старі коди` : ''}${r.errors.length ? ` · помилок: ${r.errors.length}` : ''}`); if (r.errors.length) alert(r.errors.join('\n')); await loadAdmin(); load(); return; }
     if (f.id === 'participant-form') {
       const id = f.dataset.id, sessions = {};
       for (const [k, v] of fd.entries()) if (k.startsWith('sess|')) sessions[k.slice(5)] = v;
