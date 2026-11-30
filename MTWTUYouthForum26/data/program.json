@@ -32,7 +32,8 @@
    "tone": "logistics",
    "category": "STAY",
    "group": null,
-   "seq": 1
+   "seq": 1,
+   "timeText": "після прибуття з Ізмаїла"
   },
   {
    "id": "063",
@@ -596,7 +597,8 @@
    "feature": false,
    "tone": "interlude",
    "category": "FREE TIME",
-   "seq": 2000
+   "seq": 2000,
+   "timeText": "з 01:00"
   },
   {
    "id": "101",
@@ -1030,6 +1032,6 @@
   "participantsLabel": "70 учасників",
   "driveUrl": "",
   "telegramUrl": "https://t.me/+Ihtrzc2dJxQyYjEy",
-  "coordinator": ""
+  "coordinator": "Ірина Єріненко | +38 099 670 83 77\nСухроб Собіров | +38 097 752 77 32\nЕвеліна Лужанська | +38 063 118 28 63\nВікторія Кернос | +38 067 705 28 89"
  }
 }
