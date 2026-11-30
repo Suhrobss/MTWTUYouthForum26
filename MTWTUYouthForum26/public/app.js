@@ -196,7 +196,7 @@ const kyivParts = () => {
 };
 const mins = t => { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const endMins = e => { const s = mins(e.start), en = mins(e.end); return en == null ? null : (s != null && en < s ? en + 1440 : en); };
-const formatRange = e => e.start && e.end ? `${e.start}–${e.end}` : e.start ? `з ${e.start}` : e.end ? `до ${e.end}` : e.group === 'vip' ? 'Час погодить координатор' : 'Час уточнюється';
+const formatRange = e => e.timeText ? e.timeText : e.start && e.end ? `${e.start}–${e.end}` : e.start ? `з ${e.start}` : e.end ? `до ${e.end}` : e.group === 'vip' ? 'Час погодить координатор' : 'Час уточнюється';
 const statusLabel = s => s === 'confirmed' ? 'Підтверджено' : s === 'canceled' ? 'Скасовано' : 'Попередньо';
 const statusBadge = s => s === 'canceled' ? `<span class="status s-canceled">Скасовано</span>` : '';
 const sortKey = e => e.seq ?? mins(e.start) ?? -1;
@@ -233,6 +233,7 @@ const ICON = {
   mountain: '<path d="m2 20 7-13 4 7 3-5 6 11H2Z"/>',
   download: '<path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/>',
+  phone: '<path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
 };
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ''}</svg>`;
@@ -438,7 +439,7 @@ function viewHome() {
       </div>
       <div class="pass-stage">
         <div class="pass" tabindex="0" aria-label="Фото з архіву форуму у вигляді ски-пасу">
-          <div class="pass-photo"><img src="${HERO_PHOTO}" alt="Групове фото з архіву MTWTU Youth Forum" fetchpriority="high"></div>
+          <div class="pass-photo"><img src="/img/gallery/g36.webp" data-alt="${HERO_PHOTO}" alt="Групове фото з архіву MTWTU Youth Forum" fetchpriority="high"></div>
           <div class="pass-body">
             <div class="pass-row"><span>SKI·PASS / FORUM</span><span>№ 2026</span></div>
             <strong>MTWTU<br>YOUTH FORUM</strong>
@@ -543,6 +544,13 @@ let mqIO = null;
 function watchMarquee() {
   mqIO?.disconnect(); const m = $('.marquee'); if (!m || !('IntersectionObserver' in window)) return;
   mqIO = new IntersectionObserver(([en]) => m.classList.toggle('mq-off', !en.isIntersecting), { rootMargin: '200px' }); mqIO.observe(m);
+}
+// coordinators: settings.coordinator, one per line «Ім’я | телефон»
+const coordList = () => String(S.data?.settings?.coordinator || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(([n]) => n);
+const telHref = p => 'tel:' + String(p || '').replace(/[^\d+]/g, '');
+function coordBlock(cls = '') {
+  const list = coordList(); if (!list.length) return '';
+  return `<ul class="coords ${cls}">${list.map(([n, p]) => `<li><span><b>${esc(n)}</b>${p ? `<small>${esc(p)}</small>` : ''}</span>${p ? `<a class="btn btn-ghost" href="${esc(telHref(p))}" aria-label="Подзвонити: ${esc(n)}">${ic('phone')} Подзвонити</a>` : ''}</li>`).join('')}</ul>`;
 }
 const tgJoined = () => { try { return localStorage.getItem('plai:tg') === '1'; } catch { return false; } };
 function tgCta(where) {
@@ -790,7 +798,7 @@ function viewEvent(id) {
       <dl>
         <div><dt>Дата</dt><dd>${esc(e.date.slice(8))} грудня 2026</dd></div>
         <div><dt>Час</dt><dd>${esc(formatRange(e))}</dd></div>
-        <div><dt>Місце</dt><dd>${esc(e.venue || 'Уточнюється')}</dd></div>
+        ${e.venue ? `<div><dt>Місце</dt><dd>${esc(e.venue)}</dd></div>` : ''}
         ${e.status !== 'tentative' ? `<div><dt>Статус</dt><dd><span class="status s-${esc(e.status)}">${statusLabel(e.status)}</span></dd></div>` : ''}
         ${e.track === 'parallel' ? `<div><dt>Формат</dt><dd>Паралельний тренінг${e.capacity ? `, ${e.capacity} місць` : ''}</dd></div>` : ''}
         ${e.speakerNames ? `<div><dt>Учасники / спікери</dt><dd>${esc(e.speakerNames)}</dd></div>` : ''}
@@ -879,8 +887,8 @@ function viewInfo() {
       <a class="link" href="#/travel">Групи доїзду ${ic('arrow')}</a>
     </article>
     <article class="tile">
-      <span class="kicker">${ic('info')} NEED HELP?</span><h3>Потрібна допомога?</h3>
-      ${st.coordinator ? `<p>${esc(st.coordinator)}</p>` : `<p>${esc(T('info.help'))}</p>`}
+      <span class="kicker">${ic('info')} NEED HELP?</span><h3>Координатори форуму</h3>
+      ${coordList().length ? `<p>Телефонуйте з будь-яких організаційних питань.</p>${coordBlock()}` : `<p>${esc(T('info.help'))}</p>`}
       <a class="link" href="#/ask">Або запитайте Юніончика — якщо він не знає, передасть питання організаторам ${ic('arrow')}</a>
     </article>
     <article class="tile">
@@ -890,7 +898,7 @@ function viewInfo() {
     </article>
     <article class="tile">
       <span class="kicker">${ic('download')} ФОТОГРАФІЇ</span><h3>Фото форуму</h3>
-      ${st.driveUrl ? `<p>Усі фото з форуму в одній папці.</p><a class="btn btn-lift" href="${esc(st.driveUrl)}" target="_blank" rel="noopener noreferrer">Відкрити фото ${ic('ext')}</a>` : '<p>Посилання на фотоархів форуму з’явиться тут.</p><span class="tag">Після форуму</span>'}
+      ${st.driveUrl ? `<p>Усі фото з форуму в одній папці.</p><a class="btn btn-lift" href="${esc(st.driveUrl)}" target="_blank" rel="noopener noreferrer">Відкрити фото ${ic('ext')}</a>` : st.telegramUrl ? `<p>Фото з форуму публікуватимуть у Telegram-каналі.</p><a class="btn btn-lift" href="${esc(st.telegramUrl)}" target="_blank" rel="noopener noreferrer">Фото в Telegram ${ic('ext')}</a>` : '<p>Посилання на фотоархів форуму з’явиться тут.</p>'}
     </article>
     ${T('info.warn') ? `<article class="tile tile-warn b-wide">
       <span class="kicker">${ic('alert')} ВАЖЛИВО</span>
@@ -1007,6 +1015,7 @@ function viewMe() {
       ${me.table ? `<p>Ведучий: ${esc(me.tableInfo?.host || 'уточнюється')}${me.table === 1 ? ` · ${esc(me.tableInfo?.label || 'керівництво та гості')}` : ''}</p>${me.neighbours.length ? `<p class="fine">За столом: ${me.neighbours.map(n => esc(n.name)).join(', ')}</p>` : ''}` : '<p>Розсадку опублікують організатори.</p>'}`}
       <a class="link" href="#/event/088">Схема залу ${ic('arrow')}</a></article>
   </div>
+  ${coordList().length ? `<section class="wrap sec-sm"><article class="tile coord-tile"><span class="kicker">${ic('phone')} КООРДИНАТОРИ ФОРУМУ</span><h3>Якщо щось потрібно — телефонуйте</h3>${coordBlock('coords-grid')}</article></section>` : ''}
   ${me.team ? teamCard(me) : ''}
   ${slots.size ? `<section class="wrap sec"><div class="sec-head"><span class="kicker">ПАРАЛЕЛЬНІ ТРЕНІНГИ · 9 ГРУДНЯ</span><h2>${me.sessionBlock ? 'Паралельні тренінги.' : 'Ваш вибір.'}</h2>${me.sessionBlock ? '' : `<p>9 грудня о 10:00 — «Медіація» або «CV», по ${Math.max(...[...slots.values()].flat().map(e => e.capacity || 0))} місць у кожному. Запис відкритий до початку тренінгу, але місця закінчуються — записуйтесь швидше.</p>`}</div>
     ${[...slots].map(([k, g]) => `<div class="me-slot"><h3>${esc(k.slice(8, 10))} грудня · ${esc(k.slice(11))}</h3>${sessionBar(k, g)}</div>`).join('')}
@@ -1366,7 +1375,7 @@ function adminTexts(d) {
 function adminSettings(d) {
   const s = d.settings;
   return `<form class="tile" id="settings-form"><span class="kicker">НАЛАШТУВАННЯ</span><h3>Посилання, контакти, збір</h3>
-    <label class="field"><span>Контакт координатора для учасників</span><input name="coordinator" value="${esc(s.coordinator)}" placeholder="Ім’я, телефон або Telegram"></label>
+    <label class="field"><span>Координатори для учасників — по рядку: Ім’я | телефон</span><textarea name="coordinator" rows="4" maxlength="600">${esc(s.coordinator)}</textarea></label>
     <label class="field"><span>Telegram-канал форуму</span><input name="telegramUrl" value="${esc(s.telegramUrl)}" placeholder="https://t.me/..."></label>
     <label class="field"><span>Google Drive з фото</span><input name="driveUrl" value="${esc(s.driveUrl)}" placeholder="https://drive.google.com/..."></label>
     <label class="field"><span>Підпис кількості учасників на головній (порожньо — не показувати)</span><input name="participantsLabel" value="${esc(s.participantsLabel)}" placeholder="Наприклад: 50+ учасників"></label>
