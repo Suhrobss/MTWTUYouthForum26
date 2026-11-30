@@ -89,34 +89,36 @@ const TX = [
   ['home.daysTitle2', 'Головна · чотири дні', 'Заголовок — другий рядок', 'форуму.'],
   ['home.daysLead', 'Головна · чотири дні', 'Текст під заголовком', 'Кожен день — новий ритм та нові знання'],
   ['day1.small', 'День 1 · 07 грудня', 'Мітка', 'ПРИБУТТЯ · ЗНАЙОМСТВО'],
-  ['day1.name', 'День 1 · 07 грудня', 'Назва дня', 'Швартуємось у горах'],
-  ['day1.tag', 'День 1 · 07 грудня', 'Підзаголовок', 'Починається нова історія'],
-  ['day1.note', 'День 1 · 07 грудня', 'Рядок внизу картки (головна)', 'М’який старт: заселяємось і знайомимось'],
-  ['day1.sub', 'День 1 · 07 грудня', 'Опис дня (сторінка «Програма»)', 'Від реєстрації до першого спільного вечора.'],
+  ['day1.name', 'День 1 · 07 грудня', 'Назва дня', 'Знайомимося й заселяємося'],
+  ['day1.tag', 'День 1 · 07 грудня', 'Підзаголовок', 'Збираємося після дороги, представляємо свої ППО та знайомимося з командами форуму.'],
+  ['day1.note', 'День 1 · 07 грудня', 'Рядок внизу картки (головна)', ''],
+  ['day1.sub', 'День 1 · 07 грудня', 'Опис дня (сторінка «Програма»)', 'Збираємося після дороги, представляємо свої ППО та знайомимося з командами форуму.'],
   ['day2.small', 'День 2 · 08 грудня', 'Мітка', 'НАВЧАННЯ · ГРА'],
-  ['day2.name', 'День 2 · 08 грудня', 'Назва дня', 'Повний вперед'],
-  ['day2.tag', 'День 2 · 08 грудня', 'Підзаголовок', 'Нові знання та обмін досвідом'],
-  ['day2.note', 'День 2 · 08 грудня', 'Рядок внизу картки (головна)', 'Набираємо швидкість: найнасиченіший день.'],
-  ['day2.sub', 'День 2 · 08 грудня', 'Опис дня (сторінка «Програма»)', 'Відкриття, дискусія, історія профспілкового руху та MTWTU LAW HUB, Unionize і Bowling Night.'],
+  ['day2.name', 'День 2 · 08 грудня', 'Назва дня', 'Навчаємося та граємо'],
+  ['day2.tag', 'День 2 · 08 грудня', 'Підзаголовок', 'Профспілкові можливості на практиці.'],
+  ['day2.note', 'День 2 · 08 грудня', 'Рядок внизу картки (головна)', 'Відкриваємо форум, розбираємо кейси на тренінгах і випробовуємо командні стратегії в UNIONIZE. Увечері — боулінг!'],
+  ['day2.sub', 'День 2 · 08 грудня', 'Опис дня (сторінка «Програма»)', 'Відкриваємо форум, розбираємо кейси на тренінгах і випробовуємо командні стратегії в UNIONIZE. Увечері — боулінг!'],
   ['day3.small', 'День 3 · 09 грудня', 'Мітка', 'СПІЛЬНА ДІЯ'],
-  ['day3.name', 'День 3 · 09 грудня', 'Назва дня', 'Курс на вершину'],
-  ['day3.tag', 'День 3 · 09 грудня', 'Підзаголовок', 'Медіація та CV, органайзинг на практиці та екскурсія на екоферму'],
-  ['day3.note', 'День 3 · 09 грудня', 'Рядок внизу картки (головна)', 'Від кейсів — до гір і фінальної ночі.'],
-  ['day3.sub', 'День 3 · 09 грудня', 'Опис дня (сторінка «Програма»)', 'Паралельні тренінги, органайзинг, екскурсія, підсумки та фінальний вечір.'],
+  ['day3.name', 'День 3 · 09 грудня', 'Назва дня', 'Об’єднуємося та діємо'],
+  ['day3.tag', 'День 3 · 09 грудня', 'Підзаголовок', 'Органайзинг, солідарність і спільні ініціативи.'],
+  ['day3.note', 'День 3 · 09 грудня', 'Рядок внизу картки (головна)', 'Говоримо про профспілковий рух і захист прав, відвідуємо екоферму та підбиваємо підсумки. Завершуємо день нагородженням і DJ NIGHT.'],
+  ['day3.sub', 'День 3 · 09 грудня', 'Опис дня (сторінка «Програма»)', 'Говоримо про профспілковий рух і захист прав, відвідуємо екоферму та підбиваємо підсумки. Завершуємо день нагородженням і DJ NIGHT.'],
   ['day4.small', 'День 4 · 10 грудня', 'Мітка', 'ДОРОГА ДОДОМУ'],
-  ['day4.name', 'День 4 · 10 грудня', 'Назва дня', 'До нових берегів'],
-  ['day4.tag', 'День 4 · 10 грудня', 'Підзаголовок', 'Виселяємось, підйомник і дорога додому'],
-  ['day4.note', 'День 4 · 10 грудня', 'Рядок внизу картки (головна)', 'Останній погляд на Карпати з висоти — і вирушаємо додому.'],
-  ['day4.sub', 'День 4 · 10 грудня', 'Опис дня (сторінка «Програма»)', 'Виселення, підйомники та повернення додому.'],
-  ['home.postersTitle', 'Головна · інші блоки', 'Афіші — заголовок', 'Афіші подій.'],
+  ['day4.name', 'День 4 · 10 грудня', 'Назва дня', 'Відпочиваємо й вирушаємо додому'],
+  ['day4.tag', 'День 4 · 10 грудня', 'Підзаголовок', 'З форуму — з ідеями для своєї ППО.'],
+  ['day4.note', 'День 4 · 10 грудня', 'Рядок внизу картки (головна)', 'Ще трохи Карпат і в дорогу. Веземо додому нові знайомства, досвід та плани спільних дій.'],
+  ['day4.sub', 'День 4 · 10 грудня', 'Опис дня (сторінка «Програма»)', 'Ще трохи Карпат і в дорогу. Веземо додому нові знайомства, досвід та плани спільних дій.'],
+  ['home.postersTitle', 'Головна · інші блоки', 'Афіші — заголовок', 'Афіша подій.'],
   ['home.postersLead', 'Головна · інші блоки', 'Афіші — текст', 'Досліджуй теми, формати та спікерів.'],
   ['home.uniKicker', 'Головна · інші блоки', 'Юніончик — надпис', 'ПОМІЧНИК ФОРУМУ · ТІЛЬКИ ТУТ'],
   ['home.uniTitle1', 'Головна · інші блоки', 'Юніончик — заголовок, рядок 1', 'Запитай форум.'],
   ['home.uniTitle2', 'Головна · інші блоки', 'Юніончик — заголовок, рядок 2', 'Юніончик відповість.'],
-  ['home.uniLead', 'Головна · інші блоки', 'Юніончик — текст', 'Юніончик знає всю програму, оголошення, доїзд і спікерів — і нічого не вигадує. Якщо чогось ще не підтверджено, так і скаже, а складне питання передасть організаторам.', 'text'],
+  ['home.uniLead', 'Головна · інші блоки', 'Юніончик — текст', 'Юніончик знає всю програму, оголошення, доїзд і спікерів. Якщо чогось ще не підтверджено, так і скаже, а складне питання передасть організаторам.', 'text'],
   ['home.uniBtn', 'Головна · інші блоки', 'Юніончик — кнопка', 'Запитати Юніончика'],
   ['home.speakersTitle', 'Головна · інші блоки', 'Спікери — заголовок', 'Спікери.'],
   ['home.speakersLead', 'Головна · інші блоки', 'Спікери — текст (порожньо — не показувати)', 'Ті, хто ділитиметься досвідом, проводитиме тренінги й дискусії.'],
+  ['tg.ctaTitle', 'Telegram-канал', 'Заклик приєднатися — заголовок', 'Приєднуйтесь до Telegram-каналу форуму'],
+  ['tg.ctaText', 'Telegram-канал', 'Заклик приєднатися — текст', 'Там усі оперативні новини, зміни в розкладі, оголошення організаторів і фото. Приєднатися мають усі учасники форуму.'],
   ['home.galleryTitle', 'Головна · інші блоки', 'Фотострічка — заголовок', 'Відчуй нашу атмосферу.'],
   ['home.galleryLead', 'Головна · інші блоки', 'Фотострічка — текст', 'Так виглядають форуми й заходи Молодіжної ради ПРМТУ. Натисніть на фото, щоб роздивитися ближче.'],
   ['home.updTitle', 'Головна · інші блоки', 'Плашка оголошень — заголовок', 'Оголошення організаторів.'],
@@ -145,12 +147,12 @@ const TX = [
   ['page.more.l', 'Заголовки сторінок', 'Меню «Ще» — текст', 'Усі розділи форуму.'],
   ['travel.locTitle', 'Сторінка «Доїзд»', 'Локація — заголовок', 'Гірськолижний комплекс «Плай»'],
   ['travel.locText', 'Сторінка «Доїзд»', 'Локація — текст', 'с. Плав’я, Львівська область. На офіційному сайті комплексу є інтерактивна карта території.', 'text'],
-  ['travel.routesTitle', 'Сторінка «Доїзд»', 'Групи доїзду — заголовок', 'Три шляхи до «Плаю».'],
+  ['travel.routesTitle', 'Сторінка «Доїзд»', 'Групи доїзду — заголовок', 'Два шляхи до «Плаю».'],
   ['travel.back', 'Сторінка «Доїзд»', 'Повернення — по рядку: дата | текст', '10 грудня · 15:00 | Виїзд автобусом з «Плаю» до Одеси (після обіду 14:00–15:00).\n11 грудня · 05:00 | Орієнтовне прибуття до Одеси.\n11 грудня | Учасники з Ізмаїла: автобус Одеса → Ізмаїл (час уточнюється).', 'list'],
   ['travel.placesTitle', 'Сторінка «Доїзд»', 'Основні місця — заголовок', 'Основні місця.'],
   ['travel.places', 'Сторінка «Доїзд»', 'Основні місця — по рядку: назва | опис', 'Велика зала | Відкриття, LAW HUB, Unionize, тренінг «CV» та загальні події.\nМала зала | Тренінг «Медіація» 9 грудня.\nРесторан | Основні прийоми їжі.\nБоулінг | Bowling Night 8 грудня.\nРецепція / готель | Прибуття й поселення до 16:00, реєстрація 7 грудня о 17:00, виселення 10 грудня о 09:00.\nЕкоферма «Плай» | Екскурсія 9 грудня, 14:30–17:30.\nРесторан «Карпатська ружа» | Вечеря для запрошених гостей 9 грудня.', 'list'],
   ['travel.safety', 'Сторінка «Доїзд»', 'Плашка безпеки (порожньо — не показувати)', 'Маршрути та безпека: не використовуйте цю сторінку як схему евакуації або укриттів. Вказівки на випадок тривоги повідомлятимуть лише після підтвердження з організаторами й адміністрацією комплексу.', 'text'],
-  ['info.transfer', 'Сторінка «Корисне»', 'Трансфер — по рядку: дата | текст', '06 грудня · 10:00 | Учасники з Ізмаїла: автобус від залізничного вокзалу до Одеси. Учасники з Ізмаїла та Києва — готель Leomare.\n06 грудня · 22:30 | Спільний автобус Одеса → «Плай», збір — Гагарін Плаза.\n10 грудня · 15:00 | Виїзд автобусом з «Плаю» до Одеси.\n11 грудня · 05:00 | Орієнтовний час прибуття до Одеси.', 'list'],
+  ['info.transfer', 'Сторінка «Корисне»', 'Трансфер — по рядку: дата | текст', '06 грудня · 10:00 | Учасники з Ізмаїла: автобус від залізничного вокзалу до Одеси. Учасники з Ізмаїла — готель Leomare.\n06 грудня · 22:30 | Спільний автобус Одеса → «Плай», збір — Гагарін Плаза.\n10 грудня · 15:00 | Виїзд автобусом з «Плаю» до Одеси.\n11 грудня · 05:00 | Орієнтовний час прибуття до Одеси.', 'list'],
   ['info.help', 'Сторінка «Корисне»', 'Допомога — коли контакт координатора не вказано', 'Контакт координатора з’явиться тут найближчим часом.'],
   ['info.warn', 'Сторінка «Корисне»', 'Плашка «Важливо» (порожньо — не показувати)', 'Інформація щодо укриття, екстрених контактів і порядку дій під час тривоги буде додана тільки після офіційного підтвердження.', 'text'],
   ['info.faq', 'Сторінка «Корисне»', 'FAQ — по рядку: питання | відповідь | посилання | текст посилання', 'Де й коли проходить форум? | 7–10 грудня 2026 року, ГК «Плай», с. Плав’я, Львівська область. | #/travel | Локації\nЯк записатися на паралельний тренінг? | Паралельні тренінги «Медіація» і «CV» — 9 грудня о 10:00, по 28 місць у кожному. Оберіть тренінг у «Мій форум»: місця обмежені, тож краще записатися швидше. | #/me | Мій форум\nДе моє місце на Unionize? | Після входу в «Мій форум» ви бачите свій стіл, місце й сусідів на схемі залу. | #/event/088 | Unionize\nДе перевіряти зміни програми? | Оперативні повідомлення публікуються в оголошеннях. | #/updates | Оголошення\nНе знайшов відповіді? | Запитай Юніончика. Якщо він не знає точної відповіді, питання піде організаторам, а відповідь прийде сюди ж. | #/ask | Запитати', 'list'],
@@ -171,6 +173,7 @@ const T = k => { const v = S.data?.texts?.[k]; return typeof v === 'string' ? v 
 const TL = k => T(k).split('\n').map(x => x.trim()).filter(Boolean);
 const TP = k => TL(k).map(x => x.split('|').map(y => y.trim()));
 const HIGHLIGHTS = ['082', '085', '086', '088', '08d', '092', '093', '095', '09a'];
+const IMG_V = 2; // bump when a file in public/img is replaced under the same name
 const HERO_PHOTO = 'https://raw.githubusercontent.com/Suhrobss/MY/main/images/forum.jpg';
 // photo strip: public/img/gallery/gNN.webp, 720 px high (the same file opens full screen on tap)
 const GAL_W = { 1: 526, 2: 1330, 3: 956, 36: 1683, 39: 960, 42: 960, 56: 960, 57: 960, 58: 960, 59: 1280, 60: 960 };
@@ -193,7 +196,7 @@ const kyivParts = () => {
 };
 const mins = t => { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const endMins = e => { const s = mins(e.start), en = mins(e.end); return en == null ? null : (s != null && en < s ? en + 1440 : en); };
-const formatRange = e => e.start && e.end ? `${e.start}–${e.end}${e.end < e.start ? ' (+1 день)' : ''}` : e.start ? `з ${e.start}` : e.end ? `до ${e.end}` : e.group === 'vip' ? 'Час погодить координатор' : 'Час уточнюється';
+const formatRange = e => e.start && e.end ? `${e.start}–${e.end}` : e.start ? `з ${e.start}` : e.end ? `до ${e.end}` : e.group === 'vip' ? 'Час погодить координатор' : 'Час уточнюється';
 const statusLabel = s => s === 'confirmed' ? 'Підтверджено' : s === 'canceled' ? 'Скасовано' : 'Попередньо';
 const statusBadge = s => s === 'canceled' ? `<span class="status s-canceled">Скасовано</span>` : '';
 const sortKey = e => e.seq ?? mins(e.start) ?? -1;
@@ -302,6 +305,8 @@ async function load(silent = false) {
   try {
     const d = await api('/api/public');
     const prevLatest = S.data?.announcements?.[0]?.id;
+    const { updatedAt, ...rest } = d; const sig = JSON.stringify(rest);
+    S.changed = sig !== S.sig; S.sig = sig;
     S.data = d; S.offline = false; store.set('plai:cache', d);
     if (silent && d.announcements[0] && d.announcements[0].id !== prevLatest) toast('Нове оголошення організаторів');
   } catch (e) {
@@ -410,6 +415,7 @@ function viewHome() {
   const cd = countdown();
   const people = speakers();
   return `
+  ${tgCta('top')}
   <section class="hero">
     <canvas class="topo" aria-hidden="true"></canvas>
     <div class="hero-grid wrap">
@@ -475,9 +481,9 @@ function viewHome() {
         <span class="ch-top"><span>${c.idx} / 04</span>${trailShape(c.trail, 16)}</span>
         <span class="ch-date">${c.id.slice(8)}<small>ГРУДНЯ · ${WEEKDAY[c.id].toUpperCase()}</small></span>
         <span class="ch-small">${esc(c.small)}</span>
-        <span class="ch-name">${esc(c.name)}</span>
-        <span class="ch-tag">${esc(c.tag)}</span>
-        <span class="ch-trail">${esc(c.note)}</span>
+        <span class="ch-name">${esc(nb(c.name))}</span>
+        <span class="ch-tag">${esc(nb(c.tag))}</span>
+        ${c.note ? `<span class="ch-trail">${esc(c.note)}</span>` : ""}
         <span class="ch-arrow" aria-hidden="true">↗</span>
       </a>`).join('')}
     </div>
@@ -533,6 +539,27 @@ function viewHome() {
   ${footer()}`;
 }
 
+let mqIO = null;
+function watchMarquee() {
+  mqIO?.disconnect(); const m = $('.marquee'); if (!m || !('IntersectionObserver' in window)) return;
+  mqIO = new IntersectionObserver(([en]) => m.classList.toggle('mq-off', !en.isIntersecting), { rootMargin: '200px' }); mqIO.observe(m);
+}
+const tgJoined = () => { try { return localStorage.getItem('plai:tg') === '1'; } catch { return false; } };
+function tgCta(where) {
+  const url = S.data?.settings?.telegramUrl; if (!url || tgJoined()) return '';
+  if (where === 'top') return `<div class="tg-cta-wrap tg-slim"><div class="wrap tg-slim-in">
+    <span class="tg-ic" aria-hidden="true">${ic('send')}</span>
+    <p><b>${esc(T('tg.ctaTitle'))}</b><span> — приєднатися мають усі учасники.</span></p>
+    <a class="btn btn-lift" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-tg-go>Приєднатися ${ic('ext')}</a>
+    <button class="tg-x" type="button" data-tg-done aria-label="Я вже в каналі — сховати">${ic('x')}</button></div></div>`;
+  return `<section class="wrap tg-cta-wrap"><div class="tg-cta ${where === 'me' ? 'tg-cta-me' : ''}">
+    <span class="tg-ic" aria-hidden="true">${ic('send')}</span>
+    <div class="tg-txt"><span class="kicker">TELEGRAM-КАНАЛ ФОРУМУ · ОБОВ’ЯЗКОВО</span>
+      <h3>${esc(T('tg.ctaTitle'))}</h3><p>${esc(T('tg.ctaText'))}</p></div>
+    <div class="tg-acts"><a class="btn btn-lift" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-tg-go>Приєднатися ${ic('ext')}</a>
+      <button class="tg-done" type="button" data-tg-done>Я вже в каналі</button></div>
+  </div></section>`;
+}
 function galleryStrip() {
   const item = (g, hidden) => `<button class="mq-item" type="button" data-lb="${g.n}" ${hidden ? 'tabindex="-1" aria-hidden="true"' : `aria-label="Відкрити фото ${GALLERY.indexOf(g) + 1} з ${GALLERY.length}"`}> <img src="/img/gallery/${g.id}.webp" width="${g.w}" height="${g.h}" loading="lazy" decoding="async" alt="${hidden ? '' : 'Архівне фото MTWTU Youth і Молодіжної ради ПРМТУ'}"></button>`;
   return `<section class="marquee" aria-label="Фотострічка: минулі форуми та заходи Молодіжної ради">
@@ -561,11 +588,12 @@ function initials(name) { return String(name || '').replace(/[«»"]/g, '').spli
 // the organisation is not repeated when the position already names it («Голова ПРМТУ · ПРМТУ»)
 const stems = t => String(t || '').toLowerCase().replace(/професійн\S*\s+спілк\S*/g, 'профспілк').replace(/[«»"'’.,()]/g, ' ').split(/\s+/).filter(w => w.length > 2).map(w => w.slice(0, w.length <= 5 ? 3 : 5));
 const orgRepeats = (role, org) => { if (!role || !org) return false; const r = new Set(stems(role)), o = stems(org); return o.length > 0 && o.every(w => r.has(w)); };
+const nb = t => String(t || '').replace(/(^|[\s(«])(й|і|у|в|з|а|та|до|на|за|по|що|не)\s+/gi, '$1$2\u00a0');
 const richText = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 function personCard(p, i) {
   const role = [p.role, orgRepeats(p.role, p.org) ? '' : p.org].filter(Boolean).join(' · ') || 'Посада уточнюється';
   // the site's own photo first (public/img/speakers), the stored link as a reserve, initials if neither loads
-  const own = /^sp\d+$/.test(p.id || '') ? `/img/speakers/${p.id}.webp` : '';
+  const own = /^sp\d+$/.test(p.id || '') ? `/img/speakers/${p.id}.webp?v=${IMG_V}` : '';
   const src = own || p.photo || '', alt = own && p.photo && p.photo !== own ? p.photo : '';
   return `<article class="person ${i === 0 ? 'person-lead' : ''}">
     <div class="person-photo">${src ? `<img loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" src="${esc(src)}" alt="${esc(p.name)}" data-fallback="${esc(initials(p.name))}"${alt ? ` data-alt="${esc(alt)}"` : ''}>` : `<span class="person-initials" aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
@@ -708,11 +736,11 @@ function viewProgram(day) {
   <div class="wrap">${preview()}${offlineBar()}</div>
   <div class="wrap days" role="tablist" aria-label="Дні форуму">${CHAPTERS.map(c => `
     <a role="tab" aria-selected="${c.id === day}" class="day t-${c.trail} ${c.id === day ? 'on' : ''}" href="#/program/${c.id}">
-      ${trailShape(c.trail, 12)}<b>${c.id.slice(8)}</b><span>${WEEKDAY[c.id]}</span><small>${esc(c.name)}</small>
+      ${trailShape(c.trail, 12)}<b>${c.id.slice(8)}</b><span>${WEEKDAY[c.id]}</span><small>${esc(nb(c.name))}</small>
     </a>`).join('')}
   </div>
   <div class="wrap"><section class="chapter-band t-${ch.trail}">
-    <div><span class="kicker">ДЕНЬ ${ch.idx} / ${esc(ch.small)} · ${esc(ch.trailName).toUpperCase()}</span><h2>${esc(ch.name)}</h2><p>${esc(ch.sub)}</p></div>
+    <div><span class="kicker">ДЕНЬ ${ch.idx} / ${esc(ch.small)} · ${esc(ch.trailName).toUpperCase()}</span><h2>${esc(nb(ch.name))}</h2><p>${esc(nb(ch.sub))}</p></div>
     <strong aria-hidden="true">${day.slice(8)}</strong>
   </section></div>
   <div class="wrap">${dayProfile(all.filter(e => e.date === day), day)}</div>
@@ -752,8 +780,7 @@ function viewEvent(id) {
       ${parallelGroup && parallelGroup.length > 1 ? sessionBar(slotKeyOf(e), parallelGroup) : ''}
       <span class="kicker">ПРО ЩО ЦЯ ПОДІЯ</span>
       <p class="ev-lead">${esc(e.teaser || e.details || 'Деталі уточнюються організаторами.')}</p>
-      <span class="kicker">ЧОМУ ЦЕ ЦІКАВО</span>
-      <p>${esc(e.why || 'Поговоримо про цю тему в межах форумної програми.')}</p>
+      ${e.why ? `<span class="kicker">ЧОМУ ЦЕ ЦІКАВО</span><p>${esc(e.why)}</p>` : ''}
       ${e.details ? `<div class="source"><b>З програми:</b> ${esc(e.details)}</div>` : ''}
       ${e.unionize ? `<span class="kicker">СХЕМА ЗАЛУ · ВИД ЗВЕРХУ</span>${unionizeMap()}${unionizePanel()}` : ''}
       <a class="ask-inline" href="#/ask" data-ask-about="${esc(e.id)}">${uni('uni-xs')} Запитати Юніончика про «${esc(e.title)}» ${ic('arrow')}</a>
@@ -954,6 +981,7 @@ function viewMe() {
   return `
   ${me.vip ? pageHead('ГОЛОВА ПРМТУ', 'Вітаємо, пане Олеже!', 'Радіємо бачити вас на форумі. Тут — ваші виступи, розклад, трансфер і контакт персонального координатора.', `<div class="me-tags"><span class="tag tag-gold">${ic('star')} Почесний гість форуму</span></div>`)
     : pageHead(T('page.me.k'), `Привіт, ${esc(me.name.split(' ')[0] || me.name)}.`, T('page.me.l2'), `<div class="me-tags"><span class="tag cat-${esc(me.category || 'participant')}">${esc(me.categoryLabel || 'Учасник')}</span>${me.role ? `<span class="tag">${esc(me.role)}</span>` : ''}</div>`)}
+  ${tgCta('me')}
   ${me.vip ? `<div class="wrap"><article class="tile vip-card"><span class="kicker">${ic('star')} ДЛЯ ВАС НА ФОРУМІ</span>
     <div class="vip-grid">
       <div><small>ВАШІ ВИСТУПИ</small>${speaks.map(e => `<a href="#/event/${esc(e.id)}"><b>${esc(e.date.slice(8))}.12 · ${esc(formatRange(e))}</b><span>${esc(e.title)}</span></a>`).join('') || '<p>—</p>'}</div>
@@ -1129,7 +1157,7 @@ function localAnswer(q) {
     if (L.next) parts.push(`Наступна подія: **${L.next.title}** — ${L.next.date.slice(8)}.12, ${formatRange(L.next)} [[${L.next.id}]]`);
     return { content: parts.join('\n\n') || 'Зараз подій за програмою немає.' };
   }
-  if (/доїх|доб|трансфер|автобус|одес|ізма|київ|виїзд|збір/.test(s)) return { content: 'Доїзд 6 грудня:\n\n- Ізмаїл → Одеса: автобус о 10:00 від залізничного вокзалу\n- Учасники з Ізмаїла та Києва: готель Leomare, вул. Генуезька, 3б\n- Одеса → «Плай»: спільний автобус о 22:30, збір — Гагарін Плаза\n\nПовернення: виїзд з «Плаю» 10 грудня о 15:00, прибуття до Одеси 11 грудня близько 05:00 (орієнтовно). Деталі — у розділі «Доїзд».' };
+  if (/доїх|доб|трансфер|автобус|одес|ізма|київ|виїзд|збір/.test(s)) return { content: 'Доїзд 6 грудня:\n\n- Ізмаїл → Одеса: автобус о 10:00 від залізничного вокзалу\n- Учасники з Ізмаїла: готель Leomare, вул. Генуезька, 3б\n- Одеса → «Плай»: спільний автобус о 22:30, збір — Гагарін Плаза\n\nПовернення: виїзд з «Плаю» 10 грудня о 15:00, прибуття до Одеси 11 грудня близько 05:00 (орієнтовно). Деталі — у розділі «Доїзд».' };
   const dayHit = DAYS.find(d => s.includes(String(+d.slice(8))) || s.includes(WEEKDAY[d].toLowerCase().slice(0, 5)));
   const STOP = new Set(['коли', 'який', 'яка', 'які', 'яке', 'де', 'що', 'буде', 'відбувається', 'проходить', 'мені', 'можна', 'про', 'для', 'там', 'цей', 'грудня', 'розкажи', 'night', 'форум', 'форуму']);
   const words = s.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
@@ -1153,6 +1181,7 @@ const ADMIN_TABS = [
   ['questions', 'Питання', 'send', 'Щодня', 'Питання учасників, на які Юніончик не знав точної відповіді. Відповідайте тут або реплаєм (Reply) у Telegram.'],
   ['announcements', 'Оголошення', 'bell', 'Щодня', 'Повідомлення для всіх: з’являються в розділі «Оголошення» і на головній, можна одразу надіслати push на телефони.'],
   ['participants', 'Учасники', 'users', 'Люди', 'Список учасників, персональні коди входу в «Мій форум», групи доїзду та столи Unionize.'],
+  ['sessions', 'Записи на тренінги', 'cal', 'Люди', 'Хто на який паралельний тренінг 9 грудня записався, скільки місць лишилось і хто ще не обрав. Можна вивантажити CSV.'],
   ['unionize', 'Unionize', 'star', 'Люди', 'Ведучі та кількість місць за кожним столом гри Unionize.'],
   ['speakers', 'Спікери', 'users', 'Люди', 'Картки спікерів: ім’я, посада, організація, фото, події.'],
   ['sponsors', 'Спонсори', 'star', 'Люди', 'Логотипи, короткі описи й посилання спонсорів та партнерів.'],
@@ -1165,8 +1194,8 @@ const meLink = code => location.origin + '/?c=' + encodeURIComponent(code);
 function adminTodo(d) {
   const t = [];
   if (!d.participants.length) t.push(['participants', 'Завантажте список учасників (ім’я, група доїзду, стіл, команда)']);
-  const noTable = d.participants.filter(p => !p.table).length; if (d.participants.length && noTable) t.push(['participants', `${noTable} учасникам не призначено стіл Unionize`]);
-  const noGroup = d.participants.filter(p => !p.group).length; if (d.participants.length && noGroup) t.push(['participants', `${noGroup} учасникам не вказано групу доїзду`]);
+  const noTable = d.participants.filter(p => (p.category || 'participant') === 'participant' && !p.table && !p.hostTable).length; if (d.participants.length && noTable) t.push(['participants', `${noTable} учасникам не призначено стіл Unionize`]);
+  const noGroup = d.participants.filter(p => (p.category || 'participant') === 'participant' && !p.group && !p.ptransfer).length; if (d.participants.length && noGroup) t.push(['participants', `${noGroup} учасникам не вказано групу доїзду`]);
   const noHost = d.unionize.tables.filter(x => x.n !== 1 && !x.host).length; if (noHost) t.push(['unionize', `Ведучі не вказані для ${noHost} столів`]);
   const sp = d.speakers.filter(s => !s.photo || !s.role).length; if (sp) t.push(['speakers', `У ${sp} спікерів немає фото або посади`]);
   const meet = d.transport.filter(x => !x.meet).length; if (meet) t.push(['settings', `Точки і час збору не вказані для ${meet} груп доїзду`]);
@@ -1192,7 +1221,7 @@ function viewAdmin() {
   const todo = adminTodo(d);
   const openQ = d.questions.filter(q => q.status === 'open').length;
   const tab = S.admin.tab;
-  const views = { todo: () => adminTodoView(todo), questions: () => adminQuestions(d), announcements: () => adminAnnouncements(d), participants: () => adminParticipants(d), unionize: () => adminUnionize(d), events: () => adminEvents(d), speakers: () => adminPeople(d, 'speakers'), sponsors: () => adminPeople(d, 'sponsors'), settings: () => adminSettings(d), texts: () => adminTexts(d) };
+  const views = { todo: () => adminTodoView(todo), questions: () => adminQuestions(d), announcements: () => adminAnnouncements(d), participants: () => adminParticipants(d), sessions: () => adminSessions(d), unionize: () => adminUnionize(d), events: () => adminEvents(d), speakers: () => adminPeople(d, 'speakers'), sponsors: () => adminPeople(d, 'sponsors'), settings: () => adminSettings(d), texts: () => adminTexts(d) };
   return `${head}<section class="wrap">
     <div class="stats"><div><b>${d.participants.length}</b><small>Учасників</small></div><div><b>${openQ}</b><small>Питань без відповіді</small></div><div><b>${d.subscriberCount}</b><small>Push-підписок</small></div></div>
     <div class="admin-nav">${['Щодня', 'Люди', 'Сайт'].map(g => `<div class="admin-group"><small>${g}</small><div class="admin-tabs">${ADMIN_TABS.filter(x => x[3] === g).map(([k, l, icon]) => `<button class="chip ${tab === k ? 'on' : ''}" data-atab="${k}">${ic(icon)} ${l}${k === 'questions' && openQ ? ` <span class="count">${openQ}</span>` : ''}${k === 'todo' && todo.length ? ` <span class="count">${todo.length}</span>` : ''}</button>`).join('')}</div></div>`).join('')}
@@ -1257,7 +1286,7 @@ function adminParticipants(d) {
   const hostOf = p => p.hostTable || d.unionize.tables.find(t => t.host && p.name && t.host.toLowerCase().includes(p.name.toLowerCase()))?.n;
   return `<div class="admin-2">
     <form class="tile" id="import-form"><span class="kicker">${ic('download')} ІМПОРТ СПИСКУ</span><h3>Вставте таблицю</h3>
-      <p class="fine">Скопіюйте стовпці з Excel або Google Таблиці: <b>ім’я · група доїзду (Ізмаїл / Одеса / Київ) · стіл (1–9) · команда · кімната · категорія (учасник / запрошені / апарат / супровід) · посада</b>. Можна додати стовпець «Код», щоб задати власні коди — тоді перший рядок має бути заголовком. Людина з тим самим ім’ям оновиться, а не задублюється.</p>
+      <p class="fine">Скопіюйте стовпці з Excel або Google Таблиці: <b>ім’я · група доїзду (Ізмаїл / Одеса) · стіл (1–9) · команда · кімната · категорія (учасник / запрошені / апарат / супровід) · посада</b>. Можна додати стовпець «Код», щоб задати власні коди — тоді перший рядок має бути заголовком. Людина з тим самим ім’ям оновиться, а не задублюється.</p>
       <label class="field"><span>Повний список від організаторів (файл .json)</span><input type="file" id="import-file" accept=".json,application/json"><small>Файл «participants_import.json» містить усіх учасників з кодами, столами, командами, проживанням і трансферами. Повторне завантаження оновлює людей, а не дублює їх.</small></label>
       <label class="field"><span>Дані</span><textarea name="csv" rows="7" placeholder="Ім’я;Група;Стіл;Команда;Кімната;Категорія;Посада&#10;Іван Петренко;Одеса;3;Чорноморськ;;учасник;"></textarea></label>
       <button class="btn btn-lift full" type="submit">Імпортувати</button></form>
@@ -1269,6 +1298,34 @@ function adminParticipants(d) {
         <small>${Object.values(p.sessions || {}).map(evTitle).filter(Boolean).map(esc).join(' · ') || 'Сесії не обрані'}${p.lastLogin ? ' · заходив(ла)' : ''}</small></div>
         <div class="adm-acts"><button class="icon-btn" data-copy="${esc(meLink(p.code))}" aria-label="Копіювати посилання для ${esc(p.name)}">${ic('share')}</button><button class="icon-btn" data-edit-p="${esc(p.id)}" aria-label="Редагувати ${esc(p.name)}">${ic('edit')}</button></div></div>`).join('') || '<p>Нікого немає в цій категорії.</p>'}
     </div></div>`;
+}
+// who signed up where for the parallel trainings (9 December)
+function sessionRoster(d) {
+  const par = d.events.filter(e => e.track === 'parallel' && e.start && e.published !== false);
+  const slots = new Map(); for (const e of sortEv(par)) { const k = e.date + ' ' + e.start; slots.set(k, [...(slots.get(k) || []), e]); }
+  const blockedName = new Set(par.flatMap(e => String(e.speakerNames || '').split(/[·,;]/).map(x => x.trim().toLowerCase())).filter(Boolean));
+  const blocked = p => ['staff', 'escort'].includes(p.category) || blockedName.has(String(p.name || '').trim().toLowerCase());
+  return [...slots].map(([slot, evs]) => {
+    const by = evs.map(e => ({ e, people: d.participants.filter(p => p.sessions?.[slot] === e.id).sort((a, b) => a.name.localeCompare(b.name, 'uk')) }));
+    const none = d.participants.filter(p => !blocked(p) && !p.sessions?.[slot]).sort((a, b) => a.name.localeCompare(b.name, 'uk'));
+    return { slot, by, none, blockedN: d.participants.filter(blocked).length };
+  });
+}
+function adminSessions(d) {
+  const rs = sessionRoster(d);
+  if (!rs.length) return `<div class="tile"><h3>Паралельних тренінгів немає</h3></div>`;
+  const who = p => `<li><b>${esc(p.name)}</b><small>${esc([p.team || p.org, CATS[p.category] && p.category !== 'participant' ? CATS[p.category] : ''].filter(Boolean).join(' · '))}</small></li>`;
+  return rs.map(r => `<section class="tile sess-admin">
+    <div class="sess-head"><div><span class="kicker">${ic('users')} ПАРАЛЕЛЬНІ ТРЕНІНГИ · ${esc(r.slot.slice(8, 10))}.12 · ${esc(r.slot.slice(11))}</span>
+      <h3>Записалося ${r.by.reduce((n, x) => n + x.people.length, 0)} · ще не обрали ${r.none.length}</h3>
+      <p class="fine">Апарат, супровід і тренери не записуються (${r.blockedN} осіб) — їх тут немає.</p></div>
+      <button class="btn btn-ghost" data-act="export-sessions">${ic('download')} Списки (CSV)</button></div>
+    <div class="sess-cols">${r.by.map(({ e, people }) => `<div class="sess-col"><div class="sess-col-h"><b>${esc(e.title)}</b><span>${esc(e.venue || '')}</span>
+        <div class="sess-bar"><i style="width:${e.capacity ? Math.min(100, people.length / e.capacity * 100) : 0}%"></i></div><small>${people.length}${e.capacity ? ` з ${e.capacity} · вільно ${Math.max(0, e.capacity - people.length)}` : ''}</small></div>
+        <ol>${people.map(who).join('') || '<li class="muted">Поки ніхто</li>'}</ol></div>`).join('')}
+      <div class="sess-col sess-none"><div class="sess-col-h"><b>Ще не обрали</b><span>можуть записатися в «Мій форум»</span><small>${r.none.length}</small></div>
+        <ol>${r.none.map(who).join('') || '<li class="muted">Усі обрали 🎉</li>'}</ol></div></div>
+  </section>`).join('');
 }
 function adminUnionize(d) {
   return `<form class="tile" id="unionize-form"><span class="kicker">UNIONIZE · 9 СТОЛІВ</span><h3>Столи й ведучі</h3>
@@ -1509,7 +1566,7 @@ function render(scrollTop = false) {
   app.dataset.view = S.route.name;
   document.title = S.route.name === 'event' && evById(S.route.arg) ? evById(S.route.arg).title + ' · MTWTU Youth Forum' : (S.route.name === 'home' ? TITLES.home : TITLES[S.route.name] + ' · MTWTU Youth Forum');
   $$('[data-route]').forEach(a => a.classList.toggle('on', a.dataset.route === S.route.name || (S.route.name === 'event' && a.dataset.route === 'program') || (['travel', 'info', 'updates', 'admin'].includes(S.route.name) && a.dataset.route === 'more' && a.closest('.dock'))));
-  if (S.route.name === 'home') startTopo();
+  if (S.route.name === 'home') { startTopo(); watchMarquee(); } else { mqIO?.disconnect(); mqIO = null; }
   if (S.route.name === 'info') pushStatus();
   if (S.route.name === 'ask' && !S.myQuestionsLoaded) { S.myQuestionsLoaded = true; refreshMyQuestions().then(() => { if (S.route.name === 'ask' && S.myQuestions.length) render(); }); }
   if ((S.route.name === 'ask' || S.route.name === 'home') && S.uni !== 'sleep' && !S.asking) setTimeout(() => { if (!S.uni || S.uni === 'idle') { uniPaint('wave', S.route.name === 'ask' ? uniGreeting() : null); setTimeout(() => { if (!S.uni || S.uni === 'idle') uniPaint('idle'); }, 1800); } }, 500);
@@ -1564,6 +1621,7 @@ document.addEventListener('click', async ev => {
     if (d.escalate !== undefined) { escalate(+d.escalate); return; }
     if (d.askAbout) { const e = evById(d.askAbout); setTimeout(() => ask(`Розкажи про «${e.title}» ${e.date.slice(8)}.12: що це, де і коли?`), 50); return; }
     if (d.lb) { lightbox(+d.lb); return; }
+    if (d.tgDone !== undefined || d.tgGo !== undefined) { try { localStorage.setItem('plai:tg', '1'); } catch { /* private mode */ } if (d.tgDone !== undefined) { ev.preventDefault(); $$('.tg-cta-wrap').forEach(x => x.remove()); toast('Дякуємо! Посилання на канал завжди є в «Корисне».'); } else setTimeout(() => $$('.tg-cta-wrap').forEach(x => x.remove()), 400); return; }
     if (d.scroll) { ev.preventDefault(); const go = () => document.getElementById(d.scroll)?.scrollIntoView({ behavior: 'smooth' }); if (S.route.name !== 'home') { location.hash = '#/'; setTimeout(go, 120); } else go(); return; }
     if (d.copy) { ev.preventDefault(); try { await navigator.clipboard.writeText(d.copy); toast('Посилання скопійовано'); } catch { toast(d.copy); } return; }
     /* admin */
@@ -1605,6 +1663,16 @@ document.addEventListener('click', async ev => {
       case 'tg-refresh': await loadAdmin(); toast(S.admin.tg?.connected ? 'Telegram підключено' : 'Ще не підключено'); break;
       case 'tg-test': await api('/api/admin/telegram/test', { method: 'POST' }).then(() => toast('Тест надіслано в Telegram')).catch(e => toast(e.message)); break;
       case 'tg-unlink': if (!confirm('Відключити Telegram-групу?')) break; await api('/api/admin/telegram/unlink', { method: 'POST' }); await loadAdmin(); break;
+      case 'export-sessions': {
+        const rows = [['Тренінг', 'Дата й час', 'Зала', '№', 'Ім’я', 'Команда / ППО', 'Категорія', 'Код']];
+        for (const r of sessionRoster(S.admin.data)) {
+          for (const { e, people } of r.by) people.forEach((p, i) => rows.push([e.title, r.slot, e.venue || '', i + 1, p.name, p.team || p.org || '', CATS[p.category] || CATS.participant, p.code]));
+          r.none.forEach((p, i) => rows.push(['Ще не обрали', r.slot, '', i + 1, p.name, p.team || p.org || '', CATS[p.category] || CATS.participant, p.code]));
+        }
+        const csv = '\ufeff' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), download: 'MTWTU-forum-trainings.csv' });
+        document.body.append(a); a.click(); a.remove(); break;
+      }
       case 'export-codes': {
         const rows = [['Ім’я', 'Категорія', 'Посада', 'Код', 'Посилання', 'Група доїзду', 'Інд. трансфер', 'Стіл', 'Місце', 'Ведучий столу', 'Команда', 'Хто з ким живе'], ...S.admin.data.participants.map(p => [p.name, CATS[p.category] || CATS.participant, p.role || '', p.code, meLink(p.code), GROUP_NAME(p.group), p.ptransfer === 'vip' ? 'VIP Одеса' : p.ptransfer === 'kyivcar' ? 'Авто Київ' : '', p.table || '', p.seat || '', p.hostTable || '', p.team || '', p.roomGroup || ''])];
         const csv = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
@@ -1686,7 +1754,7 @@ setInterval(() => {
   const cd = countdown();
   for (const k of ['d', 'h', 'm', 's']) $$(`[data-cd="${k}"]`).forEach(el => { el.textContent = pad(cd[k]); });
 }, 1000);
-setInterval(async () => { if (!authed()) return; await load(true); if (S.me) await refreshMe(); if (!['ask', 'admin'].includes(S.route.name) && !document.querySelector('dialog[open]') && !document.activeElement?.matches('input,textarea,select')) { const y = scrollY; render(); scrollTo(0, y); } }, 60000);
+setInterval(async () => { if (!authed() || document.hidden) return; await load(true); const meSig = JSON.stringify(S.me || null); if (S.me) await refreshMe(); const meChanged = JSON.stringify(S.me || null) !== meSig; if (!S.changed && !meChanged) return; if (!['ask', 'admin'].includes(S.route.name) && !document.querySelector('dialog[open]') && !document.activeElement?.matches('input,textarea,select')) { const y = scrollY; render(); scrollTo(0, y); } }, 60000);
 
 // organizers' answers arrive without reload
 async function checkAnswers(force) {
@@ -1709,7 +1777,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
   S.route = parseRoute();
   $('#app').innerHTML = '<div class="boot"><span class="spin"></span><p>Завантажуємо твій форум…</p></div>';
   const code = new URLSearchParams(location.search).get('c');
-  if (code) { history.replaceState(null, '', '/' + (location.hash || '#/me')); if (!location.hash || location.hash === '#/') location.hash = '#/me'; S.route = parseRoute(); }
+  if (code) { history.replaceState(null, '', '/' + (location.hash && location.hash !== '#/me' ? location.hash : '#/')); S.route = parseRoute(); }
   await Promise.all([refreshMe(), api('/api/admin/me').then(r => { S.admin.me = r; }).catch(() => {})]);
   if (code && !S.me) { try { await loginWithCode(code); } catch (e) { toast(e.message); } }
   if (authed()) await load(); else { S.data = null; store.set('plai:cache', null); }
