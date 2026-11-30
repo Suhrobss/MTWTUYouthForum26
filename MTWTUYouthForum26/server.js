@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const zlib = require('node:zlib');
 
 let webpush = null;
 try { webpush = require('web-push'); } catch { console.warn('[push] web-push не встановлено — push вимкнено'); }
@@ -23,7 +24,7 @@ const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toSt
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || '';
 const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5';
 const MODE = process.env.SITE_MODE || 'preview';
-const SCHEMA = 12;
+const SCHEMA = 13;
 const DAYS = ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'];
 
 /* ---------------- storage ---------------- */
@@ -103,6 +104,11 @@ function loadStore() {
     // v12 (30.11): Telegram channel of the forum — everyone should join
     store.settings ||= {}; if (!store.settings.telegramUrl) store.settings.telegramUrl = seed.settings?.telegramUrl || '';
   }
+  if (was < 13) {
+    // v13 (30.11): coordinators' contacts for participants (one per line: name | phone)
+    store.settings ||= {}; if (!store.settings.coordinator) store.settings.coordinator = seed.settings?.coordinator || '';
+    for (const id of ['062', '09b']) { const sd = seed.events.find(x => x.id === id), i = store.events.findIndex(x => x.id === id); if (sd && i >= 0) store.events[i] = { ...sd, published: store.events[i].published ?? sd.published }; }
+  }
   store.schema = SCHEMA;
   store.announcements ||= [];
   store.subscriptions ||= [];
@@ -139,7 +145,14 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Content-Security-Policy': "default-src 'self'; img-src 'self' data: https:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'"
 };
-function send(res, status, body, headers = {}) { res.writeHead(status, { ...SECURITY_HEADERS, ...headers }); res.end(body); }
+// gzip for text answers (the app script is ~190 KB raw, ~50 KB compressed — matters on hotel Wi-Fi / mobile data)
+const gzipOk = res => /\bgzip\b/.test(res.req?.headers?.['accept-encoding'] || '');
+const textType = t => /^(text\/|application\/(json|javascript|manifest\+json)|image\/svg)/.test(t || '');
+function send(res, status, body, headers = {}) {
+  if (body != null && gzipOk(res) && textType(headers['Content-Type']) && Buffer.byteLength(body) > 1024) { body = zlib.gzipSync(body, { level: 6 }); headers = { ...headers, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' }; }
+  res.writeHead(status, { ...SECURITY_HEADERS, ...headers }); res.end(body);
+}
+const gzCache = new Map(); // path → { mtime, raw, gz }
 const json = (res, status, obj, headers = {}) => send(res, status, JSON.stringify(obj), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers });
 const fail = (status, message) => Object.assign(new Error(message), { status });
 async function readBody(req, limit = 64 * 1024) {
@@ -546,11 +559,11 @@ TELEGRAM-КАНАЛ ФОРУМУ: https://t.me/+Ihtrzc2dJxQyYjEy — туди м
 ПРО МОЛОДІЖНУ РАДУ: молодіжний рух ПРМТУ з 2002 року; включеність в ITF/ETF; напрями Sail Smart, MTWTU LAW HUB, форуми й Summer Leadership Camp, Union Quiz, Union Sport; присутність в Одесі, Ізмаїлі, Чорноморську. Голова Молодіжної ради — Ірина Єріненко. Instagram: https://www.instagram.com/mtwtuyouth/
 `;
 function systemPrompt(me) {
-  const program = store.events.filter(e => e.published !== false && sees(me, e)).map(e => ({ id: e.id, forGroup: e.group, date: e.date, start: e.start, end: e.end, title: e.title, venue: e.venue, status: e.status, track: e.track, capacity: e.capacity, details: e.details, teaser: e.teaser, why: e.why, speakers: e.speakerNames }));
+  const program = store.events.filter(e => e.published !== false && sees(me, e)).map(e => ({ id: e.id, forGroup: e.group, date: e.date, start: e.start, end: e.end, title: e.title, time: e.timeText || undefined, venue: e.venue, status: e.status, track: e.track, capacity: e.capacity, details: e.details, teaser: e.teaser, why: e.why, speakers: e.speakerNames }));
   const ann = store.announcements.slice(0, 15).map(a => ({ title: a.title, text: a.text, kind: a.kind, createdAt: a.createdAt }));
   const kb = store.knowledge.slice(0, 80).map(k => ({ q: k.q, a: k.a }));
   const s = store.settings;
-  const extra = [s.coordinator && `Контакт координатора: ${s.coordinator}`, s.telegramUrl && `Telegram-канал форуму: ${s.telegramUrl}`, s.driveUrl && `Фото форуму: ${s.driveUrl}`].filter(Boolean).join('\n');
+  const extra = [s.coordinator && `Координатори форуму (телефони, можна давати учасникам): ${s.coordinator.replace(/\n/g, '; ')}`, s.telegramUrl && `Telegram-канал форуму: ${s.telegramUrl}`, s.driveUrl && `Фото форуму: ${s.driveUrl}`].filter(Boolean).join('\n');
   const transport = store.transport.map(t => `${t.title}: ${t.note}${t.meet ? ' Збір: ' + t.meet : ' Точка і час збору уточнюються.'}`).join('\n');
   const speakers = store.speakers.map(p => `${[p.name, p.role].filter(Boolean).join(' — ')}${p.events?.length ? ' (події: ' + p.events.join(', ') + ')' : ''}`).join('; ');
   const sponsors = store.sponsors.map(p => `${p.name}: ${p.text}`).join('; ');
@@ -865,7 +878,7 @@ async function api(req, res, url) {
 
     if (col === 'settings' && m === 'PUT') {
       for (const k of ['driveUrl', 'telegramUrl']) if (k in body) { if (!isUrl(body[k])) throw fail(400, 'Посилання має починатися з https://'); store.settings[k] = str(body[k], 300); }
-      for (const k of ['participantsLabel', 'coordinator']) if (k in body) store.settings[k] = str(body[k], 200);
+      for (const k of ['participantsLabel', 'coordinator']) if (k in body) store.settings[k] = str(body[k], k === 'coordinator' ? 600 : 200);
       if (Array.isArray(body.transport)) for (const t of store.transport) { const inp = body.transport.find(x => x.key === t.key); if (inp) { t.meet = str(inp.meet, 300); t.note = str(inp.note, 300) || t.note; } }
       await saveStore(); return json(res, 200, { ok: true, settings: store.settings, transport: store.transport });
     }
@@ -883,7 +896,15 @@ async function serveStatic(req, res, url) {
     if (!stat.isFile()) throw new Error('dir');
     const ext = path.extname(file);
     const cache = ext === '.html' || rel === '/sw.js' ? 'no-cache' : rel.startsWith('/img/') ? 'public, max-age=604800' : 'public, max-age=3600';
-    res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': cache });
+    const type = MIME[ext] || 'application/octet-stream';
+    if (textType(type)) {
+      let c = gzCache.get(file);
+      if (!c || c.mtime !== stat.mtimeMs) { const raw = await fsp.readFile(file); c = { mtime: stat.mtimeMs, raw, gz: zlib.gzipSync(raw, { level: 9 }) }; gzCache.set(file, c); }
+      const gz = gzipOk(res);
+      res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': type, 'Cache-Control': cache, Vary: 'Accept-Encoding', ...(gz ? { 'Content-Encoding': 'gzip' } : {}) });
+      return res.end(gz ? c.gz : c.raw);
+    }
+    res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': type, 'Cache-Control': cache });
     fs.createReadStream(file).pipe(res);
   } catch {
     // a missing image/file must be a real 404, not the app page (otherwise it shows as a broken picture)
