@@ -22,9 +22,13 @@ const SEED_FILE = path.join(ROOT, 'data', 'program.json');
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || '';
-const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5';
+// claude-sonnet-4-5 is retired by Anthropic on 30.11.2026 → retired IDs (even if set in Railway Variables) go to the current Sonnet
+const FALLBACK_MODEL = 'claude-sonnet-5-5';
+const RETIRED_MODEL = /^claude-(instant|2|3|sonnet-4-5|sonnet-4-0|sonnet-4-2|opus-4-0|opus-4-1|opus-4-2|haiku-3)/;
+const ANTHROPIC_MODEL_SET = process.env.ANTHROPIC_MODEL || '';
+const ANTHROPIC_MODEL = !ANTHROPIC_MODEL_SET || RETIRED_MODEL.test(ANTHROPIC_MODEL_SET) ? FALLBACK_MODEL : ANTHROPIC_MODEL_SET;
 const MODE = process.env.SITE_MODE || 'preview';
-const SCHEMA = 13;
+const SCHEMA = 14;
 const DAYS = ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'];
 
 /* ---------------- storage ---------------- */
@@ -108,6 +112,16 @@ function loadStore() {
     // v13 (30.11): coordinators' contacts for participants (one per line: name | phone)
     store.settings ||= {}; if (!store.settings.coordinator) store.settings.coordinator = seed.settings?.coordinator || '';
     for (const id of ['062', '09b']) { const sd = seed.events.find(x => x.id === id), i = store.events.findIndex(x => x.id === id); if (sd && i >= 0) store.events[i] = { ...sd, published: store.events[i].published ?? sd.published }; }
+  }
+  if (was < 14) {
+    // v14 (30.11): training «CV» renamed — same time, hall and speakers; registrations (event id 093) are kept
+    const fix = v => typeof v === 'string' ? v.replace(/«CV»/g, '«Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»') : v;
+    const sd = seed.events.find(x => x.id === '093'), i = store.events.findIndex(x => x.id === '093');
+    if (sd && i >= 0) for (const k of ['title', 'details', 'category', 'posterTitle', 'teaser', 'why']) store.events[i][k] = sd[k];
+    if (store.texts && typeof store.texts === 'object') for (const k of Object.keys(store.texts)) store.texts[k] = fix(store.texts[k]);
+    for (const kk of store.knowledge || []) { kk.q = fix(kk.q); kk.a = fix(kk.a); }
+    for (const a of store.announcements || []) { a.title = fix(a.title); a.text = fix(a.text); }
+    for (const q of store.questions || []) { q.final = fix(q.final); }
   }
   store.schema = SCHEMA;
   store.announcements ||= [];
@@ -496,12 +510,46 @@ async function tgLoop() {
     if (ups.length) { tgState().offset = offset; saveStore(); }
   }
 }
+const aiStatus = { model: ANTHROPIC_MODEL, lastOkAt: null, lastError: null, lastErrorAt: null, calls: 0, failures: 0, cacheRead: 0, cacheWrite: 0, input: 0, output: 0 };
+function aiErrorText(status, body) {
+  const t = String(body || '');
+  if (status === 0) return 'Немає з’єднання з Anthropic';
+  if (status === 401) return 'Ключ ANTHROPIC_API_KEY недійсний або відкликаний';
+  if (status === 403) return 'Ключ не має доступу (організація/робочий простір Anthropic)';
+  if (/credit balance|billing|purchase credits/i.test(t)) return 'На рахунку Anthropic закінчились кредити — поповніть Billing';
+  if (status === 404 || /not_found/.test(t)) return 'Модель недоступна для цього ключа';
+  if (status === 429) return 'Ліміт запитів Anthropic (rate limit) — зачекайте або підвищте ліміт';
+  if (status === 529 || status >= 500) return 'Anthropic тимчасово перевантажений';
+  return `Помилка Anthropic ${status}: ${t.slice(0, 160)}`;
+}
+const isNewGen = m => /^claude-(sonnet|opus|haiku)-[5-9]/.test(m);
+async function claudeFetch(payload) {
+  const tuned = m => isNewGen(m) ? { thinking: { type: 'between_tools' }, output_config: { effort: 'low' } } : {};
+  const tries = [{ model: ANTHROPIC_MODEL, extra: tuned(ANTHROPIC_MODEL) }];
+  if (Object.keys(tuned(ANTHROPIC_MODEL)).length) tries.push({ model: ANTHROPIC_MODEL, extra: {} });
+  if (ANTHROPIC_MODEL !== FALLBACK_MODEL) tries.push({ model: FALLBACK_MODEL, extra: tuned(FALLBACK_MODEL) }, { model: FALLBACK_MODEL, extra: {} });
+  let last = { status: 0, body: '' };
+  for (const t of tries) {
+    const r = await fetch((process.env.ANTHROPIC_API_URL || 'https://api.anthropic.com') + '/v1/messages', {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ ...payload, model: t.model, ...t.extra }), signal: AbortSignal.timeout(90e3)
+    }).catch(err => ({ ok: false, status: 0, _err: err.message }));
+    aiStatus.calls++;
+    if (r.ok) { aiStatus.lastOkAt = new Date().toISOString(); aiStatus.model = t.model; return r; }
+    const body = r._err || (await r.text().catch(() => ''));
+    last = { status: r.status, body }; aiStatus.failures++; aiStatus.lastError = aiErrorText(r.status, body); aiStatus.lastErrorAt = new Date().toISOString();
+    console.error('[claude]', t.model, r.status, String(body).slice(0, 300));
+    if (!(r.status === 400 || r.status === 404) || /credit balance|billing/i.test(body)) break; // only request-shape / model problems are worth another try
+  }
+  return { ok: false, status: last.status, body: null, text: async () => last.body };
+}
+const noteUsage = u => { if (!u) return; aiStatus.input += u.input_tokens || 0; aiStatus.output += u.output_tokens || 0; aiStatus.cacheRead += u.cache_read_input_tokens || 0; aiStatus.cacheWrite += u.cache_creation_input_tokens || 0; };
 async function claudeOnce(system, user, maxTokens = 500) {
   if (!ANTHROPIC_API_KEY) return null;
-  const r = await fetch((process.env.ANTHROPIC_API_URL || 'https://api.anthropic.com') + '/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify({ model: ANTHROPIC_MODEL, max_tokens: maxTokens, system, messages: [{ role: 'user', content: user }] }) }).catch(() => null);
-  if (!r || !r.ok) return null;
-  const d = await r.json().catch(() => null);
-  return d?.content?.map(c => c.text || '').join('').trim() || null;
+  const r = await claudeFetch({ max_tokens: Math.max(maxTokens, 900), system, messages: [{ role: 'user', content: user }] });
+  if (!r.ok) return null;
+  const d = await r.json().catch(() => null); noteUsage(d?.usage);
+  return d?.content?.filter(c => c.type === 'text').map(c => c.text || '').join('').trim() || null;
 }
 
 /* ---------------- push ---------------- */
@@ -535,17 +583,17 @@ function publicPayload(me = null, adm = false) {
 /* ---------------- Claude concierge ---------------- */
 const FACTS = `
 ДЖЕРЕЛО: офіційна програма організаторів «MTWTUYOUTH FORUM 2026», редакція від 29.11.2026.
-ЗАГАЛЬНЕ: MTWTU Youth Forum 2026 — Форум Молодіжної ради ПРМТУ (Профспілка робітників морського транспорту України). 7–10 грудня 2026, гірськолижний комплекс (ГК) «Плай», с. Плав'я, Львівська область. Учасників — 70. Дні: 06.12 — проїзд учасників Одеса → «Плай»; 07.12 — День 1 (прибуття, реєстрація, брифінг і представлення команд); 08.12 — День 2 (відкриття, дискусія, історія профспілкового руху та MTWTU LAW HUB, UNIONIZE, боулінг); 09.12 — День 3 (паралельні тренінги «Медіація» і «CV», органайзинг, екоферма, підсумки, фінальна вечірка); 10.12 — День 4 (підйомники, виїзд); 11.12 — прибуття до Одеси та трансфер до Ізмаїла. Сайт комплексу: https://play-karpaty.com/
+ЗАГАЛЬНЕ: MTWTU Youth Forum 2026 — Форум Молодіжної ради ПРМТУ (Профспілка робітників морського транспорту України). 7–10 грудня 2026, гірськолижний комплекс (ГК) «Плай», с. Плав'я, Львівська область. Учасників — 70. Дні: 06.12 — проїзд учасників Одеса → «Плай»; 07.12 — День 1 (прибуття, реєстрація, брифінг і представлення команд); 08.12 — День 2 (відкриття, дискусія, історія профспілкового руху та MTWTU LAW HUB, UNIONIZE, боулінг); 09.12 — День 3 (паралельні тренінги «Медіація» і «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ», органайзинг, екоферма, підсумки, фінальна вечірка); 10.12 — День 4 (підйомники, виїзд); 11.12 — прибуття до Одеси та трансфер до Ізмаїла. Сайт комплексу: https://play-karpaty.com/
 КЕРІВНИК: Олег Григорюк — Голова ПРМТУ, член Виконавчого комітету ITF, Віце-президент IFSMA.
-СПІКЕРИ ТА МОДЕРАТОРИ: Олег Григорюк (відкриття, дискусія, MTWTU LAW HUB, тренінг «CV»); Ірина Єріненко — голова Молодіжної ради ПРМТУ, юрист MTWTU LAW HUB (відкриття, ведуча столу 2); Георгій Сандул — директор, юрист Громадської організації «Трудові ініціативи» (дискусія, «Історія профспілкового руху»); Іванна Храпко — заступниця голови Профспілки працівників державних установ України, голова Молодіжної ради ФПУ (дискусія, органайзинг); Павло Олещук — помічник голови Професійної спілки працівників атомної енергетики та промисловості України (дискусія, органайзинг); Христина Левченко — голова Організації молоді Професійної спілки працівників атомної енергетики та промисловості України (дискусія, органайзинг); Юрій Верещака — голова Молодіжної ради Профспілки залізничників і транспортних будівельників України (дискусія); Юлія Пелих — адвокат, трудовий медіатор, Team Lead MTWTU LAW HUB (тренінг «Медіація», ведуча столу 3); Світлана Сергєєва — віцепрезидент Української академії медіації, адвокат, медіатор (DAA), член правління Асоціації правників України (тренінг «Медіація»); Юрій Сергєєв — к.ю.н., адвокат, керуючий партнер АО «Юридичне бюро Сергєєвих», член Ради адвокатів Одеської області, голова Комітету з морського права Асоціації адвокатів України (тренінг «CV»); Сухроб Собіров — координатор та юрист MTWTU LAW HUB, член Молодіжної ради ПРМТУ (MTWTU LAW HUB, ведучий столу 1).
+СПІКЕРИ ТА МОДЕРАТОРИ: Олег Григорюк (відкриття, дискусія, MTWTU LAW HUB, тренінг «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»); Ірина Єріненко — голова Молодіжної ради ПРМТУ, юрист MTWTU LAW HUB (відкриття, ведуча столу 2); Георгій Сандул — директор, юрист Громадської організації «Трудові ініціативи» (дискусія, «Історія профспілкового руху»); Іванна Храпко — заступниця голови Профспілки працівників державних установ України, голова Молодіжної ради ФПУ (дискусія, органайзинг); Павло Олещук — помічник голови Професійної спілки працівників атомної енергетики та промисловості України (дискусія, органайзинг); Христина Левченко — голова Організації молоді Професійної спілки працівників атомної енергетики та промисловості України (дискусія, органайзинг); Юрій Верещака — голова Молодіжної ради Профспілки залізничників і транспортних будівельників України (дискусія); Юлія Пелих — адвокат, трудовий медіатор, Team Lead MTWTU LAW HUB (тренінг «Медіація», ведуча столу 3); Світлана Сергєєва — віцепрезидент Української академії медіації, адвокат, медіатор (DAA), член правління Асоціації правників України (тренінг «Медіація»); Юрій Сергєєв — к.ю.н., адвокат, керуючий партнер АО «Юридичне бюро Сергєєвих», член Ради адвокатів Одеської області, голова Комітету з морського права Асоціації адвокатів України (тренінг «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»); Сухроб Собіров — координатор та юрист MTWTU LAW HUB, член Молодіжної ради ПРМТУ (MTWTU LAW HUB, ведучий столу 1).
 СКОРОЧЕННЯ: «ГО ТІ» = ГО «Трудові ініціативи»; «Атомники» — Професійна спілка працівників атомної енергетики та промисловості України; «Залізничники» — Профспілка залізничників і транспортних будівельників України; ФПУ — Федерація профспілок України.
 ЛОКАЦІЇ ЗА ПРОГРАМОЮ: Велика зала, Мала зала, Ресторан, Ресторан «Карпатська ружа» (вечеря для запрошених гостей), Боулінг, Готель/рецепція, Екоферма «Плай». Інших подробиць про розташування на території немає.
 ДЕНЬ 1, 07.12: до 16:00 — прибуття та поселення (готель/рецепція); 17:00–18:00 — реєстрація учасників, отримання інформаційних матеріалів (готель/рецепція); 18:00–19:00 — вечеря (ресторан); 19:00–20:30 — організаційний брифінг: програма, організаційні питання, правила участі, представлення команд (Велика зала) — кожна команда (ППО) творчо представляє себе до 10 хвилин; з 20:30 — вільний час.
 ДЕНЬ 2, 08.12: 09:00–10:00 сніданок; 10:00–10:20 офіційне відкриття (Велика зала) — Олег Григорюк та Ірина Єріненко; 10:20–11:45 вітальні слова партнерів і відкрита дискусія «Можливості профспілки» (Велика зала); 11:45–12:00 кава-пауза; 12:00–13:45 у Великій залі для всіх разом: спершу «Історія профспілкового руху: інтерактивний тренінг» з тематичним квізом (Георгій Сандул), одразу після нього — про сервіс MTWTU LAW HUB (Олег Григорюк, Сухроб Собіров); запис не потрібен; 13:45–14:30 обід; 14:30–16:15 UNIONIZE, частина 1 (Велика зала); 16:15–16:30 кава-пауза; 16:30–18:30 UNIONIZE, частина 2 — учасники повертаються на свої місця; 18:30–19:00 підбиття підсумків гри; 19:00–20:00 вечеря; 20:00–22:00 BOWLING NIGHT: Battle of Crews — командний турнір з боулінгу (Боулінг); після 22:00 — вільний час.
-ДЕНЬ 3, 09.12: 09:00–10:00 сніданок; 10:00–11:45 паралельні тренінги: «Медіація» (Мала зала; Юлія Пелих, Світлана Сергєєва) і «CV» (Велика зала; Олег Григорюк, Юрій Сергєєв); 11:45–12:00 кава-пауза; 12:00–13:30 тренінг «Профспілковий органайзинг» (Велика зала; Іванна Храпко, Павло Олещук, Христина Левченко); 13:30–14:30 обід; 14:30–17:30 екскурсія на екоферму «Плай»; 18:00–19:00 вечеря (ресторан), для запрошених гостей — окрема вечеря в ресторані «Карпатська ружа»; 19:00–20:00 підбиття підсумків форуму та нагородження; 20:00–01:00 FINAL PARTY — DJ NIGHT (локація — Дискотека): спільна фінальна вечірка, ведучий — Андрій Посунько, DJ — Андрій; з 01:00 — відпочинок.
+ДЕНЬ 3, 09.12: 09:00–10:00 сніданок; 10:00–11:45 паралельні тренінги: «Медіація» (Мала зала; Юлія Пелих, Світлана Сергєєва) і «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ» (Велика зала; Олег Григорюк, Юрій Сергєєв; найяскравіші кейси захисту прав моряків — реальні історії та досвід ПРМТУ); 11:45–12:00 кава-пауза; 12:00–13:30 тренінг «Профспілковий органайзинг» (Велика зала; Іванна Храпко, Павло Олещук, Христина Левченко); 13:30–14:30 обід; 14:30–17:30 екскурсія на екоферму «Плай»; 18:00–19:00 вечеря (ресторан), для запрошених гостей — окрема вечеря в ресторані «Карпатська ружа»; 19:00–20:00 підбиття підсумків форуму та нагородження; 20:00–01:00 FINAL PARTY — DJ NIGHT (локація — Дискотека): спільна фінальна вечірка, ведучий — Андрій Посунько, DJ — Андрій; з 01:00 — відпочинок.
 ДЕНЬ 4, 10.12: 08:00–09:00 сніданок; 09:00–09:30 виселення (звільнення номерів, готель/рецепція); 09:30–14:00 відпочинок у Карпатах: підйомники ГК «Плай» (залежить від погоди та роботи підйомників); 14:00–15:00 обід; 15:00 — виїзд учасників автобусом з «Плаю» до Одеси.
 11.12: орієнтовно 05:00 — прибуття учасників до Одеси (час орієнтовний); далі автобус Одеса → Ізмаїл (час відправлення й прибуття уточнюється).
-ПАРАЛЕЛЬНІ ТРЕНІНГИ: лише 9.12 о 10:00 — «Медіація» (Мала зала) або «CV» (Велика зала), до 28 учасників у кожному. Учасник записується сам у «Мій форум»; запис відкритий до початку тренінгу. Організаторам (апарат, супровід) і тим, хто проводить тренінг, записуватися не потрібно. 8.12 паралельних сесій немає.
+ПАРАЛЕЛЬНІ ТРЕНІНГИ: лише 9.12 о 10:00 — «Медіація» (Мала зала) або «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ» (Велика зала), до 28 учасників у кожному. Учасник записується сам у «Мій форум»; запис відкритий до початку тренінгу. Організаторам (апарат, супровід) і тим, хто проводить тренінг, записуватися не потрібно. 8.12 паралельних сесій немає.
 UNIONIZE: навчальна інтерактивна настільна командна гра, 9 ігрових столів під керівництвом ведучих. Стіл 1 — керівництво та гості (8 місць), столи 2–9 — по 6 учасників. Ведучі: 1 — Сухроб Собіров, 2 — Ірина Єріненко, 3 — Юлія Пелих, 4 — Вікторія Кернос, 5 — Діана Кожуріна, 6 — Даниела Гергі, 7 — Евеліна Лужанська, 8 — Наталія Іжица, 9 — Олена Сухініна. Розташування: стіл 1 — найвище, по центру; нижче один навпроти одного столи 2 і 3, далі 4 і 5, 6 і 7, 8 і 9. Своє місце й сусідів учасник бачить у «Мій форум».
 ПРОЖИВАННЯ: хто з ким живе — у «Мій форум»; номер кімнати повідомляють при заселенні на рецепції.
 ДОЇЗД УЧАСНИКІВ: 6.12, 10:00–14:00 — організований автобус Ізмаїл (залізничний вокзал) → Одеса. Учасники з Ізмаїла розміщуються в готелі Leomare (Одеса, вул. Генуезька, 3б). 6.12 о 22:30 — спільний автобус Одеса → ГК «Плай», місце збору — Гагарін Плаза (Одеса). Окремого маршруту з Києва для учасників немає: є лише два шляхи — з Одеси та з Ізмаїла (через Одесу). Про індивідуальні трансфери запрошених гостей не розповідай іншим; кожен бачить свій трансфер у «Мій форум».
@@ -558,7 +606,8 @@ TELEGRAM-КАНАЛ ФОРУМУ: https://t.me/+Ihtrzc2dJxQyYjEy — туди м
 САЙТ: закритий, лише для учасників форуму; вхід за персональним кодом від організаторів. На головній — спікери з фото та стрічка «Відчуй нашу атмосферу» з фото минулих форумів і заходів Молодіжної ради.
 ПРО МОЛОДІЖНУ РАДУ: молодіжний рух ПРМТУ з 2002 року; включеність в ITF/ETF; напрями Sail Smart, MTWTU LAW HUB, форуми й Summer Leadership Camp, Union Quiz, Union Sport; присутність в Одесі, Ізмаїлі, Чорноморську. Голова Молодіжної ради — Ірина Єріненко. Instagram: https://www.instagram.com/mtwtuyouth/
 `;
-function systemPrompt(me) {
+function systemPrompt(me) { const p = systemParts(me); return p.stat + '\n\n' + p.dyn; }
+function systemParts(me) {
   const program = store.events.filter(e => e.published !== false && sees(me, e)).map(e => ({ id: e.id, forGroup: e.group, date: e.date, start: e.start, end: e.end, title: e.title, time: e.timeText || undefined, venue: e.venue, status: e.status, track: e.track, capacity: e.capacity, details: e.details, teaser: e.teaser, why: e.why, speakers: e.speakerNames }));
   const ann = store.announcements.slice(0, 15).map(a => ({ title: a.title, text: a.text, kind: a.kind, createdAt: a.createdAt }));
   const kb = store.knowledge.slice(0, 80).map(k => ({ q: k.q, a: k.a }));
@@ -575,7 +624,7 @@ function systemPrompt(me) {
     const blk = sessionBlock(me);
     personal = `${me.vip ? 'ЦЕ ГОЛОВА ПРМТУ — звертайся з особливою повагою («пане Олеже»), коротко й по суті. ' : ''}Користувач увійшов: ${me.name}.${me.org ? ' ППО/організація: ' + me.org + '.' : ''} Проживання: ${mates.length ? 'разом з ' + mates.join(', ') : 'окремий номер'}; номер кімнати повідомлять при заселенні на рецепції.${me.ptransfer === 'vip' ? ' Індивідуальний трансфер Одеса — «Плай» (7.12) і «Плай» — Одеса (10.12); час виїзду й місце зустрічі погоджує координатор — точного часу не називай.' : me.ptransfer === 'kyivcar' ? ' Трансфер автомобілем Київ — «Плай» — Київ (виїзд з Києва 07.12 о 07:00; час повернення 10.12 уточнюється).' : ''}${blk === 'org' ? ' Він у команді організаторів — реєструватися на паралельні тренінги не потрібно.' : blk === 'speaker' ? ' Він проводить паралельний тренінг — реєстрація не потрібна.' : ''} Група доїзду: ${tr ? tr.title : 'не вказана'}. Записаний на сесії: ${sess.join(', ') || 'ще ні'}. Категорія: ${CATS[me.category] || CATS.participant}.${me.role ? ' Роль/посада: ' + me.role + '.' : ''} Unionize: ${me.table ? `стіл ${me.table}, місце ${me.seat}` : 'місце ще не призначене'}.${hostTableOf(me) ? ` Ведучий столу ${hostTableOf(me)} на Unionize.` : ''}${me.travel ? ' Особистий доїзд: ' + me.travel + '.' : ''}${me.duties ? ' Обов’язки на форумі: ' + me.duties.replace(/\n/g, '; ') + '.' : ''}${me.events?.length ? ' Задіяний у подіях: ' + me.events.map(id => store.events.find(e => e.id === id)?.title).filter(Boolean).join(', ') + '.' : ''}${me.team ? ' Команда на знайомстві 7.12: ' + me.team + '.' : ''}`;
   }
-  return `Ти — Юніончик, милий помічник-талісман MTWTU Youth Forum 2026 (персонаж за мотивами логотипа MTWTU Youth). Говори про себе в чоловічому роді від першої особи («я знайду», «я передам»). Відповідай українською, тепло, дружньо й коротко (до 110 слів), без емодзі. Якщо питають, хто ти або на чому працюєш: ти Юніончик, помічник форуму, працюєш на моделі Claude від Anthropic і відповідаєш лише з даних організаторів.
+  const stat = `Ти — Юніончик, милий помічник-талісман MTWTU Youth Forum 2026 (персонаж за мотивами логотипа MTWTU Youth). Говори про себе в чоловічому роді від першої особи («я знайду», «я передам»). Відповідай українською, тепло, дружньо й коротко (до 110 слів), без емодзі. Якщо питають, хто ти або на чому працюєш: ти Юніончик, помічник форуму, працюєш на моделі Claude від Anthropic і відповідаєш лише з даних організаторів.
 
 ЖОРСТКІ ПРАВИЛА:
 1. Використовуй ЛИШЕ факти з блоків нижче. Не додавай від себе жодних деталей: місць, часу, імен, правил, описів території чи атмосфери.
@@ -583,9 +632,7 @@ function systemPrompt(me) {
 3. Коли згадуєш подію, додай її маркер [[id]] (наприклад [[088]]), не більше 4.
 4. Якщо точної відповіді в даних немає або вона неповна — не вгадуй. Скажи одним реченням, що передаєш питання організаторам і відповідь прийде сюди, і додай у самому кінці маркер [[ORG]].
 5. Питання поза темою форуму ввічливо поверни до форуму (без [[ORG]]). Медичних, юридичних і безпекових інструкцій не давай; щодо тривог і укриттів — лише офіційні вказівки організаторів і адміністрації комплексу.
-6. Поточний київський час: ${new Intl.DateTimeFormat('uk-UA', { timeZone: 'Europe/Kyiv', dateStyle: 'full', timeStyle: 'short' }).format(new Date())}.
-
-ПРО КОРИСТУВАЧА: ${personal}
+6. Поточний київський час і дані про користувача — в останньому блоці «ЗАРАЗ».
 
 ПРОГРАМА (JSON): ${JSON.stringify(program)}
 
@@ -602,6 +649,10 @@ ${extra}
 
 ФАКТИ:
 ${FACTS}`;
+  const dyn = `ЗАРАЗ — поточний київський час: ${new Intl.DateTimeFormat('uk-UA', { timeZone: 'Europe/Kyiv', dateStyle: 'full', timeStyle: 'short' }).format(new Date())}.
+
+ПРО КОРИСТУВАЧА: ${personal}`;
+  return { stat, dyn };
 }
 async function handleAsk(req, res) {
   if (!ANTHROPIC_API_KEY) return json(res, 503, { error: 'AI вимкнено', fallback: true });
@@ -614,15 +665,10 @@ async function handleAsk(req, res) {
   if (!q) return json(res, 400, { error: 'Порожнє запитання' });
   messages.push({ role: 'user', content: q });
   while (messages.length && messages[0].role !== 'user') messages.shift();
-  const upstream = await fetch((process.env.ANTHROPIC_API_URL || 'https://api.anthropic.com') + '/v1/messages', {
-    method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: ANTHROPIC_MODEL, max_tokens: 700, stream: true, system: systemPrompt(me), messages })
-  }).catch(() => null);
-  if (!upstream || !upstream.ok || !upstream.body) {
-    const detail = upstream ? await upstream.text().catch(() => '') : '';
-    console.error('[claude]', upstream?.status, detail.slice(0, 300));
-    return json(res, 502, { error: 'Юніончик зараз недоступний', fallback: true });
-  }
+  const sp = systemParts(me);
+  const upstream = await claudeFetch({ max_tokens: 1200, stream: true, messages,
+    system: [{ type: 'text', text: sp.stat, cache_control: { type: 'ephemeral' } }, { type: 'text', text: sp.dyn }] });
+  if (!upstream.ok || !upstream.body) return json(res, 502, { error: 'Юніончик зараз недоступний', fallback: true });
   res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no', Connection: 'keep-alive' });
   const decoder = new TextDecoder(); let buf = '', full = '';
   try {
@@ -634,6 +680,8 @@ async function handleAsk(req, res) {
         const line = block.split('\n').find(l => l.startsWith('data:'));
         if (!line) continue;
         let evt; try { evt = JSON.parse(line.slice(5)); } catch { continue; }
+        if (evt.type === 'message_start') noteUsage(evt.message?.usage);
+        if (evt.type === 'message_delta') noteUsage({ output_tokens: evt.usage?.output_tokens });
         if (evt.type === 'content_block_delta' && evt.delta?.type === 'text_delta') { full += evt.delta.text; res.write(`data: ${JSON.stringify({ t: evt.delta.text })}\n\n`); }
         if (evt.type === 'error') res.write(`data: ${JSON.stringify({ error: 'Помилка відповіді' })}\n\n`);
       }
@@ -767,6 +815,33 @@ async function api(req, res, url) {
     const seg = p.slice('/api/admin/'.length).split('/');
     const [col, id, action] = seg;
 
+    // «Стан сервісів»: what works and what needs attention (no secrets are ever returned — only «задано / не задано»)
+    if (col === 'health') {
+      if (id === 'ai' && m === 'POST') {
+        if (!ANTHROPIC_API_KEY) return json(res, 200, { ok: false, text: 'ANTHROPIC_API_KEY не задано в Railway Variables' });
+        const t0 = Date.now(); const r = await claudeFetch({ max_tokens: 900, system: 'Відповідай одним словом.', messages: [{ role: 'user', content: 'Скажи: працює' }] });
+        if (!r.ok) return json(res, 200, { ok: false, text: aiErrorText(r.status, await r.text()), model: aiStatus.model });
+        const d = await r.json().catch(() => null); noteUsage(d?.usage);
+        return json(res, 200, { ok: true, text: `Відповідь за ${((Date.now() - t0) / 1000).toFixed(1)} с: «${(d?.content || []).filter(c => c.type === 'text').map(c => c.text).join('').trim().slice(0, 40)}»`, model: aiStatus.model });
+      }
+      if (id === 'tg' && m === 'POST') {
+        if (!TG_TOKEN) return json(res, 200, { ok: false, text: 'TELEGRAM_BOT_TOKEN не задано в Railway Variables' });
+        const me = await tg('getMe'); if (!me) return json(res, 200, { ok: false, text: 'Telegram не приймає токен: ' + (tgLastError || 'немає відповіді') });
+        tgBot = me; const t = tgState();
+        return json(res, 200, { ok: Boolean(t.chatId), text: t.chatId ? `Бот @${me.username} працює, група «${t.chatTitle || t.chatId}» підключена` : `Бот @${me.username} працює, але групу організаторів ще не підключено (вкладка «Питання»)` });
+      }
+      let writable = true; try { fs.writeFileSync(path.join(DATA_DIR, '.write-test'), String(Date.now())); fs.unlinkSync(path.join(DATA_DIR, '.write-test')); } catch { writable = false; }
+      let storeKb = 0; try { storeKb = Math.round(fs.statSync(STORE_FILE).size / 1024); } catch { /* not yet */ }
+      const t = tgState(), mem = process.memoryUsage();
+      return json(res, 200, {
+        ai: { key: Boolean(ANTHROPIC_API_KEY), modelSet: ANTHROPIC_MODEL_SET || '(не задано)', model: aiStatus.model, retiredSet: Boolean(ANTHROPIC_MODEL_SET && RETIRED_MODEL.test(ANTHROPIC_MODEL_SET)), ...aiStatus },
+        tg: { token: Boolean(TG_TOKEN), bot: tgBot?.username || null, group: Boolean(t.chatId), groupTitle: t.chatTitle || null, lastUpdateAt: tgLastUpdate, lastError: tgLastError },
+        push: { lib: Boolean(webpush), vapidFromEnv: Boolean(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY), subscribers: store.subscriptions.length },
+        storage: { dataDirSet: Boolean(process.env.DATA_DIR), dataDir: DATA_DIR, writable, storeKb },
+        security: { adminPassword: Boolean(ADMIN_PASSWORD), sessionSecret: Boolean(process.env.SESSION_SECRET) },
+        server: { uptimeMin: Math.round(process.uptime() / 60), memMb: Math.round(mem.rss / 1048576), node: process.version, schema: store.schema, participants: store.participants.length, loggedIn: store.participants.filter(x => x.lastLogin).length }
+      });
+    }
     if (col === 'state' && m === 'GET') return json(res, 200, {
       events: store.events, announcements: store.announcements, subscriberCount: store.subscriptions.length,
       participants: store.participants, questions: store.questions, knowledge: store.knowledge,
@@ -797,19 +872,21 @@ async function api(req, res, url) {
         let rows; const txt = String(body.csv || '').trim();
         if (txt.startsWith('[')) { try { rows = JSON.parse(txt); } catch { throw fail(400, 'Файл JSON пошкоджений'); } if (!Array.isArray(rows)) throw fail(400, 'Очікується список'); }
         else rows = parseCsv(body.csv);
-        const added = [], errors = [];
+        const added = [], errors = []; let keptCodes = 0;
         // tables first: free the seats of people who move, so explicit seats never collide with stale ones
         if (txt.startsWith('[')) for (const r of rows) { const ex = store.participants.find(x => (r.code && x.code === normCode(r.code)) || nameKey(x.name) === nameKey(r.name)); if (ex && r.seat) { ex.table = null; ex.seat = null; } }
         for (const [n, r] of rows.entries()) {
           try {
             const exists = store.participants.find(x => (r.code && x.code === normCode(r.code)) || nameKey(x.name) === nameKey(r.name));
-            const pp = cleanParticipant(r, exists);
+            // a person who already has a code keeps it — links that were already sent must keep working
+            let row = r; if (exists?.code && r.code && normCode(r.code) !== exists.code) { row = { ...r }; delete row.code; keptCodes++; }
+            const pp = cleanParticipant(row, exists);
             if (!exists) store.participants.push(pp);
             added.push(pp.name);
           } catch (e) { errors.push(`Рядок ${n + 1}: ${e.message}`); }
         }
         await saveStore();
-        return json(res, 200, { ok: true, added: added.length, total: store.participants.length, errors });
+        return json(res, 200, { ok: true, added: added.length, total: store.participants.length, keptCodes, errors });
       }
       if (m === 'POST' && !id) { const pp = cleanParticipant(body); store.participants.push(pp); await saveStore(); return json(res, 200, { ok: true, participant: pp }); }
       const pp = store.participants.find(x => x.id === id);
