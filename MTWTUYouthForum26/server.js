@@ -113,15 +113,22 @@ function loadStore() {
     store.settings ||= {}; if (!store.settings.coordinator) store.settings.coordinator = seed.settings?.coordinator || '';
     for (const id of ['062', '09b']) { const sd = seed.events.find(x => x.id === id), i = store.events.findIndex(x => x.id === id); if (sd && i >= 0) store.events[i] = { ...sd, published: store.events[i].published ?? sd.published }; }
   }
-  if (was < 14) {
-    // v14 (30.11): training «CV» renamed — same time, hall and speakers; registrations (event id 093) are kept
-    const fix = v => typeof v === 'string' ? v.replace(/«CV»/g, '«Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»') : v;
-    const sd = seed.events.find(x => x.id === '093'), i = store.events.findIndex(x => x.id === '093');
-    if (sd && i >= 0) for (const k of ['title', 'details', 'category', 'posterTitle', 'teaser', 'why']) store.events[i][k] = sd[k];
-    if (store.texts && typeof store.texts === 'object') for (const k of Object.keys(store.texts)) store.texts[k] = fix(store.texts[k]);
-    for (const kk of store.knowledge || []) { kk.q = fix(kk.q); kk.a = fix(kk.a); }
-    for (const a of store.announcements || []) { a.title = fix(a.title); a.text = fix(a.text); }
-    for (const q of store.questions || []) { q.final = fix(q.final); }
+  // 30.11: training «CV» renamed — same time, hall, speakers and places; registrations (event id 093) are kept.
+  // Not tied to the schema number and not taken from the seed: it fixes the event on every start while the old name is still there
+  // (works even if data/program.json was uploaded later than server.js).
+  const T093 = {
+    title: 'Тренінг «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»', category: 'SEAFARERS’ RIGHTS', posterTitle: 'Реальні кейси. Реальний захист.',
+    details: 'Найяскравіші кейси захисту прав моряків — реальні історії та досвід ПРМТУ. Паралельний тренінг, до 28 учасників — запис у «Мій форум».',
+    teaser: 'Найяскравіші кейси захисту прав моряків — реальні історії та досвід ПРМТУ.', why: 'Побачити, як захист прав моряків працює на практиці.'
+  };
+  const cvFix = v => typeof v === 'string' ? v.replace(/«CV»/g, '«Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»') : v;
+  const e093 = (store.events || []).find(x => x.id === '093');
+  if (e093 && (/\bCV\b/.test(e093.title || '') || e093.category === 'CAREER LAB' || /CV|резюме/.test(e093.posterTitle + ' ' + e093.teaser + ' ' + e093.why + ' ' + e093.details))) {
+    Object.assign(e093, T093);
+    if (store.texts && typeof store.texts === 'object') for (const k of Object.keys(store.texts)) store.texts[k] = cvFix(store.texts[k]);
+    for (const kk of store.knowledge || []) { kk.q = cvFix(kk.q); kk.a = cvFix(kk.a); }
+    for (const an of store.announcements || []) { an.title = cvFix(an.title); an.text = cvFix(an.text); }
+    for (const q of store.questions || []) q.final = cvFix(q.final);
   }
   store.schema = SCHEMA;
   store.announcements ||= [];
