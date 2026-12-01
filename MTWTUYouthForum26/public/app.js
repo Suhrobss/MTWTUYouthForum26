@@ -416,7 +416,7 @@ function viewHome() {
   const cd = countdown();
   const people = speakers();
   return `
-  ${tgCta('top')}
+  ${ansCta()}${tgCta('top')}
   <section class="hero">
     <canvas class="topo" aria-hidden="true"></canvas>
     <div class="hero-grid wrap">
@@ -1009,8 +1009,9 @@ function viewMe() {
   <div class="wrap me-grid">
     <article class="tile"><span class="kicker">${ic(tr.car ? 'compass' : 'bus')} ${esc(tr.kicker)}</span><h3>${esc(tr.title)}</h3>
       <p>${esc(tr.text)}</p>${me.transport ? `<p class="meet"><b>Збір:</b> ${me.transport.meet ? esc(me.transport.meet) : 'точка і час збору уточнюються'}</p>` : ''}</article>
-    <article class="tile"><span class="kicker">${ic('pin')} ПРОЖИВАННЯ</span><h3>${me.roommates?.length ? 'Разом з: ' + me.roommates.map(esc).join(', ') : 'Окремий номер'}</h3>
-      <p>Номер кімнати ви дізнаєтеся при заселенні на рецепції готелю.</p></article>
+    <article class="tile"><span class="kicker">${ic('pin')} ПРОЖИВАННЯ</span>${me.room ? `<h3>Кімната ${esc(me.room)}</h3>
+      <p>${me.roommates?.length ? 'Разом з: ' + me.roommates.map(esc).join(', ') : 'Окремий номер'}</p>` : `<h3>${me.roommates?.length ? 'Разом з: ' + me.roommates.map(esc).join(', ') : 'Окремий номер'}</h3>
+      <p>Номер кімнати ви дізнаєтеся при заселенні на рецепції готелю.</p>`}</article>
     <article class="tile"><span class="kicker">${ic('users')} UNIONIZE</span>${me.host && !me.table ? `<h3>Ви ведете стіл ${me.host.n}</h3><p>${me.host.seated.length ? `За столом: ${me.host.seated.map(n => esc(n.name)).join(', ')}` : 'Розсадку опублікують організатори.'}</p>` : `<h3>${me.table ? `Стіл ${me.table} · місце ${me.seat}` : 'Місце ще не призначене'}</h3>
       ${me.table ? `<p>Ведучий: ${esc(me.tableInfo?.host || 'уточнюється')}${me.table === 1 ? ` · ${esc(me.tableInfo?.label || 'керівництво та гості')}` : ''}</p>${me.neighbours.length ? `<p class="fine">За столом: ${me.neighbours.map(n => esc(n.name)).join(', ')}</p>` : ''}` : '<p>Розсадку опублікують організатори.</p>'}`}
       <a class="link" href="#/event/088">Схема залу ${ic('arrow')}</a></article>
@@ -1112,6 +1113,29 @@ function paintChat() {
 }
 async function refreshMyQuestions() {
   try { const r = await api('/api/questions/mine?asker=' + encodeURIComponent(S.asker)); S.myQuestions = r.questions || []; } catch { /* offline */ }
+  paintAnsBadge();
+}
+// organizers' answers the participant has not opened yet (remembered on this device) → banner on the home page + dot on «Юніончик»
+const ansKey = q => q.id + '|' + (q.answer || '');
+const seenAns = () => { const v = store.get('plai:seenAns', []); return Array.isArray(v) ? v : []; };
+const unseenAnswers = () => { const seen = seenAns(); return (S.myQuestions || []).filter(q => q.answer && !seen.includes(ansKey(q))); };
+function markAnswersSeen() {
+  const keys = (S.myQuestions || []).filter(q => q.answer).map(ansKey); if (!keys.length) return;
+  const seen = seenAns(); if (keys.every(k => seen.includes(k))) return;
+  store.set('plai:seenAns', [...new Set([...seen, ...keys])].slice(-200));
+}
+function paintAnsBadge() {
+  if (S.route?.name === 'ask') markAnswersSeen();
+  const n = S.route?.name === 'ask' ? 0 : unseenAnswers().length;
+  $$('a[href="#/ask"]').forEach(a => { if (a.closest('.dock, .top')) a.classList.toggle('has-new', n > 0); });
+}
+function ansCta() {
+  const list = unseenAnswers(); if (!list.length) return '';
+  const q = list[0];
+  return `<div class="ans-slim"><a class="wrap ans-slim-in" href="#/ask">
+    <span class="ans-ic" aria-hidden="true">${ic('info')}</span>
+    <p><b>${list.length > 1 ? `Організатори відповіли на ваші питання (${list.length})` : 'Організатори відповіли на ваше питання'}</b><span>«${esc(q.text.length > 80 ? q.text.slice(0, 78) + '…' : q.text)}»</span></p>
+    <span class="btn btn-ink">Переглянути ${ic('arrow')}</span></a></div>`;
 }
 async function escalate(i) {
   const m = S.chat[i]; if (!m || m.qid) return;
@@ -1190,6 +1214,7 @@ const ADMIN_TABS = [
   ['questions', 'Питання', 'send', 'Щодня', 'Питання учасників, на які Юніончик не знав точної відповіді. Відповідайте тут або реплаєм (Reply) у Telegram.'],
   ['announcements', 'Оголошення', 'bell', 'Щодня', 'Повідомлення для всіх: з’являються в розділі «Оголошення» і на головній, можна одразу надіслати push на телефони.'],
   ['participants', 'Учасники', 'users', 'Люди', 'Список учасників, персональні коди входу в «Мій форум», групи доїзду та столи Unionize.'],
+  ['rooms', 'Проживання', 'pin', 'Люди', 'Хто в якій кімнаті готелю живе. Можна змінити кімнату або поміняти двох людей місцями; учасник бачить свою кімнату й сусідів у «Мій форум».'],
   ['sessions', 'Записи на тренінги', 'cal', 'Люди', 'Хто на який паралельний тренінг 9 грудня записався, скільки місць лишилось і хто ще не обрав. Можна вивантажити CSV.'],
   ['unionize', 'Unionize', 'star', 'Люди', 'Ведучі та кількість місць за кожним столом гри Unionize.'],
   ['speakers', 'Спікери', 'users', 'Люди', 'Картки спікерів: ім’я, посада, організація, фото, події.'],
@@ -1230,7 +1255,7 @@ function viewAdmin() {
   const todo = adminTodo(d);
   const openQ = d.questions.filter(q => q.status === 'open').length;
   const tab = S.admin.tab;
-  const views = { todo: () => healthCard() + adminTodoView(todo), questions: () => adminQuestions(d), announcements: () => adminAnnouncements(d), participants: () => adminParticipants(d), sessions: () => adminSessions(d), unionize: () => adminUnionize(d), events: () => adminEvents(d), speakers: () => adminPeople(d, 'speakers'), sponsors: () => adminPeople(d, 'sponsors'), settings: () => adminSettings(d), texts: () => adminTexts(d) };
+  const views = { todo: () => healthCard() + adminTodoView(todo), questions: () => adminQuestions(d), rooms: () => adminRooms(d), announcements: () => adminAnnouncements(d), participants: () => adminParticipants(d), sessions: () => adminSessions(d), unionize: () => adminUnionize(d), events: () => adminEvents(d), speakers: () => adminPeople(d, 'speakers'), sponsors: () => adminPeople(d, 'sponsors'), settings: () => adminSettings(d), texts: () => adminTexts(d) };
   return `${head}<section class="wrap">
     <div class="stats"><div><b>${d.participants.length}</b><small>Учасників</small></div><div><b>${openQ}</b><small>Питань без відповіді</small></div><div><b>${d.subscriberCount}</b><small>Push-підписок</small></div></div>
     <div class="admin-nav">${['Щодня', 'Люди', 'Сайт'].map(g => `<div class="admin-group"><small>${g}</small><div class="admin-tabs">${ADMIN_TABS.filter(x => x[3] === g).map(([k, l, icon]) => `<button class="chip ${tab === k ? 'on' : ''}" data-atab="${k}">${ic(icon)} ${l}${k === 'questions' && openQ ? ` <span class="count">${openQ}</span>` : ''}${k === 'todo' && todo.length ? ` <span class="count">${todo.length}</span>` : ''}</button>`).join('')}</div></div>`).join('')}
@@ -1284,6 +1309,7 @@ function adminQuestions(d) {
     <div class="tile"><span class="kicker">${ic('clock')} ЧЕКАЮТЬ НА ВІДПОВІДЬ · ${open.length}</span>
       ${open.length ? open.map(q => `<form class="qa" data-qid="${esc(q.id)}">
         <b>${esc(q.text)}</b><small>${esc(q.participantName || 'Анонімний відвідувач')} · ${esc(fmtDate(q.createdAt))}</small>
+        ${q.tgDraft ? `<p class="bar bar-warn">${ic('send')}<span>У Telegram є чернетка відповіді${q.tgDraft.by ? ' від ' + esc(q.tgDraft.by) : ''}, але її <b>ще не надіслали</b> учаснику: «${esc(q.tgDraft.text)}». Натисніть «✅ Надіслати учаснику» в Telegram або надішліть відповідь тут.</span></p>` : ''}
         ${q.draft ? `<details><summary>Що відповів Юніончик</summary><p class="fine">${esc(q.draft.replace(/\[\[ORG\]\]/g, ''))}</p></details>` : ''}
         <label class="field"><span>Ваша відповідь (коротко)</span><textarea name="answer" rows="3" required></textarea></label>
         <label class="check"><input type="checkbox" name="kb" checked> Додати в базу знань Юніончика</label>
@@ -1341,6 +1367,37 @@ function sessionRoster(d) {
     return { slot, by, none, blockedN: d.participants.filter(blocked).length };
   });
 }
+// «Проживання»: room cards; ⇄ on one person, then on another — they swap rooms
+const roomNum = r => { const n = parseInt(r, 10); return Number.isNaN(n) ? 1e9 : n; };
+function adminRooms(d) {
+  const ps = d.participants || [];
+  const by = new Map(); for (const p of ps) { const r = String(p.room || '').trim(); if (!by.has(r)) by.set(r, []); by.get(r).push(p); }
+  const rooms = [...by.keys()].filter(Boolean).sort((a, b) => roomNum(a) - roomNum(b) || a.localeCompare(b));
+  const none = by.get('') || [];
+  const pick = S.admin.swap ? ps.find(p => p.id === S.admin.swap) : null;
+  const who = p => `<li class="rm-p ${S.admin.swap === p.id ? 'is-pick' : ''}" data-rm-name="${esc(nameKeyC(p.name))}">
+      <span class="rm-who"><b>${esc(p.name)}</b><small>${esc([CATS[p.category] && p.category !== 'participant' ? CATS[p.category] : '', p.org || ''].filter(Boolean).join(' · '))}</small></span>
+      <input class="rm-in" data-room-set="${esc(p.id)}" value="${esc(p.room || '')}" maxlength="10" inputmode="numeric" aria-label="Кімната: ${esc(p.name)}">
+      <button class="icon-btn rm-swap" type="button" data-room-swap="${esc(p.id)}" title="${S.admin.swap === p.id ? 'Скасувати вибір' : pick ? 'Поміняти місцями з ' + esc(pick.name) : 'Поміняти місцями з кимось'}" aria-label="Поміняти місцями">⇄</button></li>`;
+  const r = S.admin.roomsReport;
+  return `<div class="tile rm-top">
+    <div class="rm-stats"><div><b>${rooms.length}</b><small>кімнат</small></div><div><b>${ps.length - none.length}</b><small>людей розселено</small></div><div class="${none.length ? 'rm-warn' : ''}"><b>${none.length}</b><small>без кімнати</small></div></div>
+    <p class="fine">Змінити кімнату — впишіть номер у поле біля людини (зберігається одразу). Поміняти двох людей місцями — натисніть <b>⇄</b> біля однієї, потім біля іншої.</p>
+    ${pick ? `<p class="bar bar-warn">⇄<span>Обрано: <b>${esc(pick.name)}</b> (кімната ${esc(pick.room || '—')}). Тепер натисніть ⇄ біля людини, з якою поміняти. <button class="link" type="button" data-room-swap="${esc(pick.id)}">Скасувати</button></span></p>` : ''}
+    <div class="rm-tools"><input id="rm-search" class="rm-search" type="search" placeholder="Пошук людини…" aria-label="Пошук людини"></div>
+    <details class="rm-import"${r ? ' open' : ''}><summary>Завантажити список розселення (ПІБ | кімната)</summary>
+      <form id="rooms-import"><textarea name="text" rows="6" placeholder="Олександр Вадимович Перезва | 17&#10;Пилип Вадимович Обертинський | 17"></textarea>
+      <div class="row-btns"><label class="btn btn-ghost">${ic('edit')} Файл .txt / .csv<input id="rooms-file" type="file" accept=".txt,.csv,text/plain,text/csv" hidden></label><button class="btn btn-lift" type="submit">Застосувати</button></div>
+      <small class="fine">Змінюються лише номери кімнат людей, які вже є на сайті (ім’я та прізвище збігаються). Нових людей не додає.</small></form>
+      ${r ? `<div class="rm-report"><p><b>Оновлено: ${r.updated}</b></p>${r.notFound.length ? `<p class="rm-warn"><b>Не знайдено на сайті (${r.notFound.length}):</b> ${r.notFound.map(esc).join('; ')}</p>` : ''}${r.ambiguous.length ? `<p class="rm-warn"><b>Кілька збігів:</b> ${r.ambiguous.map(esc).join('; ')}</p>` : ''}${r.noRoom.length ? `<p><b>Без кімнати на сайті (${r.noRoom.length}):</b> ${r.noRoom.map(esc).join('; ')}</p>` : ''}</div>` : ''}
+    </details>
+  </div>
+  <div class="rm-grid">
+    ${none.length ? `<section class="tile rm-card rm-none"><div class="rm-head"><h3>Без кімнати</h3><span>${none.length}</span></div><ul>${none.map(who).join('')}</ul></section>` : ''}
+    ${rooms.map(k => `<section class="tile rm-card"><div class="rm-head"><h3>Кімната ${esc(k)}</h3><span>${by.get(k).length} ${by.get(k).length === 1 ? 'особа' : by.get(k).length < 5 ? 'особи' : 'осіб'}</span></div><ul>${by.get(k).map(who).join('')}</ul></section>`).join('')}
+  </div>`;
+}
+const nameKeyC = n => String(n || '').toLowerCase().replace(/[’'`ʼ]/g, '');
 function adminSessions(d) {
   const rs = sessionRoster(d);
   if (!rs.length) return `<div class="tile"><h3>Паралельних тренінгів немає</h3></div>`;
@@ -1449,7 +1506,7 @@ function openParticipant(id) {
     <label class="field"><span>Стіл Unionize</span><select name="table"><option value="">—</option>${d.unionize.tables.map(t => `<option value="${t.n}" ${p.table === t.n ? 'selected' : ''}>Стіл ${t.n}${t.n === 1 ? ' (керівництво та гості)' : ''}</option>`).join('')}</select></label></div>
     <div class="two-col"><label class="field"><span>Ведучий столу Unionize</span><select name="hostTable"><option value="">— не ведучий</option>${d.unionize.tables.map(t => `<option value="${t.n}" ${p.hostTable === t.n ? 'selected' : ''}>Стіл ${t.n}${t.host ? ' · зараз: ' + esc(t.host) : ''}</option>`).join('')}</select></label>
     <label class="field"><span>Команда</span><input name="team" value="${esc(p.team || '')}" maxlength="60"></label></div>
-    <div class="two-col"><label class="field"><span>Хто з ким живе (№ з таблиці)</span><input name="roomGroup" value="${esc(p.roomGroup || '')}" maxlength="10" placeholder="Наприклад: 14"><small>Однаковий номер — сусіди по кімнаті. Справжній номер кімнати повідомляють при заселенні.</small></label>
+    <div class="two-col"><label class="field"><span>Номер кімнати (готель)</span><input name="room" value="${esc(p.room || '')}" maxlength="10" placeholder="Наприклад: 17" inputmode="numeric"><small>Однаковий номер — живуть разом. Усі кімнати — вкладка «Проживання».</small></label>
     <label class="field"><span>ППО / організація</span><input name="org" value="${esc(p.org || '')}" maxlength="160"></label></div>
     <div class="two-col"><label class="field"><span>Індивідуальний трансфер</span><select name="ptransfer"><option value="">— немає (група доїзду)</option><option value="vip" ${p.ptransfer === 'vip' ? 'selected' : ''}>VIP: Одеса — «Плай» — Одеса</option><option value="kyivcar" ${p.ptransfer === 'kyivcar' ? 'selected' : ''}>Авто: Київ — «Плай» — Київ</option></select><small>Бачить лише ця людина у «Мій форум».</small></label>
     <label class="check" style="align-self:end"><input type="checkbox" name="vip" ${p.vip ? 'checked' : ''}> Почесний гість (особливе привітання й пріоритет питань)</label></div>
@@ -1601,6 +1658,7 @@ function render(scrollTop = false) {
   if (S.route.name === 'ask' && !S.myQuestionsLoaded) { S.myQuestionsLoaded = true; refreshMyQuestions().then(() => { if (S.route.name === 'ask' && S.myQuestions.length) render(); }); }
   if ((S.route.name === 'ask' || S.route.name === 'home') && S.uni !== 'sleep' && !S.asking) setTimeout(() => { if (!S.uni || S.uni === 'idle') { uniPaint('wave', S.route.name === 'ask' ? uniGreeting() : null); setTimeout(() => { if (!S.uni || S.uni === 'idle') uniPaint('idle'); }, 1800); } }, 500);
   if (S.route.name === 'ask') { const i = $('#ask-input'); i && matchMedia('(min-width: 900px)').matches && i.focus(); $('#chat')?.lastElementChild?.scrollIntoView({ block: 'end' }); }
+  paintAnsBadge();
   marks();
   if (scrollTop) scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   revealInit();
@@ -1669,7 +1727,13 @@ document.addEventListener('click', async ev => {
       return;
     }
     if (d.qaCancel !== undefined) { const f = t.closest('form'); const box = f.querySelector('.qa-preview'); box.hidden = true; box.innerHTML = ''; f.querySelector('.qa-start').hidden = false; f.elements.answer.focus(); return; }
-    if (d.atab) { S.admin.tab = d.atab; rerender(); return; }
+    if (d.roomSwap) {
+      if (!S.admin.swap || S.admin.swap === d.roomSwap) { S.admin.swap = S.admin.swap === d.roomSwap ? null : d.roomSwap; rerender(); if (S.admin.swap) toast(`Обрано: ${S.admin.data.participants.find(p => p.id === d.roomSwap)?.name}. Тепер натисніть ⇄ біля людини, з якою поміняти`); return; }
+      const a = S.admin.data.participants.find(p => p.id === S.admin.swap), b = S.admin.data.participants.find(p => p.id === d.roomSwap); S.admin.swap = null;
+      await api('/api/admin/rooms/swap', { method: 'POST', body: JSON.stringify({ a: a.id, b: b.id }) });
+      toast(`Поміняно: ${a.name} → кімната ${b.room || '—'}, ${b.name} → кімната ${a.room || '—'}`); await loadAdmin(); return;
+    }
+    if (d.atab) { S.admin.tab = d.atab; S.admin.swap = null; rerender(); return; }
     if (d.pcat) { S.admin.pcat = d.pcat; rerender(); return; }
     if (d.txReset) { const el = t.closest('form')?.elements[d.txReset]; if (el) { el.value = TXD[d.txReset] ?? ''; el.dispatchEvent(new Event('input', { bubbles: true })); toast('Початковий текст повернено — натисніть «Зберегти тексти»'); } return; }
     if (d.edit) { openEditor(d.edit); return; }
@@ -1711,7 +1775,7 @@ document.addEventListener('click', async ev => {
         document.body.append(a); a.click(); a.remove(); break;
       }
       case 'export-codes': {
-        const rows = [['Ім’я', 'Категорія', 'Посада', 'Код', 'Посилання', 'Група доїзду', 'Інд. трансфер', 'Стіл', 'Місце', 'Ведучий столу', 'Команда', 'Хто з ким живе'], ...S.admin.data.participants.map(p => [p.name, CATS[p.category] || CATS.participant, p.role || '', p.code, meLink(p.code), GROUP_NAME(p.group), p.ptransfer === 'vip' ? 'VIP Одеса' : p.ptransfer === 'kyivcar' ? 'Авто Київ' : '', p.table || '', p.seat || '', p.hostTable || '', p.team || '', p.roomGroup || ''])];
+        const rows = [['Ім’я', 'Категорія', 'Посада', 'Код', 'Посилання', 'Група доїзду', 'Інд. трансфер', 'Стіл', 'Місце', 'Ведучий столу', 'Команда', 'Кімната'], ...S.admin.data.participants.map(p => [p.name, CATS[p.category] || CATS.participant, p.role || '', p.code, meLink(p.code), GROUP_NAME(p.group), p.ptransfer === 'vip' ? 'VIP Одеса' : p.ptransfer === 'kyivcar' ? 'Авто Київ' : '', p.table || '', p.seat || '', p.hostTable || '', p.team || '', p.room || ''])];
         const csv = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
         const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), download: 'MTWTU-forum-codes.csv' });
         document.body.append(a); a.click(); a.remove(); break;
@@ -1734,7 +1798,7 @@ document.addEventListener('submit', async ev => {
     if (f.id === 'participant-form') {
       const id = f.dataset.id, sessions = {};
       for (const [k, v] of fd.entries()) if (k.startsWith('sess|')) sessions[k.slice(5)] = v;
-      const body = { name: data.name, category: data.category, role: data.role, code: data.code, group: data.group, table: data.table, hostTable: data.hostTable, team: data.team, roomGroup: data.roomGroup, org: data.org, ptransfer: data.ptransfer, vip: !!data.vip, travel: data.travel, duties: data.duties, events: fd.getAll('ev'), sessions };
+      const body = { name: data.name, category: data.category, role: data.role, code: data.code, group: data.group, table: data.table, hostTable: data.hostTable, team: data.team, room: data.room, org: data.org, ptransfer: data.ptransfer, vip: !!data.vip, travel: data.travel, duties: data.duties, events: fd.getAll('ev'), sessions };
       await api(id === 'new' ? '/api/admin/participants' : '/api/admin/participants/' + id, { method: id === 'new' ? 'POST' : 'PUT', body: JSON.stringify(body) });
       $('#editor').close(); toast('Збережено'); await loadAdmin(); load(); return;
     }
@@ -1742,6 +1806,11 @@ document.addEventListener('submit', async ev => {
       const { col, id } = f.dataset; const body = { ...data, events: fd.getAll('ev') }; delete body.ev;
       await api(id === 'new' ? `/api/admin/${col}` : `/api/admin/${col}/${id}`, { method: id === 'new' ? 'POST' : 'PUT', body: JSON.stringify(body) });
       $('#editor').close(); toast('Збережено'); await loadAdmin(); load(); return;
+    }
+    if (f.id === 'rooms-import') {
+      const text = String(data.text || '').trim(); if (!text) { toast('Вставте список: ПІБ | кімната'); return; }
+      S.admin.roomsReport = await api('/api/admin/rooms/import', { method: 'POST', body: JSON.stringify({ text }) });
+      toast(`Оновлено кімнат: ${S.admin.roomsReport.updated}`); await loadAdmin(); return;
     }
     if (f.id === 'unionize-form') {
       const tables = S.admin.data.unionize.tables.map(t => ({ n: t.n, host: data['host-' + t.n] ?? t.host, label: data['label-' + t.n] ?? t.label, capacity: data['cap-' + t.n] }));
@@ -1771,6 +1840,14 @@ document.addEventListener('submit', async ev => {
 document.addEventListener('input', e => { if (e.target.id === 'p-search') { const q = e.target.value.trim().toLowerCase(); $$('.p-row').forEach(r => { r.hidden = q && !r.dataset.p.includes(q); }); } });
 document.addEventListener('change', async e => { if (e.target.id === 'import-file' && e.target.files[0]) { const t = await e.target.files[0].text(); const ta = e.target.form.elements.csv; ta.value = t; toast('Файл прочитано — натисніть «Імпортувати»'); } });
 document.addEventListener('change', e => { if (e.target.name === 'ev') { const c = $('[data-evcount]'); if (c) c.textContent = $$('#participant-form [name=ev]:checked').length; } });
+document.addEventListener('input', e => { if (e.target.id !== 'rm-search') return; const q = nameKeyC(e.target.value.trim()); $$('.rm-p').forEach(li => { li.hidden = !!q && !li.dataset.rmName.includes(q); }); $$('.rm-card').forEach(c => { c.hidden = !!q && !c.querySelector('.rm-p:not([hidden])'); }); });
+document.addEventListener('change', async e => {
+  if (e.target.id === 'rooms-file' && e.target.files[0]) { const ta = $('#rooms-import textarea'); if (ta) ta.value = (await e.target.files[0].text()).trim(); return; }
+  const id = e.target.dataset?.roomSet; if (!id) return;
+  const p = S.admin.data?.participants.find(x => x.id === id); if (!p) return;
+  const room = e.target.value.trim(); if (room === String(p.room || '')) return;
+  try { await api('/api/admin/participants/' + id, { method: 'PUT', body: JSON.stringify({ room }) }); toast(room ? `${p.name} → кімната ${room}` : `${p.name}: кімнату прибрано`); await loadAdmin(); } catch (err) { toast(err.message); }
+});
 document.addEventListener('input', e => { if (e.target.id !== 'tx-search') return; const q = e.target.value.trim().toLowerCase(); $$('#texts-form .tx-field').forEach(f => { f.hidden = q && !f.dataset.tx.includes(q); }); $$('#texts-form .tx-group').forEach(g => { if (q) g.open = [...g.querySelectorAll('.tx-field')].some(f => !f.hidden); g.hidden = q && ![...g.querySelectorAll('.tx-field')].some(f => !f.hidden); }); });
 document.addEventListener('input', e => { if (e.target.id === 'ask-input') { if (!S.asking) { S.uniAwake = true; const v = e.target.value.trim(); if (/дяку|спасиб|thank/i.test(v)) setUni('love'); else if (/[?!]{2,}|!$/.test(v)) setUni('wow'); else setUni(v ? 'listen' : 'idle'); } e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 160) + 'px'; } });
 document.addEventListener('focusin', e => { if (e.target.id === 'ask-input') document.querySelectorAll('[data-uni-live]').forEach(el => { el.style.setProperty('--lx', '0px'); el.style.setProperty('--ly', '5px'); }); });
@@ -1801,10 +1878,10 @@ async function checkAnswers(force) {
   await refreshMyQuestions();
   const fresh = (S.myQuestions || []).filter(q => q.answer && !before.has(q.id + '|' + q.answer));
   if (!fresh.length || force === 'quiet') return;
-  toast('Організатори відповіли на ваше питання'); setUni('happy', 3000);
+  toast(S.route.name === 'ask' ? 'Організатори відповіли на ваше питання' : 'Організатори відповіли на ваше питання — відкрийте «Юніончик»'); setUni('happy', 3000);
   if (S.me) await refreshMe();
   if (S.route.name === 'ask') { const i = $('#ask-input'); if (i && i.value) paintChat(); else { const y = scrollY; render(); scrollTo(0, y); } }
-  else if (S.route.name === 'me') { const y = scrollY; render(); scrollTo(0, y); }
+  else if (S.route.name === 'me' || S.route.name === 'home') { const y = scrollY; render(); scrollTo(0, y); }
 }
 setInterval(() => checkAnswers(false), 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAnswers(false); });
@@ -1819,7 +1896,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
   if (code && !S.me) { try { await loginWithCode(code); } catch (e) { toast(e.message); } }
   if (authed()) await load(); else { S.data = null; store.set('plai:cache', null); }
   render();
-  checkAnswers('quiet');
+  checkAnswers('quiet').then(() => { if (unseenAnswers().length && S.route.name === 'home') { const y = scrollY; render(); scrollTo(0, y); } });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 })();
 })();
