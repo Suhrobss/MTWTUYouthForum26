@@ -113,6 +113,14 @@ function loadStore() {
     store.settings ||= {}; if (!store.settings.coordinator) store.settings.coordinator = seed.settings?.coordinator || '';
     for (const id of ['062', '09b']) { const sd = seed.events.find(x => x.id === id), i = store.events.findIndex(x => x.id === id); if (sd && i >= 0) store.events[i] = { ...sd, published: store.events[i].published ?? sd.published }; }
   }
+  // 01.12: Юлія Пелих — new position (once; later edits in the admin stay)
+  store.fixes ||= {};
+  if (!store.fixes.pelykhRole0112) {
+    const NEWR = 'Радниця Голови ПРМТУ, адвокат, трудовий медіатор, Team Lead MTWTU LAW HUB';
+    for (const sp of store.speakers || []) if (/Пелих/.test(sp.name || '')) sp.role = NEWR;
+    for (const pp of store.participants || []) if (/Юлія\s+Пелих/.test(pp.name || '')) pp.role = NEWR;
+    store.fixes.pelykhRole0112 = true;
+  }
   // 30.11: training «CV» renamed — same time, hall, speakers and places; registrations (event id 093) are kept.
   // Not tied to the schema number and not taken from the seed: it fixes the event on every start while the old name is still there
   // (works even if data/program.json was uploaded later than server.js).
@@ -236,6 +244,15 @@ function catKey(v) {
   return 'participant';
 }
 const nameKey = n => String(n || '').toLowerCase().replace(/[’'`ʼ]/g, '').replace(/\s+/g, ' ').trim();
+// hotel rooms (real room numbers from 01.12): people with the same room live together; the old roomGroup is only a fallback
+const roomOf = p => String(p?.room || '').trim();
+const roommatesOf = p => { const r = roomOf(p); return r ? store.participants.filter(x => x.id !== p.id && roomOf(x) === r) : p.roomGroup ? store.participants.filter(x => x.id !== p.id && !roomOf(x) && x.roomGroup === p.roomGroup) : []; };
+// a line of the hotel list «Олександр Вадимович Перезва | 17» matches the site's «Олександр Перезва» (all words of the site name are in the list name)
+const nameWords = n => nameKey(n).replace(/[^a-zа-яіїєґ0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+function matchByName(listName) {
+  const L = new Set(nameWords(listName)); if (!L.size) return [];
+  return store.participants.filter(x => { const w = nameWords(x.name); if (!w.length) return false; if (w.length === 1) return L.size === 1 && L.has(w[0]); return w.every(t => L.has(t)); });
+}
 function hostTableOf(p) {
   if (p.hostTable) return p.hostTable;
   const k = nameKey(p.name); if (k.length < 5) return null;
@@ -351,7 +368,7 @@ function myPayload(p) {
     id: p.id, name: p.name, group: p.group, team: p.team, room: p.room, sessions: p.sessions || {},
     category: p.category || 'participant', categoryLabel: CATS[p.category] || CATS.participant, role: p.role || '', duties: p.duties || '', travel: p.travel || '', events: p.events || [], host,
     org: p.org || '', ptransfer: p.ptransfer || '', vip: !!p.vip, sessionBlock: sessionBlock(p),
-    roommates: p.roomGroup ? store.participants.filter(x => x.id !== p.id && x.roomGroup && x.roomGroup === p.roomGroup).map(x => x.name) : [],
+    roommates: roommatesOf(p).map(x => x.name),
     teammates: p.team ? store.participants.filter(x => x.id !== p.id && x.team === p.team).map(x => x.name) : [],
     teams: p.team ? [...store.participants.reduce((m, x) => { if (x.team) { if (!m.has(x.team)) m.set(x.team, []); m.get(x.team).push(x.name); } return m; }, new Map())].map(([name, members]) => ({ name, members })) : [],
     table: p.table, seat: p.seat, tableInfo: table, neighbours,
@@ -418,11 +435,11 @@ function tgWho(q) {
 }
 async function tgNotifyQuestion(q) {
   const t = tgState(); if (!TG_TOKEN || !t.chatId) return;
-  const m = await tg('sendMessage', { chat_id: t.chatId, parse_mode: 'HTML', text: `❓ <b>Питання учасника</b>\n${tgEsc(tgWho(q))}\n\n${tgEsc(q.text)}\n\n<i>Щоб відповісти — натисніть «Відповісти» (Reply) на це повідомлення. Юніончик відшліфує текст і надішле учаснику на сайт.</i>` });
+  const m = await tg('sendMessage', { chat_id: t.chatId, parse_mode: 'HTML', text: `❓ <b>Питання учасника</b>\n${tgEsc(tgWho(q))}\n\n${tgEsc(q.text)}\n\n<i>Щоб відповісти — натисніть «Відповісти» (Reply) на це повідомлення й напишіть відповідь. Юніончик покаже чернетку — учасник отримає відповідь лише після кнопки «✅ Надіслати учаснику».</i>` });
   if (m) { q.tg = { chatId: t.chatId, messageId: m.message_id }; q.tgMsgs = [...new Set([...(q.tgMsgs || []), m.message_id])].slice(-10); await saveStore(); }
 }
 const tgKb = (q, level) => ({ inline_keyboard: [[{ text: '✅ Надіслати учаснику', callback_data: `s:${q.id}`, style: 'success' }], [...(level < 3 ? [{ text: '🔁 Перефразувати', callback_data: `r:${q.id}` }] : []), { text: '✖️ Скасувати', callback_data: `x:${q.id}` }]] });
-const tgDraftText = (q, d) => `✍️ <b>Ось як піде учаснику</b> <i>(${tgEsc(POLISH_NOTE[d.level])})</i>:\n\n${tgEsc(d.text)}\n\n<i>Питання: ${tgEsc(q.text.slice(0, 200))}</i>\n${d.level < 3 ? '<i>«Перефразувати» — зробить текст ближчим до вашого.</i>' : '<i>Це ваш текст без змін.</i>'}`;
+const tgDraftText = (q, d) => `⚠️ <b>Учасник ще НЕ бачить цю відповідь</b> — натисніть «✅ Надіслати учаснику».\n\n✍️ <b>Ось як піде учаснику</b> <i>(${tgEsc(POLISH_NOTE[d.level])})</i>:\n\n${tgEsc(d.text)}\n\n<i>Питання: ${tgEsc(q.text.slice(0, 200))}</i>\n${d.level < 3 ? '<i>«Перефразувати» — зробить текст ближчим до вашого.</i>' : '<i>Це ваш текст без змін.</i>'}`;
 async function tgSendKb(params) {
   const r = await tg('sendMessage', params); if (r) return r;
   const kb = JSON.parse(JSON.stringify(params.reply_markup)); kb.inline_keyboard.flat().forEach(b => delete b.style);
@@ -501,7 +518,14 @@ async function tgHandle(u) {
   const r = await polishAnswer(q, raw, 0);
   const d = { raw, text: r.text, level: r.level, by };
   const sent = await tgSendKb({ chat_id: chat.id, reply_to_message_id: msg.message_id, allow_sending_without_reply: true, parse_mode: 'HTML', text: (q.status === 'answered' ? '<i>На це питання вже відповідали — нова відповідь замінить попередню.</i>\n' : '') + tgDraftText(q, d), reply_markup: tgKb(q, d.level) });
-  if (sent) { d.msgId = sent.message_id; q.tgDraft = d; await saveStore(); }
+  if (sent) {
+    d.msgId = sent.message_id; q.tgDraft = d; await saveStore();
+    // a reply alone does not reach the participant — remind once if the draft is still not sent
+    setTimeout(() => {
+      const cur = store.questions.find(x => x.id === q.id);
+      if (cur?.tgDraft?.msgId === d.msgId) tg('sendMessage', { chat_id: chat.id, reply_to_message_id: d.msgId, allow_sending_without_reply: true, parse_mode: 'HTML', text: `⏳ <b>Відповідь ще НЕ надіслана учаснику.</b>\nНатисніть «✅ Надіслати учаснику» під чернеткою вище — без цього учасник її не побачить.` });
+    }, Math.max(5e3, Number(process.env.TG_REMIND_MS) || 180e3)).unref?.();
+  }
 }
 async function tgLoop() {
   if (!TG_TOKEN) return;
@@ -513,7 +537,8 @@ async function tgLoop() {
   for (;;) {
     const ups = await tg('getUpdates', { offset, timeout: 25, allowed_updates: ['message', 'callback_query'] });
     if (!ups) { await sleep(5000); continue; }
-    for (const up of ups) { offset = up.update_id + 1; try { await tgHandle(up); } catch (err) { console.error('[tg handle]', err.message); } }
+    // updates are handled in parallel: a slow AI rewrite of one answer must not hold up the others (or the ✅ buttons)
+    for (const up of ups) { offset = up.update_id + 1; tgHandle(up).catch(err => console.error('[tg handle]', err.message)); }
     if (ups.length) { tgState().offset = offset; saveStore(); }
   }
 }
@@ -592,7 +617,7 @@ const FACTS = `
 ДЖЕРЕЛО: офіційна програма організаторів «MTWTUYOUTH FORUM 2026», редакція від 29.11.2026.
 ЗАГАЛЬНЕ: MTWTU Youth Forum 2026 — Форум Молодіжної ради ПРМТУ (Профспілка робітників морського транспорту України). 7–10 грудня 2026, гірськолижний комплекс (ГК) «Плай», с. Плав'я, Львівська область. Учасників — 70. Дні: 06.12 — проїзд учасників Одеса → «Плай»; 07.12 — День 1 (прибуття, реєстрація, брифінг і представлення команд); 08.12 — День 2 (відкриття, дискусія, історія профспілкового руху та MTWTU LAW HUB, UNIONIZE, боулінг); 09.12 — День 3 (паралельні тренінги «Медіація» і «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ», органайзинг, екоферма, підсумки, фінальна вечірка); 10.12 — День 4 (підйомники, виїзд); 11.12 — прибуття до Одеси та трансфер до Ізмаїла. Сайт комплексу: https://play-karpaty.com/
 КЕРІВНИК: Олег Григорюк — Голова ПРМТУ, член Виконавчого комітету ITF, Віце-президент IFSMA.
-СПІКЕРИ ТА МОДЕРАТОРИ: Олег Григорюк (відкриття, дискусія, MTWTU LAW HUB, тренінг «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»); Ірина Єріненко — голова Молодіжної ради ПРМТУ, юрист MTWTU LAW HUB (відкриття, ведуча столу 2); Георгій Сандул — директор, юрист Громадської організації «Трудові ініціативи» (дискусія, «Історія профспілкового руху»); Іванна Храпко — заступниця голови Профспілки працівників державних установ України, голова Молодіжної ради ФПУ (дискусія, органайзинг); Павло Олещук — помічник голови Професійної спілки працівників атомної енергетики та промисловості України (дискусія, органайзинг); Христина Левченко — голова Організації молоді Професійної спілки працівників атомної енергетики та промисловості України (дискусія, органайзинг); Юрій Верещака — голова Молодіжної ради Профспілки залізничників і транспортних будівельників України (дискусія); Юлія Пелих — адвокат, трудовий медіатор, Team Lead MTWTU LAW HUB (тренінг «Медіація», ведуча столу 3); Світлана Сергєєва — віцепрезидент Української академії медіації, адвокат, медіатор (DAA), член правління Асоціації правників України (тренінг «Медіація»); Юрій Сергєєв — к.ю.н., адвокат, керуючий партнер АО «Юридичне бюро Сергєєвих», член Ради адвокатів Одеської області, голова Комітету з морського права Асоціації адвокатів України (тренінг «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»); Сухроб Собіров — координатор та юрист MTWTU LAW HUB, член Молодіжної ради ПРМТУ (MTWTU LAW HUB, ведучий столу 1).
+СПІКЕРИ ТА МОДЕРАТОРИ: Олег Григорюк (відкриття, дискусія, MTWTU LAW HUB, тренінг «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»); Ірина Єріненко — голова Молодіжної ради ПРМТУ, юрист MTWTU LAW HUB (відкриття, ведуча столу 2); Георгій Сандул — директор, юрист Громадської організації «Трудові ініціативи» (дискусія, «Історія профспілкового руху»); Іванна Храпко — заступниця голови Профспілки працівників державних установ України, голова Молодіжної ради ФПУ (дискусія, органайзинг); Павло Олещук — помічник голови Професійної спілки працівників атомної енергетики та промисловості України (дискусія, органайзинг); Христина Левченко — голова Організації молоді Професійної спілки працівників атомної енергетики та промисловості України (дискусія, органайзинг); Юрій Верещака — голова Молодіжної ради Профспілки залізничників і транспортних будівельників України (дискусія); Юлія Пелих — радниця Голови ПРМТУ, адвокат, трудовий медіатор, Team Lead MTWTU LAW HUB (тренінг «Медіація», ведуча столу 3); Світлана Сергєєва — віцепрезидент Української академії медіації, адвокат, медіатор (DAA), член правління Асоціації правників України (тренінг «Медіація»); Юрій Сергєєв — к.ю.н., адвокат, керуючий партнер АО «Юридичне бюро Сергєєвих», член Ради адвокатів Одеської області, голова Комітету з морського права Асоціації адвокатів України (тренінг «Захист прав моряків на практиці: реальні кейси та досвід ПРМТУ»); Сухроб Собіров — координатор та юрист MTWTU LAW HUB, член Молодіжної ради ПРМТУ (MTWTU LAW HUB, ведучий столу 1).
 СКОРОЧЕННЯ: «ГО ТІ» = ГО «Трудові ініціативи»; «Атомники» — Професійна спілка працівників атомної енергетики та промисловості України; «Залізничники» — Профспілка залізничників і транспортних будівельників України; ФПУ — Федерація профспілок України.
 ЛОКАЦІЇ ЗА ПРОГРАМОЮ: Велика зала, Мала зала, Ресторан, Ресторан «Карпатська ружа» (вечеря для запрошених гостей), Боулінг, Готель/рецепція, Екоферма «Плай». Інших подробиць про розташування на території немає.
 ДЕНЬ 1, 07.12: до 16:00 — прибуття та поселення (готель/рецепція); 17:00–18:00 — реєстрація учасників, отримання інформаційних матеріалів (готель/рецепція); 18:00–19:00 — вечеря (ресторан); 19:00–20:30 — організаційний брифінг: програма, організаційні питання, правила участі, представлення команд (Велика зала) — кожна команда (ППО) творчо представляє себе до 10 хвилин; з 20:30 — вільний час.
@@ -627,9 +652,9 @@ function systemParts(me) {
   if (me) {
     const sess = Object.values(me.sessions || {}).map(id => store.events.find(e => e.id === id)?.title).filter(Boolean);
     const tr = store.transport.find(t => t.key === me.group);
-    const mates = me.roomGroup ? store.participants.filter(x => x.id !== me.id && x.roomGroup === me.roomGroup).map(x => x.name) : [];
+    const mates = roommatesOf(me).map(x => x.name);
     const blk = sessionBlock(me);
-    personal = `${me.vip ? 'ЦЕ ГОЛОВА ПРМТУ — звертайся з особливою повагою («пане Олеже»), коротко й по суті. ' : ''}Користувач увійшов: ${me.name}.${me.org ? ' ППО/організація: ' + me.org + '.' : ''} Проживання: ${mates.length ? 'разом з ' + mates.join(', ') : 'окремий номер'}; номер кімнати повідомлять при заселенні на рецепції.${me.ptransfer === 'vip' ? ' Індивідуальний трансфер Одеса — «Плай» (7.12) і «Плай» — Одеса (10.12); час виїзду й місце зустрічі погоджує координатор — точного часу не називай.' : me.ptransfer === 'kyivcar' ? ' Трансфер автомобілем Київ — «Плай» — Київ (виїзд з Києва 07.12 о 07:00; час повернення 10.12 уточнюється).' : ''}${blk === 'org' ? ' Він у команді організаторів — реєструватися на паралельні тренінги не потрібно.' : blk === 'speaker' ? ' Він проводить паралельний тренінг — реєстрація не потрібна.' : ''} Група доїзду: ${tr ? tr.title : 'не вказана'}. Записаний на сесії: ${sess.join(', ') || 'ще ні'}. Категорія: ${CATS[me.category] || CATS.participant}.${me.role ? ' Роль/посада: ' + me.role + '.' : ''} Unionize: ${me.table ? `стіл ${me.table}, місце ${me.seat}` : 'місце ще не призначене'}.${hostTableOf(me) ? ` Ведучий столу ${hostTableOf(me)} на Unionize.` : ''}${me.travel ? ' Особистий доїзд: ' + me.travel + '.' : ''}${me.duties ? ' Обов’язки на форумі: ' + me.duties.replace(/\n/g, '; ') + '.' : ''}${me.events?.length ? ' Задіяний у подіях: ' + me.events.map(id => store.events.find(e => e.id === id)?.title).filter(Boolean).join(', ') + '.' : ''}${me.team ? ' Команда на знайомстві 7.12: ' + me.team + '.' : ''}`;
+    personal = `${me.vip ? 'ЦЕ ГОЛОВА ПРМТУ — звертайся з особливою повагою («пане Олеже»), коротко й по суті. ' : ''}Користувач увійшов: ${me.name}.${me.org ? ' ППО/організація: ' + me.org + '.' : ''} Проживання: ${roomOf(me) ? 'готель, кімната ' + roomOf(me) + ', ' : ''}${mates.length ? 'разом з ' + mates.join(', ') : 'окремий номер'}${roomOf(me) ? '' : '; номер кімнати повідомлять при заселенні на рецепції'}.${me.ptransfer === 'vip' ? ' Індивідуальний трансфер Одеса — «Плай» (7.12) і «Плай» — Одеса (10.12); час виїзду й місце зустрічі погоджує координатор — точного часу не називай.' : me.ptransfer === 'kyivcar' ? ' Трансфер автомобілем Київ — «Плай» — Київ (виїзд з Києва 07.12 о 07:00; час повернення 10.12 уточнюється).' : ''}${blk === 'org' ? ' Він у команді організаторів — реєструватися на паралельні тренінги не потрібно.' : blk === 'speaker' ? ' Він проводить паралельний тренінг — реєстрація не потрібна.' : ''} Група доїзду: ${tr ? tr.title : 'не вказана'}. Записаний на сесії: ${sess.join(', ') || 'ще ні'}. Категорія: ${CATS[me.category] || CATS.participant}.${me.role ? ' Роль/посада: ' + me.role + '.' : ''} Unionize: ${me.table ? `стіл ${me.table}, місце ${me.seat}` : 'місце ще не призначене'}.${hostTableOf(me) ? ` Ведучий столу ${hostTableOf(me)} на Unionize.` : ''}${me.travel ? ' Особистий доїзд: ' + me.travel + '.' : ''}${me.duties ? ' Обов’язки на форумі: ' + me.duties.replace(/\n/g, '; ') + '.' : ''}${me.events?.length ? ' Задіяний у подіях: ' + me.events.map(id => store.events.find(e => e.id === id)?.title).filter(Boolean).join(', ') + '.' : ''}${me.team ? ' Команда на знайомстві 7.12: ' + me.team + '.' : ''}`;
   }
   const stat = `Ти — Юніончик, милий помічник-талісман MTWTU Youth Forum 2026 (персонаж за мотивами логотипа MTWTU Youth). Говори про себе в чоловічому роді від першої особи («я знайду», «я передам»). Відповідай українською, тепло, дружньо й коротко (до 110 слів), без емодзі. Якщо питають, хто ти або на чому працюєш: ти Юніончик, помічник форуму, працюєш на моделі Claude від Anthropic і відповідаєш лише з даних організаторів.
 
@@ -872,6 +897,30 @@ async function api(req, res, url) {
       if (i < 0) throw fail(404, 'Подію не знайдено');
       if (m === 'PUT') { store.events[i] = cleanEvent(body, store.events[i]); await saveStore(); return json(res, 200, { ok: true, event: store.events[i] }); }
       if (m === 'DELETE') { store.events.splice(i, 1); await saveStore(); return json(res, 200, { ok: true }); }
+    }
+
+    // «Проживання»: hotel list import (only room numbers of people already on the site are changed) and swapping two people
+    if (col === 'rooms') {
+      if (id === 'import' && m === 'POST') {
+        const lines = String(body.text || '').replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
+        const done = [], notFound = [], ambiguous = [], seen = new Set();
+        for (const l of lines) {
+          const mm = l.match(/^(.+?)\s*[|;,\t]\s*([0-9A-Za-zА-Яа-я\-\/]{1,10})\s*$/); if (!mm) { notFound.push(l); continue; }
+          const [, nm, room] = mm; const hits = matchByName(nm).filter(x => !seen.has(x.id));
+          if (!hits.length) { notFound.push(`${nm} — ${room}`); continue; }
+          if (hits.length > 1) { ambiguous.push(`${nm} — ${hits.map(x => x.name).join(' / ')}`); continue; }
+          hits[0].room = str(room, 20); seen.add(hits[0].id); done.push(hits[0].name);
+        }
+        const noRoom = store.participants.filter(x => !roomOf(x)).map(x => x.name);
+        await saveStore();
+        return json(res, 200, { ok: true, updated: done.length, notFound, ambiguous, noRoom });
+      }
+      if (id === 'swap' && m === 'POST') {
+        const a = store.participants.find(x => x.id === body.a), b = store.participants.find(x => x.id === body.b);
+        if (!a || !b || a.id === b.id) throw fail(400, 'Оберіть двох різних людей');
+        [a.room, b.room] = [b.room || '', a.room || '']; await saveStore();
+        return json(res, 200, { ok: true, a: { id: a.id, room: a.room }, b: { id: b.id, room: b.room } });
+      }
     }
 
     if (col === 'participants') {
